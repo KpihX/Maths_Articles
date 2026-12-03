@@ -29,7 +29,7 @@ Le schéma EST la figure : cœur formé de $f$ (haut) et $g$ (bas). Reproduction
 
 ![Cœur reproduit](assets/coeur.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_coeur-schema_1.py` — description précise : axes noirs fins, grille bleu-gris, $f$ en bleu sur $[-2, 2]$, $g$ en rouge sur $[-2, 2]$, aspect égal, marques $-2, 0, 2$.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_coeur-schema_1.py` — description précise : axes noirs fins, grille bleu-gris, $f$ en bleu sur $[-2, 2]$, $g$ en rouge sur $[-2, 2]$, aspect égal, marques $-2, 0, 2$.*
 
 ## Vocabulaire / notions
 

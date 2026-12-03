@@ -53,7 +53,7 @@ Pas de schéma sur le manuscrit. Droite graduée avec $-1$, $0$ (neutre $+$), $1
 
 ![Droite des inverses pour +](assets/anneau-moins-un.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_moins-un-fois-moins-un_1.py` — description précise : axe horizontal, points bleus $-1$, $0$, point rouge $1$, double flèche « $+$ inverses », légende « $(-1)\times(-1) = 1$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_moins-un-fois-moins-un_1.py` — description précise : axe horizontal, points bleus $-1$, $0$, point rouge $1$, double flèche « $+$ inverses », légende « $(-1)\times(-1) = 1$ ».*
 
 ## Vocabulaire / notions
 

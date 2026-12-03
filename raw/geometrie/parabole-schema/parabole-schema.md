@@ -24,7 +24,7 @@ La figure, c'est l'image elle-même (cône coupé par un plan). Reproduction 3D 
 
 ![Cône coupé par un plan : parabole](assets/cone-plan-parabole.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_parabole-schema_1.py` — description précise : surface conique orange semi-transparente, plan bleu oblique semi-transparent, courbe rouge d'intersection (parabole), annotations « cône » et « plan → parabole ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_parabole-schema_1.py` — description précise : surface conique orange semi-transparente, plan bleu oblique semi-transparent, courbe rouge d'intersection (parabole), annotations « cône » et « plan → parabole ».*
 
 ## Vocabulaire / notions
 

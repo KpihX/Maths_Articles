@@ -49,7 +49,7 @@ Trois schémas : contour enlacé (Cas 1, $C = \mu_0 I$), contour en haricot non 
 
 ![Contours d'Ampère : Cas 1, Cas 2 (haricot), forme locale](assets/ampere-contours.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_theoreme-ampere_2.py` (uv run) — fil $I$ en $O$, cercles de $\vec{B}$ orthoradial, contour $(\Gamma)$ enlacé (Cas 1), haricot traversé en $dl$/$dl'$ avec $dl/r = dl'/r'$ (Cas 2), surface $(S)$ traversée par $\vec{\jmath}$. Remplace `reproduce_theoreme-ampere_1.py` (2 panneaux, sans le Cas 2).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_theoreme-ampere_2.py` (uv run) — fil $I$ en $O$, cercles de $\vec{B}$ orthoradial, contour $(\Gamma)$ enlacé (Cas 1), haricot traversé en $dl$/$dl'$ avec $dl/r = dl'/r'$ (Cas 2), surface $(S)$ traversée par $\vec{\jmath}$. Remplace `reproduce_theoreme-ampere_1.py` (2 panneaux, sans le Cas 2).*
 
 ## Vocabulaire / notions
 

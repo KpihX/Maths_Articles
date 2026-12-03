@@ -70,13 +70,13 @@ Prise 1 — cône général (sommet $S$, centre $C$, hauteur $H$ rouge pointill�
 
 ![Cône](assets/cone.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_cone-cylindriques_1.py` (ex-`reproduce_cone-coordonnees-1_1.py`) — sommet $S$ noir en haut, centre $C$ de la base, ellipse bleue (base), génératrices bleues $S$–bords, hauteur rouge pointillée $SC = H$, rayon rouge $C$–bord $= R$, étiquette $(S)$ bleue.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_cone-cylindriques_1.py` (ex-`reproduce_cone-coordonnees-1_1.py`) — sommet $S$ noir en haut, centre $C$ de la base, ellipse bleue (base), génératrices bleues $S$–bords, hauteur rouge pointillée $SC = H$, rayon rouge $C$–bord $= R$, étiquette $(S)$ bleue.*
 
 Prise 2 — élément d'intégration cylindrique ($r$, $d\theta$) :
 
 ![Cône cylindrique](assets/cone-cyl.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_cone-cylindriques_2.py` (ex-`reproduce_cone-cylindriques-2_1.py`) — cône bleu, hauteur rouge pointillée $h$, arc rouge $r\,d\theta$ sur la base, double flèche rouge du rayon, étiquette $dS$ bleue.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_cone-cylindriques_2.py` (ex-`reproduce_cone-cylindriques-2_1.py`) — cône bleu, hauteur rouge pointillée $h$, arc rouge $r\,d\theta$ sur la base, double flèche rouge du rayon, étiquette $dS$ bleue.*
 
 ## Vocabulaire / notions
 

@@ -47,7 +47,7 @@ Pas de schéma géométrique sur le manuscrit (texte seul). Reproduction illustr
 
 ![Supplémentaires dont un commun](assets/supplementaire-commun.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_supplementaire-commun_1.py` — plan $E = \mathbb{R}^2$, droites $F_1, F_2$ et droite $G$ supplémentaire commune.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_supplementaire-commun_1.py` — plan $E = \mathbb{R}^2$, droites $F_1, F_2$ et droite $G$ supplémentaire commune.*
 
 ## Vocabulaire / notions
 

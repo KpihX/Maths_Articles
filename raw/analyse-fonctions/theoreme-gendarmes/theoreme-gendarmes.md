@@ -46,7 +46,7 @@ Pas de schéma géométrique sur le manuscrit (texte seul). Reproduction illustr
 
 ![Encadrement des trois suites](assets/gendarmes-suites.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_theoreme-gendarmes_1.py` — $U_n = -1/n$, $W_n = 1/n$, $V_n = \sin(n)/n$ prises en étau vers $0$.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_theoreme-gendarmes_1.py` — $U_n = -1/n$, $W_n = 1/n$, $V_n = \sin(n)/n$ prises en étau vers $0$.*
 
 ## Vocabulaire / notions
 

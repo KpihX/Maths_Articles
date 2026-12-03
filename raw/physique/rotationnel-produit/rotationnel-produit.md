@@ -37,7 +37,7 @@ Pas de schéma géométrique sur le manuscrit (calcul seul). Reproduction illust
 
 ![Champ et rotationnel](assets/champ-rotationnel.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_rotationnel-produit_1.py` — champ tournant $\vec{g}(x,y) = (-y, x)$ modulé par $f$, flèches du rotationnel.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_rotationnel-produit_1.py` — champ tournant $\vec{g}(x,y) = (-y, x)$ modulé par $f$, flèches du rotationnel.*
 
 ## Vocabulaire / notions
 

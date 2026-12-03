@@ -138,8 +138,8 @@ CQFD
 
 ## Figures
 
-- p. 1, palier $0$ à gauche / $1$ à droite de $0$ : `assets/palier-0-1.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_continuite_uniforme_heine_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible (ligne 19).
-- p. 2, oscillations $\sin(e^x)$ fréquence croissante : `assets/sin-exp-oscillations.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_continuite_uniforme_heine_2.py` (vérifié `uv run`, même style). Embed visible (ligne 55). P. 3–5 non relues (limite 20 p.) — aucune autre figure mentionnée.
+- p. 1, palier $0$ à gauche / $1$ à droite de $0$ : `assets/palier-0-1.png` — script `~/Labs/Explore/lab/scripts/reproduce_continuite_uniforme_heine_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible (ligne 19).
+- p. 2, oscillations $\sin(e^x)$ fréquence croissante : `assets/sin-exp-oscillations.png` — script `~/Labs/Explore/lab/scripts/reproduce_continuite_uniforme_heine_2.py` (vérifié `uv run`, même style). Embed visible (ligne 55). P. 3–5 non relues (limite 20 p.) — aucune autre figure mentionnée.
 
 ## Vocabulaire
 

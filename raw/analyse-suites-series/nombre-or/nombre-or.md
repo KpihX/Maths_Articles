@@ -39,7 +39,7 @@ Pas de schéma sur le manuscrit. Croissance comparée $\Phi^n$ vs $F_n$ (échell
 
 ![Puissances du nombre d'or et Fibonacci](assets/phi-fibonacci.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_nombre-or_1.py` — description précise : abscisse $n = 0..9$, ordonnée log, courbe bleue $\Phi^n$, carrés rouges pointillés $F_n$, légende « $\Phi^n = F_n \cdot \Phi + F_{n-1}$ », annotation « $\Phi^2 = \Phi + 1$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_nombre-or_1.py` — description précise : abscisse $n = 0..9$, ordonnée log, courbe bleue $\Phi^n$, carrés rouges pointillés $F_n$, légende « $\Phi^n = F_n \cdot \Phi + F_{n-1}$ », annotation « $\Phi^2 = \Phi + 1$ ».*
 
 ## Vocabulaire / notions
 

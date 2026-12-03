@@ -149,9 +149,9 @@ $$= 2c\int_0^a \sqrt{1-\frac{x^2}{a^2}} \times b\sqrt{1-\frac{x^2}{a^2}} \times 
 
 3 figures reproduites en 100 % code, embeds pp. 2 et 4 ci-dessus, scripts vérifiés `uv run` le 2026-09-07 (sources vérifiées visuellement : rendus `/tmp/mdt/F-ve-*.png`, `/tmp/mdt/F-ve2-*.png`) puis re-vérifiés `uv run` au 2e passage le 2026-09-07 (rendus `/tmp/s9/veA-1.png`, `/tmp/s9/veB-1.png`, `/tmp/s9/veB-2.png`, r150 — figure coupe-elliptique B p.2 confirmée, aucune figure manquante) :
 
-1. `assets/ellipsoide-pave.png` — ellipsoïde + pavé intérieur + diagonale, annotations `a`, `b` (source A, p. 2) — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_1.py` (grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
-2. `assets/ellipsoide-coupe-rectangle.png` — figure `(A)` : axes `a, b, c`, point `M`, rectangle `[y₀,y₁]×[z₀,z₁]` (source A, p. 2) — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_2.py` (idem).
-3. `assets/coupe-ellipsoide.png` — coupe elliptique à `x₀` fixé + rectangle `[y₀,y₁]×[z₀,z₁]` (source B, p. 2) — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_3.py` (idem).
+1. `assets/ellipsoide-pave.png` — ellipsoïde + pavé intérieur + diagonale, annotations `a`, `b` (source A, p. 2) — script `~/Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_1.py` (grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
+2. `assets/ellipsoide-coupe-rectangle.png` — figure `(A)` : axes `a, b, c`, point `M`, rectangle `[y₀,y₁]×[z₀,z₁]` (source A, p. 2) — script `~/Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_2.py` (idem).
+3. `assets/coupe-ellipsoide.png` — coupe elliptique à `x₀` fixé + rectangle `[y₀,y₁]×[z₀,z₁]` (source B, p. 2) — script `~/Labs/Explore/lab/scripts/reproduce_volume-ellipsoide_3.py` (idem).
 
 ---
 

@@ -55,7 +55,7 @@ Pas de schéma sur le manuscrit. Bon ordre de $\mathbb{N}$ : ensemble $A$, minim
 
 ![Bon ordre : minimum m0 de A](assets/bon-ordre-minimum.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_recurrence-justification_1.py` — description précise : droite graduée $0..9$, points bleus $A = \{3,4,5,7,8\}$, cercle rouge autour de $m_0 = 3$ « $\min A$ », annotation « $p-1$ hors $A$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_recurrence-justification_1.py` — description précise : droite graduée $0..9$, points bleus $A = \{3,4,5,7,8\}$, cercle rouge autour de $m_0 = 3$ « $\min A$ », annotation « $p-1$ hors $A$ ».*
 
 ## Vocabulaire / notions
 

@@ -54,7 +54,7 @@ Page 1 sur 2
 
 ![Grille de mots croisés — schéma simplifié](assets/mots-croises.png)
 
-*Figure page 1 : grille de mots croisés (cases noires / cases blanches, 10 mots numérotés). Reproduction schématique simplifiée — les emplacements exacts case à case ne sont pas garantis ; voir `~/KpihX-Labs/Explore/lab/scripts/reproduce_premiers_essais_01_1.py` (PNG relu).*
+*Figure page 1 : grille de mots croisés (cases noires / cases blanches, 10 mots numérotés). Reproduction schématique simplifiée — les emplacements exacts case à case ne sont pas garantis ; voir `~/Labs/Explore/lab/scripts/reproduce_premiers_essais_01_1.py` (PNG relu).*
 
 ## Page 2
 
@@ -100,7 +100,7 @@ Page 2 sur 2
 
 ![Carte mère — schéma simplifié](assets/carte-mere.png)
 
-*Figure page 2 (Figure 1) : carte mère, 7 emplacements numérotés (1 : socket processeur, 2 : slots d'extension, 3 : slots mémoire, 4 : chipset, 5 : ventilateur, 6 : port, 7 : connecteur d'alimentation). Reproduction schématique simplifiée — positions relatives non contractuelles ; voir `~/KpihX-Labs/Explore/lab/scripts/reproduce_premiers_essais_01_2.py` (PNG relu).*
+*Figure page 2 (Figure 1) : carte mère, 7 emplacements numérotés (1 : socket processeur, 2 : slots d'extension, 3 : slots mémoire, 4 : chipset, 5 : ventilateur, 6 : port, 7 : connecteur d'alimentation). Reproduction schématique simplifiée — positions relatives non contractuelles ; voir `~/Labs/Explore/lab/scripts/reproduce_premiers_essais_01_2.py` (PNG relu).*
 
 ## Page 3
 
@@ -110,8 +110,8 @@ Page 2 sur 2
 
 ## Figures
 
-- **Page 1 — grille de mots croisés** : `assets/mots-croises.png` — reproduction schématique simplifiée (10 mots, cases noires/blanches) ; script `~/KpihX-Labs/Explore/lab/scripts/reproduce_premiers_essais_01_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
-- **Page 2 — carte mère, Figure 1** : `assets/carte-mere.png` — schéma simplifié (7 emplacements numérotés) ; Tableau 1 transcrit dans `## Page 2` ; script `~/KpihX-Labs/Explore/lab/scripts/reproduce_premiers_essais_01_2.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
+- **Page 1 — grille de mots croisés** : `assets/mots-croises.png` — reproduction schématique simplifiée (10 mots, cases noires/blanches) ; script `~/Labs/Explore/lab/scripts/reproduce_premiers_essais_01_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
+- **Page 2 — carte mère, Figure 1** : `assets/carte-mere.png` — schéma simplifié (7 emplacements numérotés) ; Tableau 1 transcrit dans `## Page 2` ; script `~/Labs/Explore/lab/scripts/reproduce_premiers_essais_01_2.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
 
 ## Vocabulaire
 

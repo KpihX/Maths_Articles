@@ -39,7 +39,7 @@ Un petit schéma de spire (ellipse vue en perspective) en bas à gauche du manus
 
 ![Spire circulaire](assets/spire.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_champ-bobine_1.py` — description précise : ellipse bleue (la spire), axes noir fin, segment rouge $OP = R$, segment rouge pointillé $OM$ (axe), segment bleu $MP$ (vecteur distance).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_champ-bobine_1.py` — description précise : ellipse bleue (la spire), axes noir fin, segment rouge $OP = R$, segment rouge pointillé $OM$ (axe), segment bleu $MP$ (vecteur distance).*
 
 ## Vocabulaire / notions
 

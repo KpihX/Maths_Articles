@@ -45,7 +45,7 @@ Pas de schéma géométrique sur le manuscrit (texte seul). Reproduction illustr
 
 ![Courbe et asymptote](assets/courbe-asymptote.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_asymptotes-dl_1.py` — $f(x) = x + 1/x$, asymptote $g(x) = x$, aire $f - g$ ombrée.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_asymptotes-dl_1.py` — $f(x) = x + 1/x$, asymptote $g(x) = x$, aire $f - g$ ombrée.*
 
 ## Vocabulaire / notions
 

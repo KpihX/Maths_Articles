@@ -63,7 +63,7 @@ Pas de schéma sur le manuscrit. Corps $(V)$, centre de masse $G$, poids $\vec{P
 
 ![Poids appliqué au centre de masse](assets/poids-centre-masse.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_poids-corps_1.py` — description précise : rectangle bleu clair (solide $(V)$), point rouge $G$ au centre, flèche rouge vers le bas « $P = Mg$ », annotations « $dP = dm\,g$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_poids-corps_1.py` — description précise : rectangle bleu clair (solide $(V)$), point rouge $G$ au centre, flèche rouge vers le bas « $P = Mg$ », annotations « $dP = dm\,g$ ».*
 
 ## Vocabulaire / notions
 

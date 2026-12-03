@@ -70,13 +70,13 @@ Prise 1 — plan $(P)$ et normale $\vec{n} = (a, b, c)$ au point $H$ :
 
 ![Plan et vecteur normal](assets/plan-normal.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_caracteristiques-plan_1.py` (ex-`reproduce_caracteristiques-plan-1_1.py`).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_caracteristiques-plan_1.py` (ex-`reproduce_caracteristiques-plan-1_1.py`).*
 
 Prise 2 — deux directeurs $\vec{u}, \vec{v}$ dans $(P)$ et $\vec{n} = \vec{u} \wedge \vec{v}$ :
 
 ![Plan et vecteurs directeurs](assets/plan-directeurs.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_caracteristiques-plan_2.py` (ex-`reproduce_caracteristiques-plan-2_1.py`).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_caracteristiques-plan_2.py` (ex-`reproduce_caracteristiques-plan-2_1.py`).*
 
 ## Vocabulaire / notions
 

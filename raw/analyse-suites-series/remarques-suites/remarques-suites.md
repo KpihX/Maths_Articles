@@ -41,7 +41,7 @@ Pas de schéma sur le manuscrit. Contre-exemple $U_n = 1/n$, $V_n = (-1)^n/n$ :
 
 ![Deux suites vers 0, quotient divergent](assets/quotient-u-v.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_remarques-suites_1.py` — description précise : courbe bleue $U_n = 1/n \to 0$, courbe rouge pointillée $V_n = (-1)^n/n \to 0$, droite $0$ noire, légende « $U_n/V_n = (-1)^n$ : diverge (contre-exemple) ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_remarques-suites_1.py` — description précise : courbe bleue $U_n = 1/n \to 0$, courbe rouge pointillée $V_n = (-1)^n/n \to 0$, droite $0$ noire, légende « $U_n/V_n = (-1)^n$ : diverge (contre-exemple) ».*
 
 ## Vocabulaire / notions
 

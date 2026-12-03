@@ -114,7 +114,7 @@ $= -\frac{25}{8}(-2\arg\cosh(-\frac{2}{5}\theta) + \sinh(2\arg\cosh(-\frac{2}{5}
 
 ## Figures
 
-- p. 2, courbe $(C_g)$ de $f(x) = 1-2x\sqrt{1-x^2}$ : `assets/courbe-cg.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_accroissements-finis_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible p. 2 (ligne 69). Aucune autre figure pp. 1–4 vérifiées sur rendus `/tmp/faf1/r150/` (p. 1, 3, 4 : texte seul).
+- p. 2, courbe $(C_g)$ de $f(x) = 1-2x\sqrt{1-x^2}$ : `assets/courbe-cg.png` — script `~/Labs/Explore/lab/scripts/reproduce_accroissements-finis_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible p. 2 (ligne 69). Aucune autre figure pp. 1–4 vérifiées sur rendus `/tmp/faf1/r150/` (p. 1, 3, 4 : texte seul).
 
 ## Vocabulaire
 
@@ -126,4 +126,4 @@ Rolle, TVI, TAF/accroissements finis, $C^1$, tableau de variations, courbe $(C_g
 - 1/a) : l'hypothèse de Rolle lue ($g(-1) = g(0)$) contredit les valeurs calculées en 1/b) ($g(-1) = 1$, $g(0) = 0$) — le tracé « $=$ / $-$ » et « $1$ / $-1$ » est ambigu, transcrit tel quel sans correction.
 - Page 2, bas : collision de notations ($c_2$ dans la moyenne et $c_2$ point du TVI), conservée [*sic*].
 - Notations d'origine : $Ona$, $Mq$ implicite, $C^1$/$C^2$, $CQFD$, virgule décimale ($0,5$), $\arg\cosh$/$\argch$, $\sinh$/$\sh$, $\cosh$/$\ch$.
-- Figure : une seule — la courbe $(C_g)$ p. 2, reproduite en `assets/courbe-cg.png` via `~/KpihX-Labs/Explore/lab/scripts/reproduce_accroissements-finis_1.py` (`uv run`, style bleu/rouge + quadrille `#9db3d8`, PNG relu).
+- Figure : une seule — la courbe $(C_g)$ p. 2, reproduite en `assets/courbe-cg.png` via `~/Labs/Explore/lab/scripts/reproduce_accroissements-finis_1.py` (`uv run`, style bleu/rouge + quadrille `#9db3d8`, PNG relu).

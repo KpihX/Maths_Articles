@@ -31,7 +31,7 @@ Trois schémas : le circuit $(C)$ (octaèdre $A$–$A_1$–$A_4$–$B$ avec diag
 
 ![Circuit et équivalent 4 × 2R en parallèle](assets/circuit-equivalent.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_resistance-equivalente-symetrie_1.py` — circuit $(C)$ et quatre blocs $2R$ en parallèle entre $A$ et $B$ ($R_{eq} = R/2$).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_resistance-equivalente-symetrie_1.py` — circuit $(C)$ et quatre blocs $2R$ en parallèle entre $A$ et $B$ ($R_{eq} = R/2$).*
 
 ## Vocabulaire / notions
 

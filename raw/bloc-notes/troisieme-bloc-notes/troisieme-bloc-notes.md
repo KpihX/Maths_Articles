@@ -738,10 +738,10 @@ En conclusion il vaut mieux croire en Dieu
 
 ## Figures
 
-- **p.3 — hexagone inscrit** : `assets/hexagone-cercle.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_hexagone_cercle.py` (vérifié `uv run`, grille `#9db3d8`).
-- **p.8 — Thalès « Où est l'erreur ? »** : `assets/thales-erreur.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_thales_erreur.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
-- **p.10 — demi-cercles π = 2** : `assets/demicercles-pi2.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_demicercles_pi2.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
-- **p.27–28 — cercle trigonométrique** : `assets/cercle-trigo.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_cercle_trigo.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
+- **p.3 — hexagone inscrit** : `assets/hexagone-cercle.png` — script `~/Labs/Explore/lab/scripts/reproduce_hexagone_cercle.py` (vérifié `uv run`, grille `#9db3d8`).
+- **p.8 — Thalès « Où est l'erreur ? »** : `assets/thales-erreur.png` — script `~/Labs/Explore/lab/scripts/reproduce_thales_erreur.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
+- **p.10 — demi-cercles π = 2** : `assets/demicercles-pi2.png` — script `~/Labs/Explore/lab/scripts/reproduce_demicercles_pi2.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
+- **p.27–28 — cercle trigonométrique** : `assets/cercle-trigo.png` — script `~/Labs/Explore/lab/scripts/reproduce_cercle_trigo.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes).
 - **p.7 — carré magique de Lo Shu** : tableau ASCII dans le corps (sommes à 15), pas de PNG — tracé texte suffisant, rien de plus à coder.
 
 ## Vocabulaire

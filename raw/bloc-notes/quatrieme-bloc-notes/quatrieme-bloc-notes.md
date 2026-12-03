@@ -4,7 +4,7 @@
 
 Source : `quatrieme-bloc-notes.pdf` (215 pages, 142 Mo). Carnet quadrillé, stylo bleu + rouge.
 Méthode : mot-à-mot, orthographe/notations d'origine conservées, figures rebuildées, erreurs signalées `[Correction]`.
-FORME (à appliquer à la passe finale) : titres soulignés rendus en rouge au rendu md ; figures reproduites via `lab/scripts` dans `assets/` et embed dans le md.
+FORME (APPLIQUÉE le 2026-09-08, vérifiée le 2026-09-19) : titres soulignés rendus en rouge au rendu md ; figures reproduites via `lab/scripts` dans `assets/` et embed dans le md. État mesuré : 184 Ko, 5045 lignes, 217 sections `## Page 1…215` plus `## Figures` et `## Vocabulaire` en fin, 22 figures PNG dans `assets/` et 44 embeds (gallery-only = 0).
 
 ---
 

@@ -74,7 +74,7 @@ càd $\lim_{n \to +\infty} \ln\left( \left( \frac{V_n}{V_{n_0}} \right)^{1/n} \r
 
 ![Deux cercles concentriques : le critère de d'Alembert et le critère de Cauchy — reproduction via lab/scripts/reproduce_cauchy_dalembert_cesaro_1.py](assets/criteres-cercles.png)
 
-Reproduction : `~/KpihX-Labs/Explore/lab/scripts/reproduce_cauchy_dalembert_cesaro_1.py` → `assets/criteres-cercles.png` (vérifié `uv run`, style stylo : grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
+Reproduction : `~/Labs/Explore/lab/scripts/reproduce_cauchy_dalembert_cesaro_1.py` → `assets/criteres-cercles.png` (vérifié `uv run`, style stylo : grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
 
 ## Vocabulaire
 

@@ -23,7 +23,7 @@ Le schéma EST la figure : arches de cycloïde. Reproduction paramétrique ($x =
 
 ![Cycloïde reproduite](assets/cycloide.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_cycloide-schema_1.py` — description précise : courbe grise épaisse à 5 arches tangentes à l'axe noir horizontal, grille bleu-gris, marques aux points de rebroussement, aspect non égal (arches aplaties comme l'original).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_cycloide-schema_1.py` — description précise : courbe grise épaisse à 5 arches tangentes à l'axe noir horizontal, grille bleu-gris, marques aux points de rebroussement, aspect non égal (arches aplaties comme l'original).*
 
 ## Vocabulaire / notions
 

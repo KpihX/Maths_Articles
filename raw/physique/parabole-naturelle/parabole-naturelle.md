@@ -24,7 +24,7 @@ La figure, c'est la photo elle-même (parabole du jet). Reproduction schématiqu
 
 ![Jet parabolique bassine vers seau](assets/jet-parabolique.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_parabole-naturelle_1.py` — description précise : courbe bleue $y = 1.6x - 0.85x^2 + 0.55$, rectangle bleu « bassine » à gauche, petit rectangle « seau » à droite, légende « jet parabolique ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_parabole-naturelle_1.py` — description précise : courbe bleue $y = 1.6x - 0.85x^2 + 0.55$, rectangle bleu « bassine » à gauche, petit rectangle « seau » à droite, légende « jet parabolique ».*
 
 ## Vocabulaire / notions
 

@@ -41,13 +41,13 @@ Cinq schémas de réduction par symétrie/antisymétrie : réseau carré → los
 
 ![Réseau et réductions par symétrie](assets/reseau-symetries.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_reseaux-symetries_1.py` — losange résistif (arêtes $R$) et sa chaîne de réductions $\equiv$.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_reseaux-symetries_1.py` — losange résistif (arêtes $R$) et sa chaîne de réductions $\equiv$.*
 
 Éclaté en 5 panneaux (un par $\equiv$ de la chaîne) :
 
 ![Chaîne de réduction en 5 panneaux](assets/reseau-symetries-5-panneaux.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_reseaux-symetries_2.py` (uv run) — (1) carré/losange $R$/côté $A \to B$, (2) bandes $2R$/$4R$/$4R$/$2R$, (3) hexagone $6 \times R + 2 \times 4R$, (4) pentagone $4R$/$4R$ + $2R$/$2R$, (5) calculs de marge $\to R_{eq} = 4R/2 = 2R$ (valeurs [lecture incertaine], voir transcription).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_reseaux-symetries_2.py` (uv run) — (1) carré/losange $R$/côté $A \to B$, (2) bandes $2R$/$4R$/$4R$/$2R$, (3) hexagone $6 \times R + 2 \times 4R$, (4) pentagone $4R$/$4R$ + $2R$/$2R$, (5) calculs de marge $\to R_{eq} = 4R/2 = 2R$ (valeurs [lecture incertaine], voir transcription).*
 
 ## Vocabulaire / notions
 

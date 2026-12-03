@@ -71,7 +71,7 @@ Reproduction (courbe verte d'origine rendue rouge, convention « stylo » du lot
 ## Figures
 
 - Fig. 1 (p. 3) : capture d'écran GeoGebra — nuage de points bleus en escalier ($U_n$, paliers $1, 2, 3, \dots$), courbe verte de l'équivalent $(1+\sqrt{8n-7})/2$ ; axes $\approx 0$–$98$ / $0$–$44$, quadrillage — vérifiée sur source le 2026-09-07 (rendu `/tmp/qas/`), confirmée sans relecture ce passage (limite 16 p). Embed en `## Page 3 (figure)` ci-dessus.
-- Reproduction : `~/KpihX-Labs/Explore/lab/scripts/reproduce_suite_croissante_1.py` → `assets/suite-croissante.png` (vérifié `uv run`, style stylo : grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
+- Reproduction : `~/Labs/Explore/lab/scripts/reproduce_suite_croissante_1.py` → `assets/suite-croissante.png` (vérifié `uv run`, style stylo : grille `#9db3d8`, `tick_params` sans étiquettes, jamais `axis("off")`).
 
 ## Vocabulaire
 

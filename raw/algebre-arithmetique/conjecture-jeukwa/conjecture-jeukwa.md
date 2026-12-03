@@ -43,7 +43,7 @@ Pas de schéma dessiné ; la « figure » est l'opération de concaténation (de
 
 ![Concaténation](assets/concatenation.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_conjecture-jeukwa_1.py` — description précise : deux rectangles (bleu « 50 », rouge « 50 ») accolés, titre « Σ(1..100) = 5050 = « 50 » concat « 50 » », légende « 10ⁿ/2 concat 10ⁿ/2 ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_conjecture-jeukwa_1.py` — description précise : deux rectangles (bleu « 50 », rouge « 50 ») accolés, titre « Σ(1..100) = 5050 = « 50 » concat « 50 » », légende « 10ⁿ/2 concat 10ⁿ/2 ».*
 
 ## Vocabulaire / notions
 

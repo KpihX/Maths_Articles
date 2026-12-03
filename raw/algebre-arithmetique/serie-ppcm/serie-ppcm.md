@@ -33,7 +33,7 @@ Pas de schéma géométrique sur le manuscrit (texte seul). Reproduction illustr
 
 ![Domination de la série du ppcm](assets/serie-ppcm.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_serie-ppcm_1.py` — barres $U_n = 1/\mathrm{ppcm}(1..n)$ vs $1/n(n-1)$, $n = 2..8$ (échelle log).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_serie-ppcm_1.py` — barres $U_n = 1/\mathrm{ppcm}(1..n)$ vs $1/n(n-1)$, $n = 2..8$ (échelle log).*
 
 ## Vocabulaire / notions
 

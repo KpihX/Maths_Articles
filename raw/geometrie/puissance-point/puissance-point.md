@@ -29,7 +29,7 @@ Schéma du manuscrit (cercle $C$, sécante $M$–$A$–$B$) + reproduction :
 
 ![Puissance d'un point : secante MAB et tangente](assets/puissance-point.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_puissance-point_1.py` — description précise : cercle unité bleu centré en $O$, point rouge $M$ extérieur, sécante bleue $M$–$A$–$B$, tangente rouge $MT$, légende « $P(M) = MA \cdot MB = MO^2 - R^2$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_puissance-point_1.py` — description précise : cercle unité bleu centré en $O$, point rouge $M$ extérieur, sécante bleue $M$–$A$–$B$, tangente rouge $MT$, légende « $P(M) = MA \cdot MB = MO^2 - R^2$ ».*
 
 ## Vocabulaire / notions
 

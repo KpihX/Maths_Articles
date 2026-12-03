@@ -53,7 +53,7 @@ Pas de schéma sur le manuscrit. Illustration de l'idéal $m\mathbb{Z}$ engendr�
 
 ![Idéal mZ et générateurs](assets/ideal-mz.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_bezout-hint_1.py`.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_bezout-hint_1.py`.*
 
 ## Vocabulaire / notions
 

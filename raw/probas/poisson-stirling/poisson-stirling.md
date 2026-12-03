@@ -43,7 +43,7 @@ Pas de schéma sur le manuscrit. Limite binomiale → Poisson ($\lambda = 4$) et
 
 ![Loi de Poisson limite, approche Stirling](assets/poisson-stirling-convergence.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_poisson-stirling_1.py` — description précise : barres bleues $e^{-\lambda}\lambda^K/K!$ pour $K = 0..11$, courbe rouge pointillée gaussienne (Stirling), légende « $\lim C(T,K)(\lambda/T)^K\ldots = e^{-\lambda}\lambda^K/K!$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_poisson-stirling_1.py` — description précise : barres bleues $e^{-\lambda}\lambda^K/K!$ pour $K = 0..11$, courbe rouge pointillée gaussienne (Stirling), légende « $\lim C(T,K)(\lambda/T)^K\ldots = e^{-\lambda}\lambda^K/K!$ ».*
 
 ## Vocabulaire / notions
 

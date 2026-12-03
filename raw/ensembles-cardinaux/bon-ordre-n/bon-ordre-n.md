@@ -61,7 +61,7 @@ Pas de schéma sur le manuscrit. Illustration du principe (partie $A$ en bleu, m
 
 ![Bon ordre de N](assets/bon-ordre.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_bon-ordre-n_1.py`.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_bon-ordre-n_1.py`.*
 
 ## Vocabulaire / notions
 

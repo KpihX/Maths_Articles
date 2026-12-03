@@ -41,7 +41,7 @@ Schéma du manuscrit (cercle + rayons depuis le pôle $N$ vers la tangente en $S
 
 ![Projection stéréographique du cercle sur la tangente](assets/projection-stereo.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_projection-stereographique_1.py` — description précise : cercle unité bleu, pôle $N$ rouge en haut, droite tangente en $S$ en bas, rayons rouges $N \to M \to m$ pour 4 points $M(x,y)$, légende « $M(x,y) \to m$ ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_projection-stereographique_1.py` — description précise : cercle unité bleu, pôle $N$ rouge en haut, droite tangente en $S$ en bas, rayons rouges $N \to M \to m$ pour 4 points $M(x,y)$, légende « $M(x,y) \to m$ ».*
 
 ## Vocabulaire / notions
 

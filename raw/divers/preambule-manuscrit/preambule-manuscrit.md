@@ -27,7 +27,7 @@ La figure, c'est le dessin lui-même. Reproduction schématique (silhouettes + b
 
 ![Deux personnages, reproduction schématique](assets/deux-personnages.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_preambule-manuscrit_1.py` — description précise : deux cercles (têtes), deux rectangles à 6 bandes colorées, bras tendu du personnage de gauche, légende « dessin d'enfant : deux personnages ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_preambule-manuscrit_1.py` — description précise : deux cercles (têtes), deux rectangles à 6 bandes colorées, bras tendu du personnage de gauche, légende « dessin d'enfant : deux personnages ».*
 
 ## Vocabulaire / notions
 

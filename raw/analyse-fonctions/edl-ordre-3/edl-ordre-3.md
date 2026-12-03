@@ -259,7 +259,7 @@ Donc $\boxed{E = \left\{f : \mathbb{R} \longrightarrow \mathbb{R} \;/\; x \mapst
 
 ## Figures
 
-- p. 6, graphes $(C_0)$/$ (C_1)$ de $f_0(x)=e^x$ et $f_1(x)=xe^x$ + tableau de variations : `assets/courbes-c0-c1.png` — script `~/KpihX-Labs/Explore/lab/scripts/reproduce_edl-ordre-3_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible (ligne 195). P. 2–5, p. 7 non relues (limite 20 p.) — aucune autre figure mentionnée.
+- p. 6, graphes $(C_0)$/$ (C_1)$ de $f_0(x)=e^x$ et $f_1(x)=xe^x$ + tableau de variations : `assets/courbes-c0-c1.png` — script `~/Labs/Explore/lab/scripts/reproduce_edl-ordre-3_1.py` (vérifié `uv run`, grille `#9db3d8`, `tick_params` sans étiquettes). Embed visible (ligne 195). P. 2–5, p. 7 non relues (limite 20 p.) — aucune autre figure mentionnée.
 
 > 🗑️ **Doublon éliminé (2026-09-07) :** `../fonctions-espaces-vectoriels/fonctions-espaces-vectoriels.pdf` — md5 identique (`7940fc639918823f86cee2ea5215fb80`), PNG `assets/courbes-c0-c1.png` byte-identique (`dab41191f162b10bf23602dfff1d4339`, 1 seul conservé ici), md texte identique (±3 lignes d'en-tête/Figures/Vocabulaire), rendus p.1+p.6 pixel-identiques (`/tmp/mdt/E-*.png`). Dossier `fonctions-espaces-vectoriels/` supprimé, ce dossier (nom exact) est conservé.
 

@@ -53,7 +53,7 @@ Pas de schéma géométrique sur le manuscrit (calcul seul). Reproduction illust
 
 ![Graphe et dérivées croisées](assets/schwarz-derivees.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_schwarz-derivees-partielles_1.py` — nappe $f(x,y) = x^2y + y^3$ et tangentes partielles en un point.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_schwarz-derivees-partielles_1.py` — nappe $f(x,y) = x^2y + y^3$ et tangentes partielles en un point.*
 
 ## Vocabulaire / notions
 

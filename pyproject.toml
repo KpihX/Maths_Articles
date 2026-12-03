@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "edge-tts>=7.2.8",
     "ipykernel>=7.4.0",
+    "kagglehub[hf-datasets,pandas-datasets,polars-datasets]>=1.0.2",
     "manim>=0.21.0",
     "matplotlib>=3.10.8",
     "numpy>=2.4.4",

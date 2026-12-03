@@ -37,7 +37,7 @@ Un schéma : le circuit à $b = 2$ (deux nœuds, deux branches à résistances e
 
 ![Circuit à deux branches et relation](assets/topologie-circuit.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_topologie-circuits_1.py` — graphe $(n=2, b=3, m=2)$ vérifiant $b = (n-1) + m$, plus cas $b = 2$ du manuscrit.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_topologie-circuits_1.py` — graphe $(n=2, b=3, m=2)$ vérifiant $b = (n-1) + m$, plus cas $b = 2$ du manuscrit.*
 
 ## Vocabulaire / notions
 

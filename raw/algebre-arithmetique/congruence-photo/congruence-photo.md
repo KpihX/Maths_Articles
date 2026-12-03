@@ -39,7 +39,7 @@ Pas de schéma tracé sur le manuscrit (calculs seuls). Reproduction du sens ari
 
 ![Solutions de 8x ≡ 8 [12]](assets/congruence-solutions.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_congruence-photo_1.py` — résidus $0$–$11$ (bleu), solutions $(E_1)$ en rouge, grille `#9db3d8`.*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_congruence-photo_1.py` — résidus $0$–$11$ (bleu), solutions $(E_1)$ en rouge, grille `#9db3d8`.*
 
 ## Vocabulaire / notions
 

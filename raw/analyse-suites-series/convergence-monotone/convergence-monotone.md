@@ -35,7 +35,7 @@ Pas de schéma sur le manuscrit. Illustration de la suite croissante majorée co
 
 ![Suite croissante et borne sup](assets/suite-sup.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_convergence-monotone_1.py` — description précise : points bleus $U_{n}$ croissants, ligne rouge pointillée $S = \sup$, bande rouge claire $[S-\varepsilon, S]$, légende « Un ↗, S−ε < Un ≤ S ».*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_convergence-monotone_1.py` — description précise : points bleus $U_{n}$ croissants, ligne rouge pointillée $S = \sup$, bande rouge claire $[S-\varepsilon, S]$, légende « Un ↗, S−ε < Un ≤ S ».*
 
 ## Vocabulaire / notions
 

@@ -56,13 +56,13 @@ Prise 1 — portion de nappe avec point $M$, deux vecteurs tangents (bleu) et no
 
 ![Nappe, tangents et normale](assets/surface-1.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_differentielle-surface_1.py` (ex-`reproduce_differentielle-surface-1_1.py`, exécuté avec `uv run`).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_differentielle-surface_1.py` (ex-`reproduce_differentielle-surface-1_1.py`, exécuté avec `uv run`).*
 
 Prise 2 — variante centrée sur les coordonnées cylindriques : cercle $r = \mathrm{cste}$, point $M$, base $(e_r, e_\theta)$, quadrillage bleu `#9db3d8`. PNG relu et conforme au passage cylindrique du manuscrit.
 
 ![Repère cylindrique M(r,θ,z)](assets/surface-2.png)
 
-*Script : `~/KpihX-Labs/Explore/lab/scripts/reproduce_differentielle-surface_2.py` (ex-`reproduce_differentielle-surface-2_1.py`, exécuté avec `uv run`).*
+*Script : `~/Labs/Explore/lab/scripts/reproduce_differentielle-surface_2.py` (ex-`reproduce_differentielle-surface-2_1.py`, exécuté avec `uv run`).*
 
 ## Vocabulaire / notions
 

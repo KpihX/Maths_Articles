@@ -1,8 +1,9 @@
 # MANIFEST — raw/ (inventaire exhaustif, rien oublié)
 
 > Généré le 2026-09-06 par scan `file -b` + `pdfinfo` des 240 sous-dossiers.
-> Statuts : TRANSCRIT (md jumeau présent) · LISIBLE À TRANSCRIRE (rien — 0 restant hors 4e) · CHIFFRÉ (illisible, clé MyScript/Nebo/Office à chasser, RIEN à supprimer — historique pré-2026-09-07) · RESTAURÉ Datas1 2026-09-07 — À TRANSCRIRE (fichier remplacé par version saine depuis `/run/media/kpihx/KpihX-Datas1/Travaux/`, vérifié `pdfinfo`/PIL, 0 défaut) · HORS-SCOPE (md volontairement absent) · EN PAUSE (4e bloc, reprise à la toute fin).
+> Statuts : TRANSCRIT (md jumeau présent) · LISIBLE À TRANSCRIRE (rien — 0 restant hors 4e) · CHIFFRÉ (illisible, clé MyScript/Nebo/Office à chasser, RIEN à supprimer — historique pré-2026-09-07) · RESTAURÉ Datas1 2026-09-07 — À TRANSCRIRE (fichier remplacé par version saine depuis `/run/media/kpihx/KpihX-Datas1/Travaux/`, vérifié `pdfinfo`/PIL, 0 défaut) · HORS-SCOPE (md volontairement absent) · EN PAUSE (4e bloc : **clos le 2026-09-19**, transcription 215/215 finie le 2026-09-07, FORME appliquée le 2026-09-08, plus aucun reliquat ; voir la ligne `bloc-notes/quatrieme-bloc-notes`).
 > Preuve d'intégrité : `FEAB.pdf` source md5 == raw md5 (`cf66907d08cc256f0581483823c7796a`) — le chiffrement est à la source, les copies sont intactes.
+> MAJ 2026-09-19 : CLOTURE DU 4e BLOC. La transcription du `quatrieme-bloc-notes` (215 pages) était déclarée EN PAUSE ; vérification faite, elle est **terminée depuis le 2026-09-07 (215/215)** et la FORME est **appliquée** (md de 184 Ko, 217 sections, 22 figures PNG reproduites dans `assets/` et embarquées, sections `## Figures` et `## Vocabulaire` en fin). La ligne passe de EN PAUSE à TRANSCRIT, annotation `ex-EN PAUSE` conservée. **Plus aucun reliquat sur les 232 dossiers.** Précision d'usage : le corpus `dessins-photos/` (28 pièces : peinture numérique, dessins DBZ à l'encre, dessins anatomiques, maquette de maison en carton, couture, tricotage, bricolage) est classé `IGNORED (pas de maths manuscrites)` par cet inventaire, qui poursuivait un but mathématique ; sa lecture artistique est désormais suivie dans `~/Labs/Explore/ART.md`.
 > MAJ 2026-09-08 — Réorganisation sémantique : `tableau-noir/` (59 dossiers, mix forme) dissous → reclassés par fond (algèbre 13, analyse-fonctions 9, analyse-intégrales 6, analyse-suites 6, géométrie 8, physique 10, probas 2, ensembles 2, nouveau `divers/` 3) ; 4 maths de `photos-dessins/` reclassées (pgcd→algèbre, cauchy+jacobien→analyse-fonctions, intégrale-trigo→analyse-intégrales) ; `photos-dessins/` → `dessins-photos/` (iconographie restante) ; `bloc-notes/` conservé (carnets transverses, intégrité). 232 dossiers, 13 thèmes.
 > MAJ 2026-09-07 — Restauration : 139 PDF remplacés depuis `Travaux/Documents/PDF/` (+1 depuis `Travaux/Images/2D/`, mapping sémantique slug→titre naturel, tables `/tmp/map-pdf.tsv` + cas spécial) et 90 images depuis `Travaux/Images/2D/` (table `/tmp/map-img.tsv`), tous `cp -p` + vérifiés (`pdfinfo` + `PIL.Image.verify/load`) — PDF-BAD=0, IMG-BAD=0. Les 228 lignes CHIFFRÉ passent à RESTAURÉ (annotation `ex-CHIFFRÉ` conservée comme historique).
 
@@ -103,7 +104,7 @@
 | bloc-notes/premiers-essais-03 | premiers-essais-03.pdf | TRANSCRIT (ex-CHIFFRÉ data, 3.6M) |
 | bloc-notes/premiers-essais-04 | premiers-essais-04.pdf | TRANSCRIT (ex-CHIFFRÉ data, 580K) |
 | bloc-notes/premiers-essais-05 | premiers-essais-05.pdf | IGNORED (exposé littéraire dactylographié Foxit) |
-| bloc-notes/quatrieme-bloc-notes | quatrieme-bloc-notes.pdf | EN PAUSE (reprise à la toute fin, p.14/215) |
+| bloc-notes/quatrieme-bloc-notes | quatrieme-bloc-notes.pdf | TRANSCRIT (ex-EN PAUSE ; 215/215, transcription finie le 2026-09-07, FORME appliquée le 2026-09-08 : 184 Ko, 217 sections, 22 figures PNG reproduites et embarquées, sections Figures et Vocabulaire en fin) |
 | bloc-notes/troisieme-bloc-notes | troisieme-bloc-notes.pdf | TRANSCRIT (33/33) |
 | ensembles-cardinaux/cantor-bernstein | cantor-bernstein.pdf | TRANSCRIT (ex-CHIFFRÉ data, 1.2M) |
 | ensembles-cardinaux/cardinal-parties-n | cardinal-parties-n.pdf | TRANSCRIT (ex-CHIFFRÉ OpenPGP Public Key, 908K) |
@@ -241,4 +242,4 @@
 | vie-enspy/management-humanitaire | management-humanitaire.pdf | IGNORED (rapport TextMaker natif) |
 | vie-enspy/ngum-a-jemea | ngum-a-jemea.pdf | TRANSCRIT (ex-CHIFFRÉ data, 352K) |
 
-**Totaux : 232 dossiers — 190 TRANSCRIT + 0 RESTAURÉ + 38 IGNORED + 3 HORS-SCOPE + 1 EN PAUSE (4e, 215/215 — transcription finie 2026-09-07, reste FORME).**
+**Totaux : 232 dossiers — 191 TRANSCRIT + 0 RESTAURÉ + 38 IGNORED + 3 HORS-SCOPE + 0 EN PAUSE (4e, 215/215 — transcription finie 2026-09-07, FORME appliquée le 2026-09-08, 4e bloc clos le 2026-09-19, plus aucun reliquat).**
