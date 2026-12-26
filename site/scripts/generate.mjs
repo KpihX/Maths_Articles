@@ -206,6 +206,25 @@ function rehypeInteractiveEmbeds() {
   };
 }
 
+/**
+ * remark-math treats single-line `$$...$$` as inline math, while Docsify/KaTeX
+ * treats it as display math. Promote full-line `$$...$$` blocks to multi-line
+ * display blocks so equations render centered and in displaystyle.
+ */
+function preprocessDisplayMath(md) {
+  return md
+    .split('\n')
+    .map((line) => {
+      const m = line.match(/^(\s*)\$\$(.+?)\$\$(.*)$/);
+      if (!m) return line;
+      const [, indent, body, tail] = m;
+      const out = [`${indent}$$`, `${indent}${body}`, `${indent}$$`];
+      if (tail.trim()) out.push(`${indent}${tail.trim()}`);
+      return out.join('\n');
+    })
+    .join('\n');
+}
+
 const processor = (toc, ids) =>
   unified()
     .use(remarkParse)
@@ -273,6 +292,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
     </div>
     <nav class="sidebar-nav">${navHtml}</nav>
     <div class="sidebar-foot">
+      <a href="https://www.facebook.com/profile.php?id=61598208715765" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="https://github.com/kpihx-labs/sciencurious" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://huggingface.co/spaces/KpihX/sciencurious" target="_blank" rel="noopener noreferrer">HF Space</a>
     </div>
@@ -417,7 +437,7 @@ async function main() {
     const ids = new Set();
     let body;
     try {
-      body = String(await processor(toc, ids).process(md));
+      body = String(await processor(toc, ids).process(preprocessDisplayMath(md)));
     } catch (err) {
       // Surface any KaTeX syntax problem with file context instead of failing silently.
       console.error(`  [render warning] ${src.rel}: ${err.message.split('\n')[0]}`);

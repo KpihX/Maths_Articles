@@ -9,6 +9,7 @@ Intuitive visual articles on mathematics, physics, and computer science.
 | Surface | URL |
 |---------|-----|
 | 🤗 **Hugging Face Static Space** (primary) | **[huggingface.co/spaces/KpihX/sciencurious](https://huggingface.co/spaces/KpihX/sciencurious)** |
+| ⚡ HF Static host (direct) | [kpihx-sciencurious.static.hf.space](https://kpihx-sciencurious.static.hf.space/) |
 | 🌐 GitHub Pages (preserved) | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
 | 🐙 GitHub source | [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious) |
 | 🦊 GitLab mirror | [gitlab.com/kpihx-labs/sciencurious](https://gitlab.com/kpihx-labs/sciencurious) |
@@ -82,4 +83,4 @@ make push                     # push source to github & gitlab (kpihx-labs)
 
 - GitHub: [kpihx-labs](https://github.com/kpihx-labs)
 - Email: kapoivha@gmail.com
-- YouTube: [@sciencurieux](https://youtube.com/@sciencurieux)
+- Facebook Page: [ScienCurious](https://www.facebook.com/profile.php?id=61598208715765)

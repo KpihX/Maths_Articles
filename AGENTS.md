@@ -15,7 +15,7 @@
 | Purpose | Intuitive visual articles on mathematics, physics, and CS |
 | Stack | Vite + remark/rehype + KaTeX + Mermaid/D3 → `dist/` · Docsify preserved for GitHub Pages |
 | Status | 🟢 Active |
-| HF Space URL | `https://huggingface.co/spaces/KpihX/sciencurious` (Static Space, primary) |
+| HF Space URL | `https://huggingface.co/spaces/KpihX/sciencurious` (Static Space, primary; direct host `https://kpihx-sciencurious.static.hf.space/`) |
 | GitHub Pages | `https://kpihx-labs.github.io/sciencurious/` (preserved) |
 | Repos | `https://github.com/kpihx-labs/sciencurious` · `https://gitlab.com/kpihx-labs/sciencurious` |
 | Remotes | `github` (kpihx-labs/sciencurious) · `gitlab` (kpihx-labs/sciencurious) · `hf` (spaces/KpihX/sciencurious) |

@@ -33,6 +33,7 @@ license: cc-by-4.0
 
 Intuitive visual articles on mathematics, physics, computer science and AI — 184+ illustrated articles with KaTeX math, diagrams and interactive visualizations.
 
+- Facebook Page: [ScienCurious](https://www.facebook.com/profile.php?id=61598208715765)
 - Source: [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious)
 - Also on [GitHub Pages](https://kpihx-labs.github.io/sciencurious/)
 
