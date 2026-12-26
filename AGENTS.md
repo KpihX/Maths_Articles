@@ -30,7 +30,7 @@ sciencurious/
 ├── computer_science/    ← CS topics (algorithme-kmp, parcours-graphes)
 ├── notepads/            ← 3-notepad/ · 4-notepad/ · feab/
 ├── ai/<article>/        ← article.md + assets/ (+ scripts/ si génération)
-├── assets/              ← brand hub: logo-nobg (logo), banner (page background)
+├── assets/              ← brand hub: logo-nobg (logo), sciencurious-bg (page background), banner (brand)
 ├── scripts/             ← shared Python helpers (article/formula tooling)
 ├── index.html           ← Docsify entry (VS Code dark theme + KaTeX + branding, GitHub Pages)
 ├── _sidebar.md          ← navigation (source of truth for both builders)

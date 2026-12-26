@@ -13,6 +13,9 @@
 - GitHub Pages Docsify root (`index.html` + `_sidebar.md`) and `github`/`gitlab` remotes preserved intact.
 - Fixed 5 stale links in source articles (`README.md`, `integration.md`, `carres-parfaits.md`, `parallelelotope-simplexe.md`, `4-notepad.md`).
 
+### Changed (follow-up)
+- Replaced the page background everywhere (Docsify `index.html` and static site CSS) with `assets/sciencurious-bg.png` (subtle scientific pattern) instead of the branding banner.
+
 ### Verified
 - `npm --prefix site run build` → 188 pages, 0 render failures; static link audit over 39,003 internal links / 496 images → 0 missing targets, 0 missing anchors, 0 missing images.
 - Live HF Space visually verified with browser-proxy (dark/light theme, KaTeX formulas, diagrams/schemas, sidebar, search, assets).
