@@ -28,7 +28,37 @@ function setSidebar(open) {
 menuToggle?.addEventListener('click', () => setSidebar(!document.body.classList.contains('sidebar-open')));
 backdrop?.addEventListener('click', () => setSidebar(false));
 
-/* ------------------------------ active nav ------------------------------- */
+/* ------------------- sidebar collapse state & active nav ------------------ */
+// Collapsed/expanded state is owned by the user and persisted in localStorage.
+// Navigating to another article only reveals the active item's ancestors when
+// the user has not explicitly collapsed them; unrelated sections never change.
+const NAV_STATE_KEY = 'sciencurious-nav-state';
+let navState = {};
+try { navState = JSON.parse(localStorage.getItem(NAV_STATE_KEY) || '{}'); } catch (_) { navState = {}; }
+const navGroups = Array.from(document.querySelectorAll('.sidebar-nav .nav-group'));
+navGroups.forEach((g, i) => {
+  if (!g.dataset.navId) {
+    const label = g.querySelector(':scope > summary')?.textContent?.trim() || `group-${i}`;
+    g.dataset.navId = label.toLowerCase().replace(/\s+/g, '-');
+  }
+});
+const setGroupOpen = (g, open) => {
+  g.dataset.restoring = 'true';
+  g.open = open;
+  delete g.dataset.restoring;
+};
+// Restore explicit user choices; default stays expanded (server-rendered `open`)
+for (const g of navGroups) {
+  if (navState[g.dataset.navId] === false) setGroupOpen(g, false);
+  else if (navState[g.dataset.navId] === true) setGroupOpen(g, true);
+}
+for (const g of navGroups) {
+  g.addEventListener('toggle', () => {
+    if (g.dataset.restoring) return;
+    navState[g.dataset.navId] = g.open;
+    try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(navState)); } catch (_) {}
+  });
+}
 const navLinks = Array.from(document.querySelectorAll('.sidebar-nav .nav-link'));
 const currentPath = location.pathname.replace(/\/(index\.html)?$/, '/');
 for (const a of navLinks) {
@@ -37,7 +67,7 @@ for (const a of navLinks) {
     a.setAttribute('aria-current', 'page');
     let el = a.parentElement;
     while (el && el !== sidebar) {
-      if (el.tagName === 'DETAILS') el.open = true;
+      if (el.tagName === 'DETAILS' && navState[el.dataset.navId] !== false) setGroupOpen(el, true);
       el = el.parentElement;
     }
   }
