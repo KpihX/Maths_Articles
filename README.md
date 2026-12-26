@@ -4,9 +4,16 @@ Intuitive visual articles on mathematics, physics, and computer science.
 
 **Philosophy:** complex ideas deserve visual clarity. Every article aims to make you *see* the concept, not just read about it. Rigorous but accessible — formulas meet intuition.
 
-## Live Site
+## Live Sites & Repositories
 
-**[ScienCurious on GitHub Pages](https://kpihx.github.io/sciencurious/)**
+| Surface | URL |
+|---------|-----|
+| 🤗 **Hugging Face Static Space** (primary) | **[huggingface.co/spaces/KpihX/sciencurious](https://huggingface.co/spaces/KpihX/sciencurious)** |
+| 🌐 GitHub Pages (preserved) | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
+| 🐙 GitHub source | [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious) |
+| 🦊 GitLab mirror | [gitlab.com/kpihx-labs/sciencurious](https://gitlab.com/kpihx-labs/sciencurious) |
+
+> Both static hosts are live: GitHub Pages keeps serving the Docsify root (`index.html`, `_sidebar.md`), while the Hugging Face Static Space serves the compiled `dist/` site built by `site/`.
 
 ## Articles
 
@@ -14,11 +21,20 @@ Intuitive visual articles on mathematics, physics, and computer science.
 
 | Article | Topic | Status |
 |---------|-------|--------|
-| [The Integration Odyssey](math/integration/integration.md) | Riemann → Lebesgue → K-H → Ito → Feynman | Published |
+| [The Integration Odyssey](maths/analyse/analyse-integrales/integration/integration.md) | Riemann → Lebesgue → K-H → Ito → Feynman | Published |
+| [Distribution de Dirichlet](maths/probas/distribution-dirichlet/distribution-dirichlet.md) | Normalisation, jacobien, marginales Beta, espérance | New |
+| [Intégrale de log(sin)](maths/analyse/analyse-integrales/integrale-log-sinus/integrale-log-sinus.md) | Convergence, substitution, résultat $-\frac{\pi}{2}\ln 2$ | New |
+| [Somme des cosinus](maths/analyse/analyse-suites-series/somme-cosinus/somme-cosinus.md) | Borne inférieure $\sum \lvert\cos k\rvert \ge n/4$, étude de $f(x)$ | New |
+| [Parallélotope & Simplexe](maths/geometrie/parallelelotope-simplexe/parallelelotope-simplexe.md) | Matrice de Gram, volumes, récurrence $a^k/k!$ | New |
 
 ### Computer Science
 
-*Coming soon — Transformers, algorithms, systems.*
+| Article | Topic | Status |
+|---------|-------|--------|
+| [Algorithme KMP](computer_science/algorithme-kmp/algorithme-kmp.md) | Knuth–Morris–Pratt string search | Manuscript |
+| [Parcours de graphes](computer_science/parcours-graphes/parcours-graphes.md) | Graph traversal | Manuscript |
+
+The complete navigation — 184 articles across all domains — lives in the generated sidebar (`_sidebar.md`).
 
 ### AI
 
@@ -29,7 +45,7 @@ Intuitive visual articles on mathematics, physics, and computer science.
 
 ### Physics
 
-*Coming soon — relativity, quantum, thermodynamics.*
+23 manuscript articles: electromagnetism (Ampère, Stokes, nabla, dipoles), mechanics (cinematics, kinetic energy, springs, coupled mass-spring, pressure, torseurs), waves and optics (chain of waves, reflection grating, loupe), thermodynamics (adiabatic Laplace), and more. Full list in the sidebar.
 
 ## Vision
 
@@ -45,14 +61,25 @@ Article (Markdown + KaTeX)
 
 ## Stack
 
-- [Docsify](https://docsify.js.org/) — VS Code dark theme, sidebar navigation, full-text search
-- [KaTeX](https://katex.org/) — client-side LaTeX rendering
-- GitHub Pages — static hosting
+- **Static builder** (`site/`, Vite + remark/rehype) — compiles all `.md` articles + `assets/` into `dist/` with sidebar navigation, dark/light theme, heading anchors, full-text search, prev/next pager, image lightbox
+- [KaTeX](https://katex.org/) — build-time LaTeX rendering (HTML + MathML, self-hosted fonts)
+- [Mermaid](https://mermaid.js.org/) & [D3.js](https://d3js.org/) — lazy-loaded diagram / interactive HTML embed support
+- **Hugging Face Static Space** (`sdk: static`) — primary static hosting, deployed via `make deploy-hf`
+- **Docsify** (`index.html` + `_sidebar.md`) + GitHub Pages — preserved source view
+
+## Build & Deploy
+
+```bash
+npm --prefix site install     # once
+make build                    # compile all articles + assets → dist/
+make deploy-hf                # build + push dist/ to the HF Static Space
+make push                     # push source to github & gitlab (kpihx-labs)
+```
 
 ## Author
 
 **KpihX** — Applied Math & CS, Ecole Polytechnique X24.
 
-- GitHub: [KpihX](https://github.com/KpihX)
+- GitHub: [kpihx-labs](https://github.com/kpihx-labs)
 - Email: kapoivha@gmail.com
 - YouTube: [@sciencurieux](https://youtube.com/@sciencurieux)

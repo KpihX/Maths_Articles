@@ -4,16 +4,23 @@
 
 ---
 
+## 🌐 Live Sites & Repositories
+
+- 🤗 Hugging Face Static Space: https://huggingface.co/spaces/KpihX/sciencurious
+- 🌐 GitHub Pages: https://kpihx-labs.github.io/sciencurious/
+- 🐙 GitHub: https://github.com/kpihx-labs/sciencurious
+- 🦊 GitLab: https://gitlab.com/kpihx-labs/sciencurious
+
 ## ✅ Immediate TODOs (merged from TODO.md, 2026-09-05)
 
 ### Content
-- [ ] Add visual diagrams (Manim/D3/Mermaid) to Integration article
+- [ ] Add visual diagrams (Manim/D3/Mermaid) to Integration article — Mermaid/D3/interactive HTML now supported by the static builder
 - [ ] Write article: "Transformers — A Visual Journey" (CS/AI)
 - [ ] Write article: "Fourier — Seeing Sound" (Math/Physics)
 
 ### Infrastructure
 - [ ] Set up automated visual generation pipeline (code-as-visual)
-- [ ] Add Mermaid plugin to Docsify for inline diagrams
+- [x] Mermaid/D3/interactive HTML support in the static builder (`make build` / `make deploy-hf`)
 - [ ] Explore Manim integration for animated math explanations
 
 ---
