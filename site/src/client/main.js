@@ -229,15 +229,16 @@ async function renderMermaid() {
     });
     const mermaid = await mermaidPromise;
     for (const el of diagrams) {
-      if (el.dataset.rendered) {
+      if (el.dataset.rendered || el.dataset.source) {
         delete el.dataset.rendered;
-        el.innerHTML = el.dataset.source;
+        delete el.dataset.processed; // Mermaid v11 skips nodes marked as processed
+        el.textContent = el.dataset.source;
       } else {
-        el.dataset.source = el.innerHTML;
+        el.dataset.source = el.textContent.trim();
       }
     }
     await mermaid.run({ nodes: diagrams });
-    for (const el of diagrams) el.dataset.rendered = 'true';
+    for (const el of diagrams) { el.dataset.rendered = 'true'; delete el.dataset.processed; }
   } catch (err) {
     console.error('Mermaid render failed:', err);
   }
