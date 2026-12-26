@@ -228,17 +228,15 @@ async function renderMermaid() {
       return mermaid;
     });
     const mermaid = await mermaidPromise;
-    for (const el of diagrams) {
-      if (el.dataset.rendered || el.dataset.source) {
-        delete el.dataset.rendered;
-        delete el.dataset.processed; // Mermaid v11 skips nodes marked as processed
-        el.textContent = el.dataset.source;
-      } else {
-        el.dataset.source = el.textContent.trim();
-      }
+    // Mermaid.run reads element.innerHTML (which HTML-escapes `>` to `&gt;`,
+    // breaking arrows). Use mermaid.render with the decoded textContent instead.
+    for (const [i, el] of diagrams.entries()) {
+      if (!el.dataset.source) el.dataset.source = el.textContent.trim();
+      delete el.dataset.processed;
+      const { svg } = await mermaid.render(`sc-mermaid-${i}-${Date.now()}`, el.dataset.source);
+      el.innerHTML = svg;
+      el.dataset.rendered = 'true';
     }
-    await mermaid.run({ nodes: diagrams });
-    for (const el of diagrams) { el.dataset.rendered = 'true'; delete el.dataset.processed; }
   } catch (err) {
     console.error('Mermaid render failed:', err);
   }
