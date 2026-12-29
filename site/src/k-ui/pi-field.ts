@@ -1,15 +1,15 @@
 /**
- * k-ui - M1 Flux Fluide / V2 Coins Degrades: persistent π particle field engine
+ * pi-ui - M1 Orthogonal Flux / V2 Coins Degrades: persistent π particle field engine
  * Fixed 13.5px π glyphs on a 15px grid with constant-area SVG/text rendering.
  * The same π glyphs travel along organic Bézier arcs between motifs (band spatial
  * pairing, soft mitosis / fusion, no fade-out / fade-in blinking).
  * Settled background π are 100% grid-aligned, immutable and uniformly opaque.
  *
  * Declarative HTML API (zero per-page JS needed):
- *   <canvas class="k-pi-canvas" data-pi-default="text:KπX-Labs" data-pi-cycle="text:KπX-Labs,shape:pi,shape:africa,shape:europe"></canvas>
+ *   <canvas class="k-pi-canvas" data-pi-default="shape:pi" data-pi-cycle="shape:pi,shape:africa,shape:globe,text:LABS"></canvas>
  *   <section data-pi-section="shape:africa">...</section>
- *   <a data-pi="auto"><h3>Fluid</h3></a>
- *   <div data-pi="shape:europe">X</div>
+ *   <a data-pi="auto"><h3>Project</h3></a>
+ *   <div data-pi="shape:world">X</div>
  *
  * Discreet background framing on hover / keyboard focus of:
  *   .k-card, .card, .k-btn, .btn-primary, .btn-ghost, [data-pi-frame]
@@ -25,10 +25,11 @@ export interface PiFieldOptions {
   coverageW?: number;
   coverageH?: number;
   cycleMs?: number;
+  crownStyle?: "A" | "B";
 }
 
 interface ParsedSpec {
-  type: "text" | "shape";
+  type: "text" | "shape" | "crown";
   value: string;
 }
 
@@ -87,6 +88,10 @@ const FRAME_EDGE_FADE = 0.35;
 
 function parseSpec(raw: string): ParsedSpec {
   const trimmed = raw.trim();
+  if (trimmed.startsWith("crown:")) {
+    const val = trimmed.slice(6).trim().toLowerCase();
+    return { type: "crown", value: val === "pi" ? "pi" : "kpihx" };
+  }
   if (trimmed.startsWith("shape:")) {
     return { type: "shape", value: trimmed.slice(6).trim().toLowerCase() };
   }
@@ -162,6 +167,7 @@ export function initPiField(options: PiFieldOptions): () => void {
     coverageW = 0.85,
     coverageH = 0.76,
     cycleMs = 8000,
+    crownStyle = canvas.dataset.piCrownStyle === "B" ? "B" : "A",
   } = options;
 
   const ctx = canvas.getContext("2d");
@@ -184,10 +190,12 @@ export function initPiField(options: PiFieldOptions): () => void {
   let particles: Particle[] = [];
   let morphStart = 0;
   let morphDur = 1350;
+  let crownSettleAt = 0;
+  let crownOverlay: { x: number; y: number; w: number; h: number; fontPx: number } | null = null;
   let activeFrame: HTMLElement | null = null;
   let destroyed = false;
 
-  const defaultAttr = canvas.dataset.piDefault || "text:KπX-Labs";
+  const defaultAttr = canvas.dataset.piDefault || "shape:pi";
   const cycleAttr = canvas.dataset.piCycle || "";
   const cycleList = cycleAttr
     ? cycleAttr.split(",").map((s) => parseSpec(s)).filter((s) => s.value)
@@ -250,7 +258,72 @@ export function initPiField(options: PiFieldOptions): () => void {
     const bx = Math.floor((COLS - boxW) * 0.5);
     const by = Math.floor((ROWS - boxH) * 0.48);
 
-    if (spec.type === "shape" && svgShape && svgShape.paths.length > 0) {
+    if (spec.type === "crown") {
+      const variant = spec.value;
+      const bw = Math.floor(COLS * 0.76);
+      const bh = Math.floor(ROWS * 0.80);
+      const ox = Math.floor((COLS - bw) * 0.5);
+      const oy = Math.floor((ROWS - bh) * 0.47);
+      const axN = variant === "kpihx" ? 204 / 600 : 155 / 600;
+      const ayN = variant === "kpihx" ? 52 / 330 : 46 / 330;
+      const awN = variant === "kpihx" ? 192 / 600 : 290 / 600;
+      const ahN = variant === "kpihx" ? 86 / 330 : 90 / 330;
+
+      mctx.save();
+      mctx.translate(ox, oy);
+      mctx.scale(bw / 64, bh / 34);
+      mctx.strokeStyle = "#fff";
+      mctx.lineCap = "round";
+      mctx.lineJoin = "round";
+      if (variant === "kpihx") {
+        mctx.lineWidth = 3.6;
+        mctx.beginPath();
+        mctx.moveTo(7, 3); mctx.lineTo(7, 31);
+        mctx.moveTo(19, 3); mctx.lineTo(8, 17); mctx.lineTo(20, 31);
+        mctx.stroke();
+        mctx.lineWidth = 3.2;
+        mctx.beginPath();
+        mctx.moveTo(22, 17); mctx.lineTo(42, 17);
+        mctx.moveTo(26, 17); mctx.lineTo(26, 31);
+        mctx.moveTo(38, 17); mctx.lineTo(38, 31);
+        mctx.stroke();
+        mctx.lineWidth = 3.6;
+        mctx.beginPath();
+        mctx.moveTo(45, 3); mctx.lineTo(59, 31);
+        mctx.moveTo(59, 3); mctx.lineTo(45, 31);
+        mctx.stroke();
+      } else {
+        mctx.lineWidth = 4.2;
+        mctx.beginPath();
+        mctx.moveTo(14, 16); mctx.lineTo(50, 16);
+        mctx.moveTo(20, 16); mctx.lineTo(20, 31);
+        mctx.moveTo(44, 16); mctx.lineTo(44, 31);
+        mctx.stroke();
+      }
+      mctx.restore();
+
+      const ax = ox + bw * axN, ay = oy + bh * ayN;
+      const aw = bw * awN, ah = bh * ahN;
+      if (crownStyle === "B") {
+        let fs = Math.max(2, Math.floor(Math.min(ah * 0.82, aw * 0.14)));
+        mctx.font = `700 ${fs}px "Inter", sans-serif`;
+        const tw = mctx.measureText("KπX-Labs").width || 1;
+        if (tw > aw * 0.96) {
+          fs = Math.max(2, Math.floor(fs * ((aw * 0.96) / tw)));
+          mctx.font = `700 ${fs}px "Inter", sans-serif`;
+        }
+        mctx.textAlign = "center";
+        mctx.textBaseline = "middle";
+        mctx.fillText("KπX-Labs", ax + aw / 2, ay + ah / 2);
+      }
+      crownOverlay = {
+        x: ax * cellPx,
+        y: ay * cellPx,
+        w: aw * cellPx,
+        h: ah * cellPx,
+        fontPx: Math.max(10, Math.round(Math.min(ah * cellPx * 0.34, aw * cellPx * 0.14)))
+      };
+    } else if (spec.type === "shape" && svgShape && svgShape.paths.length > 0) {
       const scale = Math.min(boxW / svgShape.vbW, boxH / svgShape.vbH);
       const drawW = svgShape.vbW * scale;
       const drawH = svgShape.vbH * scale;
@@ -348,6 +421,7 @@ export function initPiField(options: PiFieldOptions): () => void {
       particles = targets.map((t) => makeParticle(t.x, t.y, t.x, t.y, 1, 1, 0, 0, "keep"));
       morphStart = now;
       morphDur = 1350;
+      crownSettleAt = spec.type === "crown" && crownStyle === "A" ? (reducedMotion ? 0 : now + 600) : 0;
       if (reducedMotion) drawFrame(0);
       return;
     }
@@ -392,6 +466,7 @@ export function initPiField(options: PiFieldOptions): () => void {
     particles = next;
     morphStart = now;
     morphDur = 1350;
+    crownSettleAt = spec.type === "crown" && crownStyle === "A" ? now + morphDur + 260 : 0;
     if (activeFrame) attachFrame(activeFrame);
   }
 
@@ -457,6 +532,7 @@ export function initPiField(options: PiFieldOptions): () => void {
     const style = getComputedStyle(html);
     const rgb = style.getPropertyValue("--k-pi-rgb").trim() || "224, 224, 228";
     const baseAlpha = Math.min(0.65, parseFloat(style.getPropertyValue("--k-pi-alpha")) || 0.25);
+    const dark = html.dataset.theme !== "light";
 
     ctx!.font = `500 ${fontPx}px "JetBrains Mono", monospace`;
     ctx!.textAlign = "center";
@@ -519,6 +595,25 @@ export function initPiField(options: PiFieldOptions): () => void {
       const a = baseAlpha * p.alpha;
       ctx!.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
       ctx!.fillText("π", Math.round(p.x), Math.round(p.y));
+    }
+
+    // Crown Style A (canonical): crisp T3 Net typography in the alcove above pi,
+    // smooth fade-in once the M1 Flux Fluide morph settles.
+    if (crownStyle === "A" && currentSpec.type === "crown" && crownOverlay && crownSettleAt > 0) {
+      const raw = Math.max(0, Math.min(1, (now - crownSettleAt) / 620));
+      if (raw > 0) {
+        const a = easeInOutCubic(raw);
+        ctx!.save();
+        ctx!.globalAlpha = a;
+        ctx!.font = `600 ${crownOverlay.fontPx}px "Inter", sans-serif`;
+        ctx!.textAlign = "center";
+        ctx!.textBaseline = "middle";
+        ctx!.fillStyle = style.getPropertyValue("--k-text-primary").trim() || "#ffffff";
+        ctx!.shadowColor = dark ? "rgba(0,0,0,0.65)" : "rgba(244,249,252,0.85)";
+        ctx!.shadowBlur = 8;
+        ctx!.fillText("KπX-Labs", crownOverlay.x + crownOverlay.w / 2, crownOverlay.y + crownOverlay.h / 2);
+        ctx!.restore();
+      }
     }
   }
 

@@ -1,17 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- ScienCurious: Geometric Erlenmeyer flask + floating discovery atoms (favicon/header companion) -->
+  <style>:root{--logo-ink:#050c12;--logo-accent:#1d6f96}@media(prefers-color-scheme:dark){:root{--logo-ink:#ffffff;--logo-accent:#d4a15e}}</style>
+  <!-- ScienCurious: Wide-eyed curious child explorer with curly hair, lab coat & curiosity sparks (2-token adaptive SVG) -->
   <g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 11h16"/>
-    <path d="M27 11v13.5L13.5 49.5c-1.4 2.5.4 5.5 3.3 5.5h30.4c2.9 0 4.7-3 3.3-5.5L37 24.5V11"/>
-    <!-- Graduation marks -->
-    <path d="M26 32h4M24 38h4"/>
+    <!-- Curly afro crown (iconic scalloped silhouette) -->
+    <path d="M16.5 34.5c-2.8-1.4-4-4.6-2.5-7.4-2.1-2.5-1.5-6.3 1.3-8 0-3.3 2.9-5.9 6.2-5.5 2-2.8 6.1-3.4 8.8-1.3 2.8-2.1 6.9-1.4 8.8 1.4 3.3-.2 6.1 2.4 6 5.7 2.8 1.7 3.4 5.5 1.3 8 1.4 2.7.2 5.9-2.5 7.1"/>
+    <!-- Inner face contour -->
+    <path d="M19.5 30.5c0 8.5 5.4 14.5 12.5 14.5s12.5-6 12.5-14.5c0-3.2-1.2-6-3.2-7.8-2.3 1.5-5.6 1.8-9.3 1.8s-7-.3-9.3-1.8c-2 1.8-3.2 4.6-3.2 7.8Z"/>
+    <!-- Lab coat shoulders & V-collar -->
+    <path d="M13 56c1-6.2 5.6-10.2 12-11.2L32 52l7-7.2c6.4 1 11 5 12 11.2"/>
+    <path d="M25 44.8 29 53.5M39 44.8 35 53.5"/>
+    <!-- Joyful curious smile -->
+    <path d="M27.5 37.8c1.3 1.8 3 2.6 4.5 2.6s3.2-.8 4.5-2.6"/>
   </g>
-  <!-- Liquid wave + rising curiosity bubbles in surgical accent -->
-  <path d="M18.5 42.5c4.5-2.2 9-2.2 13.5 0s9 2.2 13.5 0l3.2 6c.7 1.3-.2 2.8-1.7 2.8H17c-1.5 0-2.4-1.5-1.7-2.8l3.2-6Z" fill="var(--logo-accent, #1d6f96)" opacity="0.26"/>
-  <path d="M18.5 42.5c4.5-2.2 9-2.2 13.5 0s9 2.2 13.5 0" stroke="var(--logo-accent, #1d6f96)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Wide-eyed wonder (eyes + bright curiosity sparkles in surgical accent) -->
+  <g fill="var(--logo-ink, currentColor)">
+    <circle cx="26.5" cy="31.2" r="2.3"/>
+    <circle cx="37.5" cy="31.2" r="2.3"/>
+  </g>
+  <!-- Floating discovery sparks & micro-orbit accent -->
   <g fill="var(--logo-accent, #1d6f96)">
-    <circle cx="32" cy="27" r="2.2"/>
-    <circle cx="36.5" cy="19.5" r="1.8"/>
-    <circle cx="43.5" cy="13.5" r="2.5"/>
+    <path d="M54.5 11.5 56 15l3.5 1.5L56 18l-1.5 3.5L53 18l-3.5-1.5L53 15Z"/>
+    <circle cx="51" cy="25.5" r="2"/>
+    <circle cx="11.5" cy="14.5" r="1.8"/>
   </g>
 </svg>

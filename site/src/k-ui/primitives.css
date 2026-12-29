@@ -1,5 +1,5 @@
 /* ============================================================================
-   k-ui - Responsive Primitive Components
+   pi-ui - Responsive Primitive Components
    Requires: tokens/tokens.css
    Mobile-first, zero bloat, progressive disclosure, strict 4px/8px geometry.
    ============================================================================ */
@@ -386,6 +386,11 @@ html, body {
   background: var(--k-bg-hover);
   border-color: var(--k-border-strong);
   transform: translateY(-1px);
+}
+
+.k-card:hover,
+.k-card:focus-visible {
+  border-color: var(--k-accent);
 }
 
 .k-card-top {
