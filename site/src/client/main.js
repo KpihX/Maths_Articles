@@ -31,8 +31,8 @@ if (piCanvas) {
   initPiField({
     canvas: piCanvas,
     shapesBaseUrl: `${BASE}shapes`,
-    dataPiDefault: 'text:ScienCurious',
-    cycleMs: 12000,
+    coverageW: 0.32,
+    coverageH: 0.42,
   });
 }
 

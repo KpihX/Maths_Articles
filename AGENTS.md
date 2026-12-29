@@ -52,7 +52,7 @@ sciencurious/
 ## Architecture Rules
 
 - **Sovereign UI foundation (`k-ui`)** — `~/Labs/KpihX-Labs/k-ui/` is the single source of truth for tokens, primitives, curated icons, logo and π engine. Run `scripts/sync_kui.sh` after any k-ui update (vendored copies in `site/src/k-ui/` and `assets/`). Default theme is **L1 Brume**, moon/sun icon toggle switches to **D1 Obsidienne**. No wallpaper, no em-dash, no meta leakage.
-- **Brand placement** — sidebar header shows only the large adaptive `sci.svg` 2-token logo (no banner rectangle, no redundant emoji title). `banner-sciencurious.png` lives only in the home hero/cover with a progressive 4-edge `mask-image` fade (L1/D1 blended, no hard frame).
+- **Brand placement** — sidebar header shows a single large inline adaptive `sci.svg` 2-token logo (`--logo-ink` / `--logo-accent`, no banner rectangle, no redundant emoji, no double logo). Image banners never appear in visible site content; `banner-sciencurious.png` is reserved for `og:image` and external media (YouTube / Facebook). Background π is one discreet centralized motif, never a full-screen tapestry.
 - **Non-monolithic** — one folder per domain (math/, cs/, physics/); articles are standalone `.md` files within
 - **Flexibility** — articles can embed math ($...$, $$...$$), images, Mermaid diagrams, interactive HTML
 - **Extensibility** — new domain = new folder + sidebar entry; no structural changes needed

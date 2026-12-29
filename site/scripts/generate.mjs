@@ -300,9 +300,6 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
     .filter(Boolean)
     .map((p) => `<a class="pager-card ${p.kind}" href="${escapeHtml(p.href)}"><span class="pager-label">${p.kind === 'prev' ? '← Précédent' : 'Suivant →'}</span><span class="pager-title">${escapeHtml(uiText(p.label))}</span></a>`)
     .join('');
-  const heroHtml = pageUrl === '/index.html'
-    ? `<section class="sc-hero" aria-label="Couverture ScienCurious"><img class="sc-hero-banner" src="/assets/banner-sciencurious.png" srcset="/assets/banner-sciencurious-sm.png 720w, /assets/banner-sciencurious.png 2560w" sizes="(max-width: 900px) 100vw, 920px" alt="ScienCurious, intuition physique et mathématiques en format court" width="2560" height="1440"></section>`
-    : '';
   return `<!DOCTYPE html>
 <html lang="fr" data-theme="light" data-default-theme="light">
 <head>
@@ -317,7 +314,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 </head>
 <body>
   <a class="skip-link" href="#content">Aller au contenu</a>
-  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="text:ScienCurious" data-pi-cycle="text:ScienCurious,shape:pi" aria-hidden="true"></canvas>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="shape:pi" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress"></div>
 
   <header class="k-header sc-header">
@@ -354,7 +351,6 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
   <div class="page-shell">
     <div class="content-grid">
       <main id="content">
-        ${heroHtml}
         ${tocInline}
         <article class="prose">${body}</article>
         ${pager ? `<nav class="pager" aria-label="Navigation entre articles">${pager}</nav>` : ''}

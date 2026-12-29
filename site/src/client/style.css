@@ -16,13 +16,13 @@
 }
 
 :root[data-theme="light"] {
-  /* Discrete π field behind a reading-first surface */
-  --k-pi-alpha: 0.16;
+  /* Single discrete central π motif behind a reading-first surface */
+  --k-pi-alpha: 0.10;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --k-pi-alpha: 0.11;
+  --k-pi-alpha: 0.07;
   --sc-code-text: #e4c09a;
   --sc-hljs-keyword: #c586c0;
   --sc-hljs-string: #ce9178;
@@ -203,34 +203,6 @@ body { overflow-x: clip; }
   padding: clamp(16px, 3vw, 36px) clamp(16px, 3vw, 40px) 48px;
 }
 main { min-width: 0; }
-
-/* Home hero: banner melts into the L1/D1 decor on all four edges, no hard frame. */
-.sc-hero {
-  position: relative;
-  height: clamp(190px, 25vw, 280px);
-  margin: -8px 0 14px;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; pointer-events: none;
-}
-.sc-hero-banner {
-  width: 100%; height: 100%; max-width: none; margin: 0;
-  object-fit: cover; object-position: center;
-  border: 0; border-radius: 0; cursor: default;
-  opacity: .94;
-  -webkit-mask-image:
-    radial-gradient(ellipse 76% 76% at 50% 50%, #000 28%, rgba(0, 0, 0, .62) 64%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 76% 76% at 50% 50%, #000 28%, rgba(0, 0, 0, .62) 64%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  mask-composite: intersect;
-}
-[data-theme="dark"] .sc-hero-banner {
-  opacity: .42;
-  filter: saturate(.35) brightness(.6);
-}
-
 .prose {
   background: var(--k-bg-surface);
   border: 1px solid var(--k-border-subtle);
@@ -438,12 +410,11 @@ main { min-width: 0; }
 }
 @media (max-width: 480px) {
   .brand-logo { width: 72px; height: 72px; }
-  .sc-hero { height: 168px; }
   .site-footer { flex-direction: column; align-items: flex-start; }
 }
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  .k-pi-canvas, .sc-header, .sidebar, .sidebar-backdrop, .sc-hero, .page-toc,
+  .k-pi-canvas, .sc-header, .sidebar, .sidebar-backdrop, .page-toc,
   .toc-inline, .pager, .site-footer, .copy-code, .scroll-progress { display: none !important; }
   .page-shell { margin: 0; padding: 0; }
   .content-grid { display: block; padding: 0; }
