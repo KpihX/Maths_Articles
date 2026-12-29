@@ -30,9 +30,9 @@ const piCanvas = document.getElementById('pi-canvas');
 if (piCanvas) {
   initPiField({
     canvas: piCanvas,
-    shapesBaseUrl: `${BASE}shapes`,
-    coverageW: 0.32,
-    coverageH: 0.42,
+    shapesBaseUrl: `${BASE}assets/shapes`,
+    coverageW: 0.42,
+    coverageH: 0.52,
   });
 }
 
