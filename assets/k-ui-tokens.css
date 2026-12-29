@@ -1,0 +1,59 @@
+/* ============================================================================
+   k-ui - Canonical Design Tokens (Single Source of Truth: tokens/tokens.json)
+   Locked Themes:
+     - [data-theme="dark"]  : D1 Obsidienne (pure neutral monochrome, ZERO blue)
+     - [data-theme="light"] : L1 Brume (atmospheric misty glacier-blue gradient)
+   Locked Contrast: T3 Net (maximum crisp editorial affirmation)
+   ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  --k-bg-root: #040405;
+  --k-bg-gradient:
+    radial-gradient(ellipse 75% 62% at 14% 12%, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.012) 46%, transparent 72%),
+    radial-gradient(ellipse 72% 68% at 88% 22%, rgba(220, 220, 224, 0.048) 0%, rgba(180, 180, 186, 0.016) 50%, transparent 76%),
+    radial-gradient(ellipse 60% 50% at 72% 94%, rgba(212, 161, 94, 0.030) 0%, transparent 64%),
+    linear-gradient(128deg, #030304 0%, #060607 42%, #0a0a0c 75%, #0e0e11 100%);
+  --k-bg-surface: rgba(14, 14, 16, 0.74);
+  --k-bg-raised: rgba(22, 22, 26, 0.90);
+  --k-bg-hover: rgba(31, 31, 36, 0.95);
+  --k-border-subtle: rgba(255, 255, 255, 0.12);
+  --k-border-strong: rgba(255, 255, 255, 0.28);
+  --k-text-primary: #ffffff;
+  --k-text-secondary: #dcdce4;
+  --k-text-muted: #a6a6b0;
+  --k-accent: #d4a15e;
+  --k-btn-bg: #ffffff;
+  --k-btn-fg: #040405;
+  --k-pi-rgb: 224, 224, 228;
+  --k-pi-alpha: 0.25;
+  --k-text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+  --k-radius-sm: 4px;
+  --k-radius-md: 8px;
+  --k-max-width: 980px;
+  --k-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --k-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="light"] {
+  --k-bg-root: #d7e7f2;
+  --k-bg-gradient:
+    radial-gradient(ellipse 72% 62% at 10% 12%, rgba(250, 253, 255, 0.94) 0%, rgba(238, 246, 252, 0.50) 48%, transparent 74%),
+    radial-gradient(ellipse 75% 70% at 92% 20%, rgba(132, 186, 218, 0.44) 0%, rgba(158, 202, 228, 0.18) 54%, transparent 78%),
+    radial-gradient(ellipse 65% 55% at 74% 92%, rgba(164, 206, 228, 0.30) 0%, transparent 66%),
+    linear-gradient(125deg, #f4f9fc 0%, #e2eff7 40%, #cde1ee 74%, #bcd6e7 100%);
+  --k-bg-surface: rgba(248, 252, 255, 0.66);
+  --k-bg-raised: rgba(255, 255, 255, 0.84);
+  --k-bg-hover: rgba(255, 255, 255, 0.94);
+  --k-border-subtle: rgba(15, 38, 56, 0.16);
+  --k-border-strong: rgba(15, 38, 56, 0.34);
+  --k-text-primary: #050c12;
+  --k-text-secondary: #152a3a;
+  --k-text-muted: #355064;
+  --k-accent: #1d6f96;
+  --k-btn-bg: #050c12;
+  --k-btn-fg: #f2f8fc;
+  --k-pi-rgb: 66, 138, 176;
+  --k-pi-alpha: 0.42;
+  --k-text-shadow: 0 1px 14px rgba(250, 253, 255, 0.78);
+}

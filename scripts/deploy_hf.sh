@@ -19,25 +19,23 @@ cp -a "$ROOT/dist/." "$EXPORT/"
 
 cat > "$EXPORT/README.md" <<'EOF'
 ---
-title: ScienCurious — Visual Science & Math
+title: ScienCurious · Visual Science & Math
 short_description: Visual articles on math, physics, CS and AI
 emoji: 🔬
-colorFrom: purple
-colorTo: indigo
+colorFrom: blue
+colorTo: gray
 sdk: static
 pinned: false
 license: cc-by-4.0
 ---
 
-# 🔬 ScienCurious
+# ScienCurious
 
-Intuitive visual articles on mathematics, physics, computer science and AI — 184+ illustrated articles with KaTeX math, diagrams and interactive visualizations.
+Intuitive visual articles on mathematics, physics, computer science and AI · 184+ illustrated articles with KaTeX math, diagrams and interactive visualizations.
 
 - Facebook Page: [ScienCurious](https://www.facebook.com/profile.php?id=61598208715765)
 - Source: [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious)
 - Also on [GitHub Pages](https://kpihx-labs.github.io/sciencurious/)
-
-Built with Vite + remark/rehype + KaTeX + Mermaid + D3.
 EOF
 
 echo "--> Deploying $EXPORT to $SPACE_URL"

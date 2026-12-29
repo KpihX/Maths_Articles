@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026-12-28] — OneNote mathematics transcriptions
+
+- Added four Markdown articles with PDF restitutions: Riccati in power series, Exo Arithmétique TC, matrix notation for a quadratic cost, and Fresnel integrals.
+
 ## [2026-12-26] — Hugging Face Static Space migration (GitHub Pages preserved)
 
 ### Added

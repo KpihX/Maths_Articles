@@ -1,0 +1,706 @@
+/* ============================================================================
+   k-ui - Responsive Primitive Components
+   Requires: tokens/tokens.css
+   Mobile-first, zero bloat, progressive disclosure, strict 4px/8px geometry.
+   ============================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--k-bg-root);
+  background-image: var(--k-bg-gradient);
+  background-attachment: fixed;
+  color: var(--k-text-primary);
+  font-family: var(--k-font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+/* Fixed Background π Canvas */
+.k-pi-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Page Shell */
+.k-shell {
+  position: relative;
+  z-index: 1;
+  max-width: var(--k-max-width);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px) clamp(56px, 8vw, 96px);
+}
+
+/* ============================================================================
+   Header & Responsive Navigation + Mobile Drawer
+   Full-bleed sticky bar with horizontal edge fade (ZERO abrupt box cutoff!)
+   ============================================================================ */
+.k-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--k-bg-root) 62%, transparent) 12%,
+    color-mix(in srgb, var(--k-bg-root) 74%, transparent) 50%,
+    color-mix(in srgb, var(--k-bg-root) 62%, transparent) 88%,
+    transparent 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.k-header::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--k-border-subtle) 14%,
+    var(--k-border-subtle) 86%,
+    transparent 100%
+  );
+}
+
+.k-header-inner {
+  max-width: var(--k-max-width);
+  margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.k-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--k-font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--k-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.k-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  flex-shrink: 0;
+}
+
+.k-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.k-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.k-nav a {
+  font-family: var(--k-font-mono);
+  font-size: 12px;
+  color: var(--k-text-secondary);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--k-radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.k-nav a:hover,
+.k-nav a[aria-current="page"] {
+  color: var(--k-text-primary);
+  background: var(--k-bg-surface);
+}
+
+/* Intuitive Icon Button (Theme Toggle, Menu, Carousel Prev/Next) */
+.k-icon-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--k-radius-sm);
+  border: 1px solid var(--k-border-subtle);
+  background: var(--k-bg-surface);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.k-icon-btn:hover {
+  background: var(--k-bg-hover);
+  border-color: var(--k-border-strong);
+}
+
+.k-icon-btn:focus-visible,
+.k-btn:focus-visible,
+.k-card:focus-visible {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 2px;
+}
+
+.k-menu-toggle {
+  display: none;
+}
+
+/* Mobile Drawer */
+.k-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.k-drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.k-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 82vw);
+  z-index: 50;
+  background: var(--k-bg-raised);
+  border-left: 1px solid var(--k-border-strong);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.k-drawer[data-open="true"] {
+  transform: translateX(0);
+}
+
+.k-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--k-border-subtle);
+}
+
+.k-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k-drawer-nav a {
+  font-family: var(--k-font-mono);
+  font-size: 14px;
+  color: var(--k-text-primary);
+  text-decoration: none;
+  padding: 12px 10px;
+  border-radius: var(--k-radius-sm);
+  border: 1px solid transparent;
+}
+
+.k-drawer-nav a:hover,
+.k-drawer-nav a[aria-current="page"] {
+  background: var(--k-bg-surface);
+  border-color: var(--k-border-subtle);
+}
+
+@media (max-width: 680px) {
+  .k-nav { display: none; }
+  .k-menu-toggle { display: inline-flex; }
+}
+
+/* ============================================================================
+   Hero & π Banner Mark (Responsive Scaling - never overflows mobile!)
+   ============================================================================ */
+.k-hero {
+  padding: clamp(48px, 9vw, 92px) 0 clamp(44px, 7vw, 72px);
+  max-width: 640px;
+}
+
+.k-ascii-mark {
+  font-family: var(--k-font-mono);
+  font-size: clamp(5.5px, 1.35vw, 9.5px);
+  line-height: 1.14;
+  color: var(--k-text-secondary);
+  margin-bottom: clamp(20px, 3.5vw, 32px);
+  white-space: pre;
+  user-select: none;
+  text-shadow: var(--k-text-shadow);
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+.k-ascii-mark::-webkit-scrollbar { display: none; }
+
+.k-h1 {
+  font-size: clamp(28px, 4.4vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--k-text-primary);
+  margin-bottom: 16px;
+  text-shadow: var(--k-text-shadow);
+}
+
+.k-lead {
+  font-size: clamp(15px, 1.8vw, 17px);
+  color: var(--k-text-secondary);
+  max-width: 50ch;
+  margin-bottom: 28px;
+  text-shadow: var(--k-text-shadow);
+}
+
+.k-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  font-family: var(--k-font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--k-radius-sm);
+  border: 1px solid var(--k-border-strong);
+  background: var(--k-bg-surface);
+  color: var(--k-text-primary);
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.k-btn:hover { background: var(--k-bg-hover); }
+
+.k-btn-primary {
+  background: var(--k-btn-bg);
+  color: var(--k-btn-fg);
+  border-color: var(--k-btn-bg);
+}
+
+.k-btn-primary:hover { opacity: 0.9; background: var(--k-btn-bg); }
+
+/* ============================================================================
+   Sections
+   ============================================================================ */
+.k-section {
+  padding: clamp(32px, 5vw, 48px) 0;
+  border-top: 1px solid var(--k-border-subtle);
+}
+
+.k-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.k-h2 {
+  font-family: var(--k-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--k-text-muted);
+  text-shadow: var(--k-text-shadow);
+}
+
+/* ============================================================================
+   Litote Cards Grid (Max 1 Title + 1 Short Line + Hover Progressive Disclosure)
+   ============================================================================ */
+.k-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .k-grid { grid-template-columns: 1fr; }
+}
+
+.k-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.k-card:hover {
+  background: var(--k-bg-hover);
+  border-color: var(--k-border-strong);
+  transform: translateY(-1px);
+}
+
+.k-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.k-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--k-text-primary);
+}
+
+.k-card-icon {
+  color: var(--k-text-muted);
+  transition: transform 0.18s ease, color 0.18s ease;
+  display: inline-flex;
+}
+
+.k-card:hover .k-card-icon {
+  transform: translate(2px, -2px);
+  color: var(--k-accent);
+}
+
+.k-card p {
+  font-size: 13.5px;
+  color: var(--k-text-secondary);
+  line-height: 1.48;
+}
+
+/* Progressive disclosure: secondary detail appears cleanly on hover/focus */
+.k-reveal {
+  font-family: var(--k-font-mono);
+  font-size: 11.5px;
+  color: var(--k-text-muted);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.22s ease, opacity 0.22s ease, margin-top 0.22s ease;
+}
+
+.k-card:hover .k-reveal,
+.k-card:focus-within .k-reveal {
+  max-height: 48px;
+  opacity: 1;
+  margin-top: 6px;
+}
+
+/* ============================================================================
+   Carousel (Scroll-Snap + Prev/Next Icon Buttons + Minimal Dots)
+   ============================================================================ */
+.k-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.k-carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.k-carousel-track::-webkit-scrollbar { display: none; }
+
+.k-carousel-slide {
+  flex: 0 0 calc(50% - 7px);
+  scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+  .k-carousel-slide { flex: 0 0 86%; }
+}
+
+/* ============================================================================
+   Registry / Metrics Strip
+   ============================================================================ */
+.k-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .k-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.k-stat {
+  display: block;
+  padding: 16px 18px;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-md);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.k-stat:hover {
+  border-color: var(--k-border-strong);
+  background: var(--k-bg-hover);
+}
+
+.k-stat-val {
+  font-family: var(--k-font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--k-text-primary);
+  margin-bottom: 2px;
+}
+
+.k-stat-lbl {
+  font-size: 12.5px;
+  color: var(--k-text-secondary);
+}
+
+/* ============================================================================
+   Horizontal Timeline (Dates ABOVE axis, Short Name BELOW, Detail on Hover/Click)
+   ============================================================================ */
+.k-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 8px 0 6px;
+}
+
+.k-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 39px;
+  height: 1px;
+  background: var(--k-border-strong);
+}
+
+@media (max-width: 720px) {
+  .k-timeline {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-left: 18px;
+  }
+  .k-timeline::before {
+    left: 4px;
+    right: auto;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    height: auto;
+  }
+}
+
+.k-step {
+  position: relative;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--k-radius-sm);
+  transition: background 0.15s ease;
+}
+
+.k-step:hover,
+.k-step[data-active="true"] {
+  background: var(--k-bg-surface);
+}
+
+.k-step-date {
+  font-family: var(--k-font-mono);
+  font-size: 11.5px;
+  color: var(--k-text-muted);
+  margin-bottom: 12px;
+  transition: color 0.15s ease;
+}
+
+.k-step:hover .k-step-date,
+.k-step[data-active="true"] .k-step-date {
+  color: var(--k-text-primary);
+}
+
+.k-step-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--k-bg-root);
+  border: 1.5px solid var(--k-border-strong);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+@media (max-width: 720px) {
+  .k-step-date { margin-bottom: 4px; }
+  .k-step-dot {
+    position: absolute;
+    left: -18px;
+    top: 14px;
+    margin-bottom: 0;
+  }
+}
+
+.k-step:hover .k-step-dot,
+.k-step[data-active="true"] .k-step-dot {
+  border-color: var(--k-accent);
+  background: var(--k-accent);
+}
+
+.k-step-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--k-text-primary);
+  line-height: 1.3;
+}
+
+.k-step-detail {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-sm);
+  backdrop-filter: blur(8px);
+  font-size: 13.5px;
+  color: var(--k-text-secondary);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.k-step-detail strong {
+  color: var(--k-text-primary);
+  font-weight: 600;
+}
+
+/* ============================================================================
+   Axioms / Principles
+   ============================================================================ */
+.k-axioms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .k-axioms { grid-template-columns: 1fr; }
+}
+
+.k-axiom {
+  padding: 18px 20px;
+  background: var(--k-bg-surface);
+  border: 1px solid var(--k-border-subtle);
+  border-radius: var(--k-radius-md);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.k-axiom:hover {
+  border-color: var(--k-border-strong);
+  background: var(--k-bg-hover);
+}
+
+.k-axiom-title {
+  font-family: var(--k-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--k-text-primary);
+  margin-bottom: 6px;
+}
+
+.k-axiom-sub {
+  font-size: 13.5px;
+  color: var(--k-text-secondary);
+}
+
+/* ============================================================================
+   Minimal Footer (Zero meta-clutter, Zero repetition)
+   ============================================================================ */
+.k-footer {
+  padding-top: 28px;
+  border-top: 1px solid var(--k-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--k-font-mono);
+  font-size: 12px;
+  color: var(--k-text-muted);
+}
+
+.k-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.k-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.k-footer-links a:hover {
+  color: var(--k-text-primary);
+  background: var(--k-bg-surface);
+}

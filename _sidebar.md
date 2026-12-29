@@ -13,6 +13,7 @@
     - [Changement bases](maths/algebre-arithmetique/changement-bases/changement-bases.md)
     - [Congruence photo](maths/algebre-arithmetique/congruence-photo/congruence-photo.md)
     - [Conjecture Jeukwa](maths/algebre-arithmetique/conjecture-jeukwa/conjecture-jeukwa.md)
+    - [Forme matricielle d’un coût quadratique](maths/algebre-arithmetique/cout-quadratique-matriciel/cout-quadratique-matriciel.md)
     - [Decimal fini rationnel](maths/algebre-arithmetique/decimal-fini-rationnel/decimal-fini-rationnel.md)
     - [Division euclidienne Polynômes](maths/algebre-arithmetique/division-euclidienne-polynomes/division-euclidienne-polynomes.md)
     - [Double Produit vectoriel](maths/algebre-arithmetique/double-produit-vectoriel/double-produit-vectoriel.md)
@@ -33,6 +34,7 @@
     - [Erdős Selfridge](maths/algebre-arithmetique/erdos-selfridge/erdos-selfridge.md)
     - [Euler phi congruence](maths/algebre-arithmetique/euler-phi-congruence/euler-phi-congruence.md)
     - [Ev reunion denombrable](maths/algebre-arithmetique/ev-reunion-denombrable/ev-reunion-denombrable.md)
+    - [Exo Arithmétique TC](maths/algebre-arithmetique/exo-arithmetique-tc/exo-arithmetique-tc.md)
     - [Factorielle expression](maths/algebre-arithmetique/factorielle-expression/factorielle-expression.md)
     - [Familles positivement generatrices](maths/algebre-arithmetique/familles-positivement-generatrices/familles-positivement-generatrices.md)
     - [Gln hyperplan](maths/algebre-arithmetique/gln-hyperplan/gln-hyperplan.md)
@@ -56,7 +58,7 @@
     - [Valuation p Factorielle](maths/algebre-arithmetique/valuation-p-factorielle/valuation-p-factorielle.md)
     - [Vandermonde inverse](maths/algebre-arithmetique/vandermonde-inverse/vandermonde-inverse.md)
   - **Analyse**
-    - **Analyse — fonctions**
+    - **Analyse · fonctions**
       - [Accroissements finis](maths/analyse/analyse-fonctions/accroissements-finis/accroissements-finis.md)
       - [Accroissements finis version images](maths/analyse/analyse-fonctions/accroissements-finis-version-images/accroissements-finis-version-images.md)
       - [Applis linéaires continues](maths/analyse/analyse-fonctions/applis-lineaires-continues/applis-lineaires-continues.md)
@@ -87,10 +89,11 @@
       - [Normes dim infinie](maths/analyse/analyse-fonctions/normes-dim-infinie/normes-dim-infinie.md)
       - [Orthogonal supplementaire](maths/analyse/analyse-fonctions/orthogonal-supplementaire/orthogonal-supplementaire.md)
       - [Récurrence](maths/analyse/analyse-fonctions/recurrence/recurrence.md)
+      - [Équation de Riccati par séries entières](maths/analyse/analyse-fonctions/riccati-series-entieres/riccati-series-entieres.md)
       - [Schwarz Dérivées partielles](maths/analyse/analyse-fonctions/schwarz-derivees-partielles/schwarz-derivees-partielles.md)
       - [Systeme linéaire 3x3](maths/analyse/analyse-fonctions/systeme-lineaire-3x3/systeme-lineaire-3x3.md)
       - [Théorème gendarmes](maths/analyse/analyse-fonctions/theoreme-gendarmes/theoreme-gendarmes.md)
-    - **Analyse — intégrales**
+    - **Analyse · intégrales**
       - [Continuité integrabilite](maths/analyse/analyse-integrales/continuite-integrabilite/continuite-integrabilite.md)
       - [Equivalent erf](maths/analyse/analyse-integrales/equivalent-erf/equivalent-erf.md)
       - [Feynman intégrales](maths/analyse/analyse-integrales/feynman-integrales/feynman-integrales.md)
@@ -110,13 +113,14 @@
       - [Intégrales euleriennes](maths/analyse/analyse-integrales/integrales-euleriennes/integrales-euleriennes.md)
       - [Intégrales fiche 1](maths/analyse/analyse-integrales/integrales-fiche-1/integrales-fiche-1.md)
       - [Intégrales fiche 2](maths/analyse/analyse-integrales/integrales-fiche-2/integrales-fiche-2.md)
+      - [Intégrales de Fresnel](maths/analyse/analyse-integrales/integrales-fresnel/integrales-fresnel.md)
       - [L'Odyssée de l'intégration](maths/analyse/analyse-integrales/integration/integration.md)
       - [Irrationalité π](maths/analyse/analyse-integrales/irrationalite-pi/irrationalite-pi.md)
       - [Minimum Somme Carrés](maths/analyse/analyse-integrales/minimum-somme-carres/minimum-somme-carres.md)
       - [Sommes riemann](maths/analyse/analyse-integrales/sommes-riemann/sommes-riemann.md)
       - [Volume ellipsoide](maths/analyse/analyse-integrales/volume-ellipsoide/volume-ellipsoide.md)
       - [Wallis Stirling](maths/analyse/analyse-integrales/wallis-stirling/wallis-stirling.md)
-    - **Analyse — suites et séries**
+    - **Analyse · suites et séries**
       - [Cauchy d'Alembert Cesàro](maths/analyse/analyse-suites-series/cauchy-dalembert-cesaro/cauchy-dalembert-cesaro.md)
       - [Convergence monotone](maths/analyse/analyse-suites-series/convergence-monotone/convergence-monotone.md)
       - [Convergence séries reelles](maths/analyse/analyse-suites-series/convergence-series-reelles/convergence-series-reelles.md)
@@ -202,13 +206,13 @@
 - **📓 Notebooks**
   - [Troisième carnet](notepads/3-notepad/3-notepad.md)
   - [Quatrième carnet](notepads/4-notepad/4-notepad.md)
-  - [FEAB — carnet de notes](notepads/feab/feab.md)
+  - [FEAB · carnet de notes](notepads/feab/feab.md)
 
 - **🧠 AI**
-  - [RegNet — espaces de conception de réseaux](ai/regnet/regnet.md)
-  - [ResNet — apprentissage résiduel profond](ai/resnet/resnet.md)
+  - [RegNet · espaces de conception de réseaux](ai/regnet/regnet.md)
+  - [ResNet · apprentissage résiduel profond](ai/resnet/resnet.md)
 
-> 📚 185 articles — generated by `scripts/build_sidebar.py`, do not hand-edit.
+> 📚 189 articles · generated by `scripts/build_sidebar.py`, do not hand-edit.
 
 - **Links**
   - [📘 Facebook Page](https://www.facebook.com/profile.php?id=61598208715765)

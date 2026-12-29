@@ -30,9 +30,11 @@ sciencurious/
 ├── computer_science/    ← CS topics (algorithme-kmp, parcours-graphes)
 ├── notepads/            ← 3-notepad/ · 4-notepad/ · feab/
 ├── ai/<article>/        ← article.md + assets/ (+ scripts/ si génération)
-├── assets/              ← brand hub: logo-nobg (logo), sciencurious-bg (page background), banner (brand)
+├── assets/              ← k-ui canonical brand hub (source: ~/Labs/KpihX-Labs/k-ui/):
+│                          sci.svg + sci-{light,dark}.png (adaptive logo), banner-sciencurious{,-sm}.png,
+│                          k-ui-tokens.css, pi-field.js, shapes/pi.svg (discrete π engine)
 ├── scripts/             ← shared Python helpers (article/formula tooling)
-├── index.html           ← Docsify entry (VS Code dark theme + KaTeX + branding, GitHub Pages)
+├── index.html           ← Docsify entry (k-ui L1 Brume + π + KaTeX + branding, GitHub Pages)
 ├── _sidebar.md          ← navigation (source of truth for both builders)
 ├── site/                ← Vite static builder: remark/rehype + KaTeX + Mermaid + D3 + search
 │   ├── scripts/generate.mjs
@@ -49,6 +51,7 @@ sciencurious/
 
 ## Architecture Rules
 
+- **Sovereign UI foundation (`k-ui`)** — `~/Labs/KpihX-Labs/k-ui/` is the single source of truth for tokens, primitives, curated icons, logo and π engine. Run `scripts/sync_kui.sh` after any k-ui update (vendored copies in `site/src/k-ui/` and `assets/`). Default theme is **L1 Brume**, moon/sun icon toggle switches to **D1 Obsidienne**. No wallpaper, no em-dash, no meta leakage.
 - **Non-monolithic** — one folder per domain (math/, cs/, physics/); articles are standalone `.md` files within
 - **Flexibility** — articles can embed math ($...$, $$...$$), images, Mermaid diagrams, interactive HTML
 - **Extensibility** — new domain = new folder + sidebar entry; no structural changes needed

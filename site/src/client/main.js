@@ -1,8 +1,13 @@
+import '../k-ui/tokens.css';
+import '../k-ui/primitives.css';
 import 'katex/dist/katex.min.css';
 import './style.css';
+import { initPiField } from '../k-ui/pi-field';
 
 const root = document.documentElement;
+const BASE = root.dataset.base || '';
 const THEME_KEY = 'sciencurious-theme';
+const NAV_STATE_KEY = 'sciencurious-nav-state';
 const themeToggle = document.getElementById('theme-toggle');
 const sidebar = document.getElementById('sidebar');
 const backdrop = document.getElementById('sidebar-backdrop');
@@ -14,25 +19,38 @@ const searchResults = document.getElementById('search-results');
 /* --------------------------------- theme --------------------------------- */
 function applyTheme(theme) {
   root.dataset.theme = theme;
-  if (themeToggle) themeToggle.textContent = theme === 'dark' ? '🌙' : '☀️';
   try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
   window.dispatchEvent(new CustomEvent('sciencurious:theme', { detail: { theme } }));
 }
-applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+/* ------------------------------ π background ----------------------------- */
+const piCanvas = document.getElementById('pi-canvas');
+if (piCanvas) {
+  initPiField({
+    canvas: piCanvas,
+    shapesBaseUrl: `${BASE}shapes`,
+    dataPiDefault: 'text:ScienCurious',
+    cycleMs: 12000,
+  });
+}
 
 /* ------------------------------ mobile sidebar --------------------------- */
 function setSidebar(open) {
   document.body.classList.toggle('sidebar-open', open);
+  menuToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 menuToggle?.addEventListener('click', () => setSidebar(!document.body.classList.contains('sidebar-open')));
 backdrop?.addEventListener('click', () => setSidebar(false));
+if (window.matchMedia('(max-width: 900px)').matches) {
+  sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSidebar(false)));
+}
 
 /* ------------------- sidebar collapse state & active nav ------------------ */
 // Collapsed/expanded state is owned by the user and persisted in localStorage.
 // Navigating to another article only reveals the active item's ancestors when
 // the user has not explicitly collapsed them; unrelated sections never change.
-const NAV_STATE_KEY = 'sciencurious-nav-state';
 let navState = {};
 try { navState = JSON.parse(localStorage.getItem(NAV_STATE_KEY) || '{}'); } catch (_) { navState = {}; }
 const navGroups = Array.from(document.querySelectorAll('.sidebar-nav .nav-group'));
@@ -59,10 +77,12 @@ for (const g of navGroups) {
     try { localStorage.setItem(NAV_STATE_KEY, JSON.stringify(navState)); } catch (_) {}
   });
 }
+const normalizePath = (p) => p.replace(/\/index\.html$/, '/').replace(/\/+/g, '/');
+const currentPath = normalizePath(location.pathname);
 const navLinks = Array.from(document.querySelectorAll('.sidebar-nav .nav-link'));
-const currentPath = location.pathname.replace(/\/(index\.html)?$/, '/');
 for (const a of navLinks) {
-  if (a.getAttribute('href') === currentPath || (currentPath === '/' && a.getAttribute('href') === '/')) {
+  const target = normalizePath(new URL(a.getAttribute('href'), location.href).pathname);
+  if (target === currentPath || (currentPath.endsWith('/') && target === '/')) {
     a.classList.add('active');
     a.setAttribute('aria-current', 'page');
     let el = a.parentElement;
@@ -82,6 +102,30 @@ const updateProgress = () => {
 };
 window.addEventListener('scroll', updateProgress, { passive: true });
 updateProgress();
+
+/* ----------------------------- active TOC -------------------------------- */
+const tocLinks = Array.from(document.querySelectorAll('.page-toc a, .toc-inline a'));
+const tocTargets = tocLinks
+  .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) }))
+  .filter((x) => x.el);
+if (tocTargets.length && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target.id);
+        else visible.delete(e.target.id);
+      }
+      let activeId = null;
+      for (const { el } of tocTargets) {
+        if (visible.has(el.id)) { activeId = el.id; break; }
+      }
+      for (const { a, el } of tocTargets) a.classList.toggle('active', el.id === activeId);
+    },
+    { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
+  );
+  tocTargets.forEach(({ el }) => observer.observe(el));
+}
 
 /* ------------------------------- lightbox -------------------------------- */
 const lightbox = document.getElementById('lightbox');
@@ -120,7 +164,7 @@ for (const pre of document.querySelectorAll('.prose pre:not(.mermaid)')) {
 
 /* -------------------------------- search --------------------------------- */
 let indexPromise = null;
-const loadIndex = () => (indexPromise ||= fetch('/search-index.json').then((r) => r.json()));
+const loadIndex = () => (indexPromise ||= fetch(`${BASE}search-index.json`).then((r) => r.json()));
 let selected = 0;
 let currentMatches = [];
 
@@ -128,7 +172,7 @@ function renderResults(query) {
   if (!searchResults) return;
   const q = query.trim().toLowerCase();
   if (!q) {
-    searchResults.innerHTML = '<div class="search-empty">Type to search across all articles…</div>';
+    searchResults.innerHTML = '<div class="search-empty">Type to search across all articles</div>';
     currentMatches = [];
     return;
   }
@@ -154,7 +198,7 @@ function renderResults(query) {
           const snippet = at >= 0
             ? `${at > 40 ? '…' : ''}${m.text.slice(Math.max(0, at - 40), at + 140)}${at + 140 < m.text.length ? '…' : ''}`
             : m.text.slice(0, 160);
-          return `<a class="search-hit${i === 0 ? ' selected' : ''}" href="${m.url}"><div class="search-hit-title">${m.title}</div><div class="search-hit-snippet">${snippet.replace(/</g, '&lt;')}</div></a>`;
+          return `<a class="search-hit${i === 0 ? ' selected' : ''}" href="${BASE}${m.url}"><div class="search-hit-title">${m.title.replace(/</g, '&lt;')}</div><div class="search-hit-snippet">${snippet.replace(/</g, '&lt;')}</div></a>`;
         })
         .join('')
     : '<div class="search-empty">No results found.</div>';
@@ -173,7 +217,7 @@ async function openSearch() {
 }
 function closeSearch() { if (searchModal) searchModal.hidden = true; }
 
-document.getElementById('search-trigger')?.addEventListener('click', openSearch);
+document.querySelectorAll('.js-search-trigger').forEach((btn) => btn.addEventListener('click', openSearch));
 document.getElementById('search-close')?.addEventListener('click', closeSearch);
 searchModal?.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
 searchInput?.addEventListener('input', () => renderResults(searchInput.value));
@@ -190,7 +234,7 @@ searchModal?.addEventListener('keydown', (e) => {
     hits.forEach((h, i) => h.classList.toggle('selected', i === selected));
     hits[selected].scrollIntoView({ block: 'nearest' });
   } else if (e.key === 'Enter' && currentMatches[selected]) {
-    location.href = currentMatches[selected].url;
+    location.href = `${BASE}${currentMatches[selected].url}`;
   }
 });
 document.addEventListener('keydown', (e) => {
@@ -203,12 +247,12 @@ document.addEventListener('keydown', (e) => {
 import('d3').then((d3) => {
   window.d3 = d3;
   window.ColorPalettes = {
-    getPrimary: () => getComputedStyle(root).getPropertyValue('--accent').trim() || '#bb86fc',
+    getPrimary: () => getComputedStyle(root).getPropertyValue('--k-accent').trim() || '#1d6f96',
     getColors: (kind = 'categorical', n = 6) => {
       const primary = window.ColorPalettes.getPrimary();
       if (kind === 'categorical') return d3.schemeTableau10.slice(0, n);
-      const base = d3.color(primary) || d3.rgb('#bb86fc');
-      const seq = d3.range(n).map((i) => d3.interpolateRgb('#f5f2ff', base.formatHex())(n > 1 ? i / (n - 1) : 0.5));
+      const base = d3.color(primary) || d3.rgb('#1d6f96');
+      const seq = d3.range(n).map((i) => d3.interpolateRgb('#e2eff7', base.formatHex())(n > 1 ? i / (n - 1) : 0.5));
       return kind === 'diverging' ? [...seq.slice(0, Math.ceil(n / 2)).reverse(), ...seq.slice(Math.ceil(n / 2))] : seq;
     },
     refresh: () => window.dispatchEvent(new Event('sciencurious:theme')),
@@ -253,7 +297,7 @@ async function renderMermaid() {
         startOnLoad: false,
         securityLevel: 'loose',
         theme: root.dataset.theme === 'dark' ? 'dark' : 'default',
-        themeVariables: { fontFamily: 'Segoe UI, system-ui, sans-serif', fontSize: '15px' },
+        themeVariables: { fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px' },
       });
       return mermaid;
     });

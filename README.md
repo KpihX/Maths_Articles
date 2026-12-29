@@ -27,6 +27,10 @@ Intuitive visual articles on mathematics, physics, and computer science.
 | [Intégrale de log(sin)](maths/analyse/analyse-integrales/integrale-log-sinus/integrale-log-sinus.md) | Convergence, substitution, résultat $-\frac{\pi}{2}\ln 2$ | New |
 | [Somme des cosinus](maths/analyse/analyse-suites-series/somme-cosinus/somme-cosinus.md) | Borne inférieure $\sum \lvert\cos k\rvert \ge n/4$, étude de $f(x)$ | New |
 | [Parallélotope & Simplexe](maths/geometrie/parallelelotope-simplexe/parallelelotope-simplexe.md) | Matrice de Gram, volumes, récurrence $a^k/k!$ | New |
+| [Forme matricielle d’un coût quadratique](maths/algebre-arithmetique/cout-quadratique-matriciel/cout-quadratique-matriciel.md) | Notation matricielle et gradient | Manuscript |
+| [Exo Arithmétique TC](maths/algebre-arithmetique/exo-arithmetique-tc/exo-arithmetique-tc.md) | PGCD, PPCM et congruences | Manuscript |
+| [Riccati par séries entières](maths/analyse/analyse-fonctions/riccati-series-entieres/riccati-series-entieres.md) | Linéarisation et récurrence des coefficients | Manuscript |
+| [Intégrales de Fresnel](maths/analyse/analyse-integrales/integrales-fresnel/integrales-fresnel.md) | Convergence oscillante et amortissement gaussien | Manuscript |
 
 ### Computer Science
 
@@ -35,7 +39,7 @@ Intuitive visual articles on mathematics, physics, and computer science.
 | [Algorithme KMP](computer_science/algorithme-kmp/algorithme-kmp.md) | Knuth–Morris–Pratt string search | Manuscript |
 | [Parcours de graphes](computer_science/parcours-graphes/parcours-graphes.md) | Graph traversal | Manuscript |
 
-The complete navigation — 184 articles across all domains — lives in the generated sidebar (`_sidebar.md`).
+The complete navigation across all domains lives in the generated sidebar (`_sidebar.md`).
 
 ### AI
 
