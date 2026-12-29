@@ -2,7 +2,7 @@
 
 Intuitive visual articles on mathematics, physics, and computer science.
 
-**Philosophy:** complex ideas deserve visual clarity. Every article aims to make you *see* the concept, not just read about it. Rigorous but accessible — formulas meet intuition.
+**Philosophy:** complex ideas deserve visual clarity. Every article aims to make you *see* the concept, not just read about it. Rigorous but accessible · formulas meet intuition.
 
 ## Live Sites & Repositories
 
@@ -54,7 +54,7 @@ The complete navigation across all domains lives in the generated sidebar (`_sid
 
 ## Vision
 
-The long-term goal is to evolve static articles into **visual explanations** — animated diagrams (Manim), interactive schemas (D3.js), and eventually full video episodes. Text stays rigorous; visuals make it stick.
+The long-term goal is to evolve static articles into **visual explanations** · animated diagrams (Manim), interactive schemas (D3.js), and eventually full video episodes. Text stays rigorous; visuals make it stick.
 
 ```
 Article (Markdown + KaTeX)
@@ -66,11 +66,11 @@ Article (Markdown + KaTeX)
 
 ## Stack
 
-- **Static builder** (`site/`, Vite + remark/rehype) — compiles all `.md` articles + `assets/` into `dist/` with sidebar navigation, dark/light theme, heading anchors, full-text search, prev/next pager, image lightbox
-- [KaTeX](https://katex.org/) — build-time LaTeX rendering (HTML + MathML, self-hosted fonts)
-- [Mermaid](https://mermaid.js.org/) & [D3.js](https://d3js.org/) — lazy-loaded diagram / interactive HTML embed support
-- **Hugging Face Static Space** (`sdk: static`) — primary static hosting, deployed via `make deploy-hf`
-- **Docsify** (`index.html` + `_sidebar.md`) + GitHub Pages — preserved source view
+- **Static builder** (`site/`, Vite + remark/rehype) · compiles all `.md` articles + `assets/` into `dist/` with sidebar navigation, dark/light theme, heading anchors, full-text search, prev/next pager, image lightbox
+- [KaTeX](https://katex.org/) · build-time LaTeX rendering (HTML + MathML, self-hosted fonts)
+- [Mermaid](https://mermaid.js.org/) & [D3.js](https://d3js.org/) · lazy-loaded diagram / interactive HTML embed support
+- **Hugging Face Static Space** (`sdk: static`) · primary static hosting, deployed via `make deploy-hf`
+- **Docsify** (`index.html` + `_sidebar.md`) + GitHub Pages · preserved source view
 
 ## Build & Deploy
 
@@ -83,7 +83,7 @@ make push                     # push source to github & gitlab (kpihx-labs)
 
 ## Author
 
-**KpihX** — Applied Math & CS, Ecole Polytechnique X24.
+**KpihX** · Applied Math & CS, Ecole Polytechnique X24.
 
 - GitHub: [kpihx-labs](https://github.com/kpihx-labs)
 - Email: kapoivha@gmail.com

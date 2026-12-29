@@ -1,10 +1,15 @@
 # Changelog
 
-## [2026-12-28] — OneNote mathematics transcriptions
+## [2026-12-29] - Sidebar logo and home hero banner
+
+- Replaced the rectangular `banner-sciencurious-sm.png` block (and redundant flask emoji group) at the top of the left sidebar with the large 84px adaptive `sci.svg` 2-token logo (L1 Brume / D1 Obsidienne), on both the static builder and the Docsify root.
+- Moved `banner-sciencurious.png` to a dedicated home hero/cover only, with a progressive 4-edge `mask-image` fade (radial + linear gradients) and dark-theme tonal adaptation so it melts into the L1/D1 decor without any hard rectangular frame.
+
+## [2026-12-28] · OneNote mathematics transcriptions
 
 - Added four Markdown articles with PDF restitutions: Riccati in power series, Exo Arithmétique TC, matrix notation for a quadratic cost, and Fresnel integrals.
 
-## [2026-12-26] — Hugging Face Static Space migration (GitHub Pages preserved)
+## [2026-12-26] · Hugging Face Static Space migration (GitHub Pages preserved)
 
 ### Added
 - **Hugging Face Static Space**: https://huggingface.co/spaces/KpihX/sciencurious (`sdk: static`), created via browser-proxy, with `hf` git remote on the source repo and `scripts/deploy_hf.sh` (build + `hf upload`).
@@ -24,18 +29,18 @@
 - `npm --prefix site run build` → 188 pages, 0 render failures; static link audit over 39,003 internal links / 496 images → 0 missing targets, 0 missing anchors, 0 missing images.
 - Live HF Space visually verified with browser-proxy (dark/light theme, KaTeX formulas, diagrams/schemas, sidebar, search, assets).
 
-## [2026-12-20] — Preserved trace of the retired manuscript manifest
+## [2026-12-20] · Preserved trace of the retired manuscript manifest
 
 > Synthetic record only. The exhaustive `MANIFEST.md` (233 lines, 232 rows) and the `raw/` tree it described are no longer present as sources. This section is the durable trace of their originating facts; no new manifest was created.
 
 ### Origin and scope
 - Manifest generated 2026-09-06 by `file -b` + `pdfinfo` scan of 240 subfolders; final inventory 232 folders across 13 themes of handwritten maths / physics / CS notes.
 - Status vocabulary: TRANSCRIT = twin `.md` present; LISIBLE À TRANSCRIRE = pending (0 left outside the 4th block); CHIFFRÉ = encrypted at source (MyScript / Nebo / Office keys, unreadable); RESTAURÉ = healthy copy restored from `KpihX-Datas1` on 2026-09-07; HORS-SCOPE = twin deliberately absent; EN PAUSE = 4th block, now closed.
-- Integrity proof: `FEAB.pdf` source md5 == raw md5 `cf66907d08cc256f0581483823c7796a` — encryption was at source, all copies intact.
+- Integrity proof: `FEAB.pdf` source md5 == raw md5 `cf66907d08cc256f0581483823c7796a` · encryption was at source, all copies intact.
 
 ### Timeline
 - 2026-09-07 restoration: 139 PDFs from `Travaux/Documents/PDF/` + 1 from `Travaux/Images/2D/`, 90 images from `Travaux/Images/2D/`; `cp -p` then `pdfinfo` + `PIL.Image.verify/load`; PDF-BAD=0, IMG-BAD=0. The 228 CHIFFRÉ rows became RESTAURÉ, keeping the `ex-CHIFFRÉ` annotation.
-- 2026-09-08 semantic reorganisation: `tableau-noir/` (59 mixed-form folders) dissolved and reclassified by subject — algèbre 13, analyse-fonctions 9, analyse-intégrales 6, analyse-suites 6, géométrie 8, physique 10, probas 2, ensembles 2, new `divers/` 3. Four maths items left `photos-dessins/` (pgcd → algèbre, cauchy + jacobien → analyse-fonctions, intégrale-trigo → analyse-intégrales); `photos-dessins/` became `dessins-photos/`; `bloc-notes/` kept intact as transverse notebooks.
+- 2026-09-08 semantic reorganisation: `tableau-noir/` (59 mixed-form folders) dissolved and reclassified by subject · algèbre 13, analyse-fonctions 9, analyse-intégrales 6, analyse-suites 6, géométrie 8, physique 10, probas 2, ensembles 2, new `divers/` 3. Four maths items left `photos-dessins/` (pgcd → algèbre, cauchy + jacobien → analyse-fonctions, intégrale-trigo → analyse-intégrales); `photos-dessins/` became `dessins-photos/`; `bloc-notes/` kept intact as transverse notebooks.
 - 2026-09-08 4th block FORME applied: 215/215 pages transcribed, 184 Ko, 217 sections, 22 PNG figures reproduced and embedded, `## Figures` and `## Vocabulaire` sections appended.
 - 2026-09-19 4th block closed: EN PAUSE → TRANSCRIT, no residual anywhere in the 232 folders.
 - Final tally: 191 TRANSCRIT + 0 RESTAURÉ + 38 IGNORED + 3 HORS-SCOPE + 0 EN PAUSE.
@@ -64,7 +69,7 @@
 
 ### Changed
 - `math/integration/`: reorg to `scripts/` + `assets/` (semantic names, `_odyssey` dropped); header blockquote + TOC + numbered sections added, content unchanged
-- Sidebar: AI section lists ResNet + RegNet (removed dead `multilingual-token-consumption` link — file absent)
+- Sidebar: AI section lists ResNet + RegNet (removed dead `multilingual-token-consumption` link · file absent)
 - `index.html`: logo + banner background theming
 
 ### Changed

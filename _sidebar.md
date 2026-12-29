@@ -1,5 +1,3 @@
-- **🔬 ScienCurious**
-
 - **Home**
   - [🏠 Welcome](README.md)
 

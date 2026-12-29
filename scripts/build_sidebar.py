@@ -242,8 +242,6 @@ def render(folder: Path, node: tuple, indent: int, counts: list[int]) -> list[st
 
 def main() -> None:
     out = [
-        "- **🔬 ScienCurious**",
-        "",
         "- **Home**",
         "  - [🏠 Welcome](README.md)",
         "",

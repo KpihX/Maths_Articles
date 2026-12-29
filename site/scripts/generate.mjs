@@ -300,6 +300,9 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
     .filter(Boolean)
     .map((p) => `<a class="pager-card ${p.kind}" href="${escapeHtml(p.href)}"><span class="pager-label">${p.kind === 'prev' ? '← Précédent' : 'Suivant →'}</span><span class="pager-title">${escapeHtml(uiText(p.label))}</span></a>`)
     .join('');
+  const heroHtml = pageUrl === '/index.html'
+    ? `<section class="sc-hero" aria-label="Couverture ScienCurious"><img class="sc-hero-banner" src="/assets/banner-sciencurious.png" srcset="/assets/banner-sciencurious-sm.png 720w, /assets/banner-sciencurious.png 2560w" sizes="(max-width: 900px) 100vw, 920px" alt="ScienCurious, intuition physique et mathématiques en format court" width="2560" height="1440"></section>`
+    : '';
   return `<!DOCTYPE html>
 <html lang="fr" data-theme="light" data-default-theme="light">
 <head>
@@ -337,12 +340,10 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
     <div class="sidebar-head">
-      <a class="brand" href="/" aria-label="ScienCurious"><img class="brand-banner" src="/assets/banner-sciencurious-sm.png" alt="ScienCurious"></a>
-      <div class="brand-row">
-        <img class="brand-mark brand-mark-light" src="/assets/sci-light.png" alt="" width="22" height="22">
-        <img class="brand-mark brand-mark-dark" src="/assets/sci-dark.png" alt="" width="22" height="22">
+      <a class="brand" href="/" aria-label="ScienCurious">
+        <span class="brand-logo">${brandSvg}</span>
         <span class="brand-name">ScienCurious</span>
-      </div>
+      </a>
       <button class="search-trigger js-search-trigger" type="button"><span>Rechercher un article</span><kbd>Ctrl K</kbd></button>
     </div>
     <nav class="sidebar-nav">${navHtml}</nav>
@@ -353,6 +354,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
   <div class="page-shell">
     <div class="content-grid">
       <main id="content">
+        ${heroHtml}
         ${tocInline}
         <article class="prose">${body}</article>
         ${pager ? `<nav class="pager" aria-label="Navigation entre articles">${pager}</nav>` : ''}
