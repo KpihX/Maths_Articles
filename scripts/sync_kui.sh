@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # Sync the canonical k-ui foundation into ScienCurious.
-# Source of truth: ~/Labs/KpihX-Labs/k-ui/ (@kpihx/k-ui)
+# Engine: ~/.agents/skills/k-ui/assets/k-ui (agnostic public submodule)
+# Brand:  ~/.agents/skills/k-ui/assets/brand (private personal assets)
 # Usage: scripts/sync_kui.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KUI="${KUI:-$HOME/Labs/KpihX-Labs/k-ui}"
+KUI="${KUI:-$HOME/.agents/skills/k-ui/assets/k-ui}"
+BRAND="${BRAND:-$HOME/.agents/skills/k-ui/assets/brand}"
 
 mkdir -p "$ROOT/assets/shapes" "$ROOT/site/src/k-ui"
 
-cp -a "$KUI/logos/sci.svg" "$ROOT/assets/sci.svg"
-cp -a "$KUI/exports/logos/sci-dark.png" "$ROOT/assets/sci-dark.png"
-cp -a "$KUI/exports/logos/sci-light.png" "$ROOT/assets/sci-light.png"
-cp -a "$KUI/exports/banners/banner-sciencurious.png" "$ROOT/assets/banner-sciencurious.png"
+cp -a "$BRAND/logos/sciencurious.svg" "$ROOT/assets/sciencurious.svg"
+cp -a "$BRAND/exports/logos/sciencurious-dark.png" "$ROOT/assets/sciencurious-dark.png"
+cp -a "$BRAND/exports/logos/sciencurious-light.png" "$ROOT/assets/sciencurious-light.png"
+cp -a "$BRAND/exports/banners/banner-sciencurious.png" "$ROOT/assets/banner-sciencurious.png"
 cp -a "$KUI/pi/shapes/pi.svg" "$ROOT/assets/shapes/pi.svg"
 cp -a "$KUI/tokens/tokens.css" "$ROOT/assets/k-ui-tokens.css"
 
@@ -35,4 +37,4 @@ im.thumbnail((720, 405), Image.Resampling.LANCZOS)
 im.save(root / 'assets/banner-sciencurious-sm.png', optimize=True)
 PY
 
-echo "--> k-ui foundation synced from $KUI"
+echo "--> k-ui foundation synced from $KUI and $BRAND"

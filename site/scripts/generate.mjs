@@ -40,7 +40,7 @@ const escapeHtml = (s) =>
 const uiText = (s) => String(s).replace(/\s*—\s*/g, ' · ').replace(/—/g, '-');
 
 const kuiIcons = JSON.parse(await fs.readFile(path.join(SITE, 'src', 'k-ui', 'icons.json'), 'utf8'));
-const brandSvg = (await fs.readFile(path.join(ROOT, 'assets', 'sci.svg'), 'utf8')).trim();
+const brandSvg = (await fs.readFile(path.join(ROOT, 'assets', 'sciencurious.svg'), 'utf8')).trim();
 
 function renderIcon(name, size = 16) {
   const body = kuiIcons.icons[name];
@@ -308,7 +308,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
   <title>${escapeHtml(uiText(title))} · ScienCurious</title>
   <meta name="description" content="Intuitive visual articles on mathematics, physics, computer science and AI by KpihX.">
   <meta property="og:image" content="/assets/banner-sciencurious.png">
-  <link rel="icon" type="image/svg+xml" href="/assets/sci.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/sciencurious.svg">
   <link rel="stylesheet" href="/assets/site.css">
   <script>try{var t=localStorage.getItem('sciencurious-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>

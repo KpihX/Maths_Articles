@@ -2,7 +2,7 @@
 
 ## [2026-12-29] - Sidebar adaptive logo, clean home, discreet π motif
 
-- Replaced the rectangular `banner-sciencurious-sm.png` block (and redundant flask emoji group) at the top of the left sidebar with a single large 84px inline adaptive `sci.svg` 2-token logo (`--logo-ink` / `--logo-accent`, L1 Brume / D1 Obsidienne), on both the static builder and the Docsify root.
+- Replaced the rectangular `banner-sciencurious-sm.png` block (and redundant flask emoji group) at the top of the left sidebar with a single large 84px inline adaptive `sciencurious.svg` 2-token logo (`--logo-ink` / `--logo-accent`, L1 Brume / D1 Obsidienne), on both the static builder and the Docsify root.
 - Removed every image banner from visible site content (sidebar and home): `banner-sciencurious.png` now serves only `og:image` and external media (YouTube / Facebook). The home page stays homogeneous with crisp typography and a single discreet centralized π motif in the background, with no full-screen π tapestry.
 
 ## [2026-12-28] · OneNote mathematics transcriptions
