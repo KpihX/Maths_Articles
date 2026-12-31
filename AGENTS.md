@@ -64,7 +64,7 @@ sciencurious/
 
 - `make build` (or `npm --prefix site run build`) compiles every `.md` in `maths/`, `physics/`, `computer_science/`, `ai/`, `notepads/` plus root docs and all non-md assets into `dist/`
 - `make deploy-hf` builds and pushes `dist/` (+ HF Space `README.md` frontmatter `sdk: static`) to `https://huggingface.co/spaces/KpihX/sciencurious`
-- `make deploy-cf` builds and uploads `dist/` to Cloudflare Pages project `sciencurious` (`science.kpihx-labs.com`) via `scripts/deploy_cf.sh` under `with-env`; assets above 24 MiB are skipped and handled by `dist/_redirects` to the HF Static Space
+- `make deploy-cf` builds and uploads `dist/` to Cloudflare Pages project `sciencurious` (`science.kpihx-labs.com`) via `scripts/deploy_cf.sh` under `with-env`; assets above 24 MiB are skipped and handled by `dist/_redirects` to the HF Static Space. Vite `base: '/assets/'` keeps KaTeX font and dynamic chunk URLs aligned with `/assets/*`
 - `make push` keeps source in sync with `github` (kpihx-labs/sciencurious) and `gitlab` (kpihx-labs/sciencurious); GitHub Pages stays intact
 - KaTeX renders at build time (inline `$...$`, display `$$...$$`), Mermaid fenced blocks render client-side, D3 (`window.d3`) + `window.ColorPalettes` are available for interactive HTML embeds (`<div class="interactive-embed" data-src="...">`)
 - Legacy Docsify anchors (`#-1-...`, `#1`, `#references`) are preserved via alias spans so every article TOC works on both hosts
