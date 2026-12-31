@@ -2,7 +2,7 @@ UV := $(shell command -v uv)
 PYTHON := $(UV) run python
 HF_SPACE := https://huggingface.co/spaces/KpihX/sciencurious
 
-.PHONY: help push build deploy-hf deploy integration sync-cpu sync-xpu sync-cuda kernel smoke
+.PHONY: help push build deploy-cf deploy-hf deploy integration sync-cpu sync-xpu sync-cuda kernel smoke
 
 help: ## Show help
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST)
@@ -23,6 +23,9 @@ kernel: sync
 
 build: ## Build static site (all .md articles + assets -> dist/)
 	@npm --prefix site run build
+
+deploy-cf: ## Build and deploy dist/ to Cloudflare Pages (run under with-env)
+	@scripts/deploy_cf.sh
 
 deploy-hf: ## Build and deploy dist/ to the Hugging Face Static Space
 	@scripts/deploy_hf.sh

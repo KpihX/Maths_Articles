@@ -103,6 +103,7 @@ body { overflow-x: clip; }
 .sc-header .k-header-right { gap: 8px; }
 .sc-header .k-nav a { font-size: 12px; }
 .sc-header .k-icon-btn svg { width: 17px; height: 17px; display: block; }
+.menu-btn { display: none; }
 
 /* ------------------------------- sidebar ---------------------------------- */
 .sidebar {
@@ -198,9 +199,10 @@ body { overflow-x: clip; }
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 920px) 230px;
-  gap: clamp(16px, 2.4vw, 36px);
+  gap: clamp(16px, 2vw, 32px);
   justify-content: center;
-  padding: clamp(16px, 3vw, 36px) clamp(16px, 3vw, 40px) 48px;
+  align-items: start;
+  padding: clamp(16px, 3vw, 36px) clamp(16px, 2.6vw, 40px) 48px;
 }
 main { min-width: 0; }
 .prose {
@@ -289,24 +291,28 @@ main { min-width: 0; }
   font-size: .8rem; padding: 14px 12px;
   background: var(--k-bg-surface); border: 1px solid var(--k-border-subtle);
   border-radius: var(--k-radius-md); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   scrollbar-width: thin;
 }
 .toc-title {
   font-family: var(--k-font-mono); font-weight: 600;
   color: var(--k-text-muted); text-transform: uppercase;
-  letter-spacing: .06em; font-size: 11px; margin-bottom: 8px;
+  letter-spacing: .08em; font-size: 10.5px;
+  margin-bottom: 10px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--k-border-subtle);
 }
 .page-toc ul, .toc-inline ul { list-style: none; padding: 0; margin: 0; }
 .page-toc li, .toc-inline li { margin: 2px 0; }
 .page-toc a, .toc-inline a {
   display: block; color: var(--k-text-muted); text-decoration: none;
-  line-height: 1.42; padding: 3px 6px; border-radius: var(--k-radius-sm);
-  transition: color .15s ease, background .15s ease;
+  line-height: 1.42; padding: 4px 7px; border-radius: var(--k-radius-sm);
+  border-left: 2px solid transparent;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
 }
 .page-toc a:hover, .toc-inline a:hover { color: var(--k-text-primary); background: var(--k-bg-hover); }
 .page-toc a.active, .toc-inline a.active {
   color: var(--k-accent); background: color-mix(in srgb, var(--k-accent) 8%, transparent);
-  font-weight: 600;
+  border-left-color: var(--k-accent); font-weight: 600;
 }
 .toc-depth-3 { padding-left: 10px; }
 .toc-depth-4 { padding-left: 20px; }
@@ -383,7 +389,7 @@ main { min-width: 0; }
 .lightbox .k-icon-btn svg { width: 17px; height: 17px; display: block; }
 
 /* ------------------------------ responsive ------------------------------- */
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
   .content-grid { grid-template-columns: minmax(0, 920px); }
   .page-toc { display: none; }
   .toc-inline { display: block; }

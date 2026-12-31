@@ -19,8 +19,6 @@
     [data-theme="dark"] .k-icon-sun  { display: inline-flex; }
     [data-theme="light"] .k-icon-sun { display: none; }
     [data-theme="light"] .k-icon-moon { display: inline-flex; }
-    [data-theme="light"] .brand-mark-dark { display: none; }
-    [data-theme="dark"] .brand-mark-light { display: none; }
 
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--sc-header-h) + 18px); }
     html, body {
@@ -168,6 +166,80 @@
     .markdown-section .katex-display > .katex { white-space: nowrap; }
     .sidebar-backdrop { display: none; }
 
+    /* Harmonize Docsify defaults with pi-ui D1/L1 tokens (T3 Net contrast) */
+    .markdown-section h1, .markdown-section h2, .markdown-section h3, .markdown-section h4,
+    .markdown-section h5, .markdown-section h6 { color: var(--k-text-primary) !important; }
+    .markdown-section p, .markdown-section li, .markdown-section td, .markdown-section blockquote,
+    .markdown-section strong, .markdown-section em { color: var(--k-text-secondary); }
+    .markdown-section a { color: var(--k-accent); }
+    .markdown-section a:hover { color: var(--k-text-primary); }
+    .markdown-section table { display: block; overflow-x: auto; border-collapse: collapse; }
+    .markdown-section table tr, .markdown-section table tr:nth-child(2n),
+    .markdown-section table td, .markdown-section table th {
+      background: transparent; color: var(--k-text-secondary); border-color: var(--k-border-subtle);
+    }
+    .markdown-section table thead tr, .markdown-section table thead tr:nth-child(2n),
+    .markdown-section table thead th {
+      background: var(--k-bg-raised); color: var(--k-text-primary);
+    }
+    .markdown-section table tbody tr:nth-child(2n) td {
+      background: color-mix(in srgb, var(--k-bg-raised) 42%, transparent);
+    }
+    .markdown-section hr { border-color: var(--k-border-subtle); }
+
+    /* Right-side in-page TOC + mobile inline TOC */
+    .page-toc {
+      display: none; position: fixed; z-index: 20;
+      top: calc(var(--sc-header-h) + 20px);
+      right: clamp(12px, 2vw, 28px); width: 220px;
+      max-height: calc(100vh - var(--sc-header-h) - 40px); overflow-y: auto;
+      font-size: .8rem; padding: 14px 12px;
+      background: var(--k-bg-surface); border: 1px solid var(--k-border-subtle);
+      border-radius: 8px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      scrollbar-width: thin;
+    }
+    .toc-title {
+      font-family: var(--k-font-mono); font-weight: 600;
+      color: var(--k-text-muted); text-transform: uppercase;
+      letter-spacing: .08em; font-size: 10.5px;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--k-border-subtle);
+    }
+    .page-toc ul, .toc-inline ul { list-style: none; padding: 0; margin: 0; }
+    .page-toc li, .toc-inline li { margin: 2px 0; }
+    .page-toc a, .toc-inline a {
+      display: block; color: var(--k-text-muted); text-decoration: none;
+      line-height: 1.42; padding: 4px 7px; border-radius: 4px;
+      border-left: 2px solid transparent;
+      transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .page-toc a:hover, .toc-inline a:hover { color: var(--k-text-primary); background: var(--k-bg-hover); }
+    .page-toc a.active, .toc-inline a.active {
+      color: var(--k-accent); background: color-mix(in srgb, var(--k-accent) 8%, transparent);
+      border-left-color: var(--k-accent); font-weight: 600;
+    }
+    .toc-depth-3 { padding-left: 10px; }
+    .toc-depth-4 { padding-left: 20px; }
+    .toc-inline { display: none; margin: 0 0 18px; background: var(--k-bg-surface);
+      border: 1px solid var(--k-border-subtle); border-radius: 8px; padding: 10px 14px; }
+    .toc-inline > summary { cursor: pointer; list-style: none; font-family: var(--k-font-mono);
+      font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--k-text-muted); }
+    .toc-inline > summary::-webkit-details-marker { display: none; }
+    .toc-inline > summary::before { content: '▸ '; }
+    .toc-inline[open] > summary::before { content: '▾ '; }
+    .toc-inline ul { margin-top: 8px; }
+
+    @media (min-width: 1101px) {
+      .content { padding: 0 260px 0 var(--sc-sidebar-w); display: flex; justify-content: center; }
+      .markdown-section { margin: calc(var(--sc-header-h) + 24px) 0 48px; width: 100%; max-width: 920px; }
+      .page-toc { display: block; }
+    }
+    @media (max-width: 1100px) {
+      .page-toc { display: none; }
+      .toc-inline { display: block; }
+    }
+
     @media (max-width: 900px) {
       .k-header-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
       .sc-crumbs, .k-nav { display: none; }
@@ -188,8 +260,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <a class="k-brand" href="#/">
-          <img class="brand-mark brand-mark-light" src="assets/sciencurious-light.png" alt="" width="22" height="22">
-          <img class="brand-mark brand-mark-dark" src="assets/sciencurious-dark.png" alt="" width="22" height="22">
+          <span class="brand-mark" style="display:inline-flex;width:22px;height:22px;--logo-ink:var(--k-text-primary);--logo-accent:var(--k-accent)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:22px;height:22px;display:block"><g stroke="var(--logo-ink, currentColor)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 34.5c-2.8-1.4-4-4.6-2.5-7.4-2.1-2.5-1.5-6.3 1.3-8 0-3.3 2.9-5.9 6.2-5.5 2-2.8 6.1-3.4 8.8-1.3 2.8-2.1 6.9-1.4 8.8 1.4 3.3-.2 6.1 2.4 6 5.7 2.8 1.7 3.4 5.5 1.3 8 1.4 2.7.2 5.9-2.5 7.1"/><path d="M19.5 30.5c0 8.5 5.4 14.5 12.5 14.5s12.5-6 12.5-14.5c0-3.2-1.2-6-3.2-7.8-2.3 1.5-5.6 1.8-9.3 1.8s-7-.3-9.3-1.8c-2 1.8-3.2 4.6-3.2 7.8Z"/><path d="M13 56c1-6.2 5.6-10.2 12-11.2L32 52l7-7.2c6.4 1 11 5 12 11.2"/><path d="M25 44.8 29 53.5M39 44.8 35 53.5"/><path d="M27.5 37.8c1.3 1.8 3 2.6 4.5 2.6s3.2-.8 4.5-2.6"/></g><g fill="var(--logo-ink, currentColor)"><circle cx="26.5" cy="31.2" r="2.3"/><circle cx="37.5" cy="31.2" r="2.3"/></g><g fill="var(--logo-accent, #1d6f96)"><circle cx="50" cy="17" r="2.6"/><circle cx="56" cy="26" r="1.7"/><circle cx="14" cy="18" r="1.8"/></g></svg></span>
           <span>ScienCurious</span>
         </a>
       </div>
@@ -220,6 +291,65 @@
       auto2top: true,
       themeColor: '#1d6f96',
       alias: { '/.*/_sidebar.md': '/_sidebar.md' },
+      plugins: [
+        function (hook) {
+          let links = [];
+          let ticking = false;
+          const syncActive = () => {
+            ticking = false;
+            if (!links.length) return;
+            let activeId = links[0].id;
+            for (const item of links) {
+              if (item.el.getBoundingClientRect().top <= 140) activeId = item.id;
+              else break;
+            }
+            for (const item of links) {
+              const on = item.id === activeId;
+              item.a.classList.toggle('active', on);
+              if (on) item.a.setAttribute('aria-current', 'location');
+              else item.a.removeAttribute('aria-current');
+            }
+          };
+          const onScroll = () => {
+            if (!ticking) { ticking = true; requestAnimationFrame(syncActive); }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          hook.doneEach(function (vm) {
+            const section = document.querySelector('.markdown-section');
+            if (!section) return;
+            document.querySelectorAll('.page-toc, .toc-inline').forEach((n) => n.remove());
+            const route = '#' + ((vm && vm.route && vm.route.path) || '/');
+            const headings = Array.from(section.querySelectorAll('h2, h3, h4'))
+              .filter((h) => h.id && h.id !== 'table-of-contents')
+              .map((h) => ({ depth: Number(h.tagName[1]), id: h.id, label: h.textContent.replace(/#\s*$/, '').trim() }));
+            const list = headings.map((h) =>
+              `<li class="toc-depth-${h.depth}"><a href="${route}?id=${encodeURIComponent(h.id)}">${h.label.replace(/</g, '&lt;')}</a></li>`
+            ).join('');
+            if (!list) { links = []; return; }
+            const ul = `<ul>${list}</ul>`;
+            const toc = document.createElement('nav');
+            toc.className = 'page-toc';
+            toc.setAttribute('aria-label', 'Sur cette page');
+            toc.innerHTML = `<div class="toc-title">Sur cette page</div>${ul}`;
+            document.body.appendChild(toc);
+            const inline = document.createElement('details');
+            inline.className = 'toc-inline';
+            inline.innerHTML = `<summary>Sur cette page</summary>${ul}`;
+            section.prepend(inline);
+            links = headings.map((h) => ({ id: h.id, el: section.querySelector(`[id="${CSS.escape(h.id)}"]`) }))
+              .filter((x) => x.el);
+            const anchors = Array.from(document.querySelectorAll('.page-toc a, .toc-inline a'));
+            for (const a of anchors) {
+              const id = decodeURIComponent(new URLSearchParams(a.getAttribute('href').split('?')[1] || '').get('id') || '');
+              const item = links.find((x) => x.id === id);
+              if (item) item.a = a;
+            }
+            links = links.filter((x) => x.a);
+            syncActive();
+          });
+        }
+      ],
       search: {
         maxAge: 86400000,
         paths: 'auto',

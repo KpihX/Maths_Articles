@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026-12-31] - Cloudflare Pages migration, 3-column craft and right TOC
+
+- Created rollback branch `backup/pre-cf-pages-20261231` at `1d877b7` on GitLab and GitHub before any change.
+- Deployed compiled `dist/` to Cloudflare Pages project `sciencurious` (`https://sciencurious.pages.dev/`) and attached custom domain `https://science.kpihx-labs.com` (Account `5d0ff5e40bbc37baed99d3c7aacd0741`). Added `scripts/deploy_cf.sh` and `make deploy-cf` (Vault token gate via `with-env`).
+- Dropped the single asset above Cloudflare's 25 MiB cap (`notepads/4-notepad/4-notepad.pdf`) from the Pages upload bundle and added `dist/_redirects` to the HF Static host. HF Space and GitHub Pages remain untouched and live.
+- Synced canonical π-ui foundation (tokens, primitives, π field engine) and refined pi-ui craft: crisp 3-column desktop layout (left sidebar, centered readable prose, sticky "Sur cette page" TOC with active scroll-spy), inline collapsible TOC on narrower viewports, responsive mobile drawer, D1 Obsidienne / L1 Brume toggle, fixed redundant home title and hidden desktop hamburger button.
+- Fixed Docsify root (`index.html`) rendering drift on GitHub Pages: T3 Net table/heading contrast, one adaptive 2-token SVG header logo, and the same right-side in-page TOC via a Docsify plugin.
+
 ## [2026-12-29] - Sidebar adaptive logo, clean home, discreet π motif
 
 - Replaced the rectangular `banner-sciencurious-sm.png` block (and redundant flask emoji group) at the top of the left sidebar with a single large 84px inline adaptive `sciencurious.svg` 2-token logo (`--logo-ink` / `--logo-accent`, L1 Brume / D1 Obsidienne), on both the static builder and the Docsify root.

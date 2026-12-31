@@ -8,13 +8,14 @@ Intuitive visual articles on mathematics, physics, and computer science.
 
 | Surface | URL |
 |---------|-----|
-| 🤗 **Hugging Face Static Space** (primary) | **[huggingface.co/spaces/KpihX/sciencurious](https://huggingface.co/spaces/KpihX/sciencurious)** |
+| ☁️ **Cloudflare Pages** (primary) | **[science.kpihx-labs.com](https://science.kpihx-labs.com)** · [sciencurious.pages.dev](https://sciencurious.pages.dev/) |
+| 🤗 Hugging Face Static Space | [huggingface.co/spaces/KpihX/sciencurious](https://huggingface.co/spaces/KpihX/sciencurious) |
 | ⚡ HF Static host (direct) | [kpihx-sciencurious.static.hf.space](https://kpihx-sciencurious.static.hf.space/) |
 | 🌐 GitHub Pages (preserved) | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
 | 🐙 GitHub source | [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious) |
 | 🦊 GitLab mirror | [gitlab.com/kpihx-labs/sciencurious](https://gitlab.com/kpihx-labs/sciencurious) |
 
-> Both static hosts are live: GitHub Pages keeps serving the Docsify root (`index.html`, `_sidebar.md`), while the Hugging Face Static Space serves the compiled `dist/` site built by `site/`.
+> All static hosts are live: Cloudflare Pages serves the compiled `dist/` site on `science.kpihx-labs.com`, the Hugging Face Static Space keeps the same compiled site (including the 141 MB notebook PDF), and GitHub Pages keeps serving the Docsify root (`index.html`, `_sidebar.md`). Cloudflare Pages caps single assets at 25 MiB, so `_redirects` sends the one oversized PDF to the HF Static host.
 
 ## Articles
 

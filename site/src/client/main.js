@@ -108,23 +108,32 @@ const tocLinks = Array.from(document.querySelectorAll('.page-toc a, .toc-inline 
 const tocTargets = tocLinks
   .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) }))
   .filter((x) => x.el);
-if (tocTargets.length && 'IntersectionObserver' in window) {
-  const visible = new Set();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) visible.add(e.target.id);
-        else visible.delete(e.target.id);
-      }
-      let activeId = null;
-      for (const { el } of tocTargets) {
-        if (visible.has(el.id)) { activeId = el.id; break; }
-      }
-      for (const { a, el } of tocTargets) a.classList.toggle('active', el.id === activeId);
-    },
-    { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
-  );
-  tocTargets.forEach(({ el }) => observer.observe(el));
+if (tocTargets.length) {
+  let ticking = false;
+  const updateActiveToc = () => {
+    ticking = false;
+    const threshold = 140;
+    let activeId = tocTargets[0].el.id;
+    for (const { el } of tocTargets) {
+      if (el.getBoundingClientRect().top <= threshold) activeId = el.id;
+      else break;
+    }
+    for (const { a, el } of tocTargets) {
+      const active = el.id === activeId;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  const scheduleToc = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateActiveToc);
+    }
+  };
+  window.addEventListener('scroll', scheduleToc, { passive: true });
+  window.addEventListener('resize', scheduleToc, { passive: true });
+  updateActiveToc();
 }
 
 /* ------------------------------- lightbox -------------------------------- */

@@ -20,6 +20,7 @@
 export interface PiFieldOptions {
   canvas: HTMLCanvasElement;
   shapesBaseUrl?: string;
+  logosBaseUrl?: string;
   cellPx?: number;
   fontPx?: number;
   coverageW?: number;
@@ -29,8 +30,14 @@ export interface PiFieldOptions {
 }
 
 interface ParsedSpec {
-  type: "text" | "shape" | "crown";
+  type: "text" | "shape" | "logo" | "crown";
   value: string;
+}
+
+interface CachedLogo {
+  img: HTMLImageElement;
+  vbW: number;
+  vbH: number;
 }
 
 interface CachedSvg {
@@ -91,6 +98,9 @@ function parseSpec(raw: string): ParsedSpec {
   if (trimmed.startsWith("crown:")) {
     const val = trimmed.slice(6).trim().toLowerCase();
     return { type: "crown", value: val === "pi" ? "pi" : "kpihx" };
+  }
+  if (trimmed.startsWith("logo:")) {
+    return { type: "logo", value: trimmed.slice(5).trim().toLowerCase() };
   }
   if (trimmed.startsWith("shape:")) {
     return { type: "shape", value: trimmed.slice(6).trim().toLowerCase() };
@@ -162,6 +172,7 @@ export function initPiField(options: PiFieldOptions): () => void {
   const {
     canvas,
     shapesBaseUrl = "/shapes",
+    logosBaseUrl = "logos",
     cellPx = 15,
     fontPx = 13.5,
     coverageW = 0.85,
@@ -182,6 +193,8 @@ export function initPiField(options: PiFieldOptions): () => void {
 
   const svgCache = new Map<string, CachedSvg>();
   const pendingFetches = new Map<string, Promise<CachedSvg | null>>();
+  const logoCache = new Map<string, CachedLogo | null>();
+  const pendingLogos = new Map<string, Promise<CachedLogo | null>>();
 
   let W = 0;
   let H = 0;
@@ -195,7 +208,7 @@ export function initPiField(options: PiFieldOptions): () => void {
   let activeFrame: HTMLElement | null = null;
   let destroyed = false;
 
-  const defaultAttr = canvas.dataset.piDefault || "shape:pi";
+  const defaultAttr = canvas.dataset.piDefault || "logo:pi-ui";
   const cycleAttr = canvas.dataset.piCycle || "";
   const cycleList = cycleAttr
     ? cycleAttr.split(",").map((s) => parseSpec(s)).filter((s) => s.value)
@@ -243,7 +256,43 @@ export function initPiField(options: PiFieldOptions): () => void {
     return p;
   }
 
-  function renderMask(spec: ParsedSpec, svgShape: CachedSvg | null): Uint8ClampedArray {
+  // Rasterize an adaptive 2-token SVG logo into a white alpha mask for π-mosaic sampling.
+  async function loadLogoImage(name: string): Promise<CachedLogo | null> {
+    if (logoCache.has(name)) return logoCache.get(name)!;
+    if (pendingLogos.has(name)) return pendingLogos.get(name)!;
+
+    const p = fetch(`${logosBaseUrl}/${name}.svg`)
+      .then((r) => (r.ok ? r.text() : null))
+      .then(async (xml) => {
+        if (!xml) return null;
+        let clean = xml.replace(/<style[\s\S]*?<\/style>/gi, "");
+        clean = clean.replace(/var\([^)]+\)/g, "#ffffff");
+        clean = clean.replace(/currentColor/gi, "#ffffff");
+        // Thicken fine strokes so π-mosaic contours stay bold at grid resolution.
+        clean = clean.replace(/stroke-width=["']([0-9.]+)["']/g, (_, w) =>
+          `stroke-width="${Math.max(3.1, parseFloat(w) * 1.35).toFixed(2)}"`
+        );
+        const vbMatch = clean.match(/viewBox=["']([^"']+)["']/i);
+        const vb = vbMatch ? vbMatch[1].trim().split(/[\s,]+/).map(Number) : [0, 0, 64, 64];
+        const blob = new Blob([clean], { type: "image/svg+xml;charset=utf-8" });
+        const blobUrl = URL.createObjectURL(blob);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(blobUrl); resolve(im); };
+          im.onerror = () => { URL.revokeObjectURL(blobUrl); resolve(null); };
+          im.src = blobUrl;
+        });
+        const cached: CachedLogo | null = img ? { img, vbW: vb[2] || 64, vbH: vb[3] || 64 } : null;
+        logoCache.set(name, cached);
+        return cached;
+      })
+      .catch(() => null);
+
+    pendingLogos.set(name, p);
+    return p;
+  }
+
+  function renderMask(spec: ParsedSpec, svgShape: CachedSvg | null, logoImage: CachedLogo | null): Uint8ClampedArray {
     const mctx = octx!;
     off.width = COLS;
     off.height = ROWS;
@@ -323,6 +372,12 @@ export function initPiField(options: PiFieldOptions): () => void {
         h: ah * cellPx,
         fontPx: Math.max(10, Math.round(Math.min(ah * cellPx * 0.34, aw * cellPx * 0.14)))
       };
+    } else if (spec.type === "logo" && logoImage) {
+      const scale = Math.min(boxW / logoImage.vbW, boxH / logoImage.vbH);
+      const drawW = logoImage.vbW * scale;
+      const drawH = logoImage.vbH * scale;
+      mctx.imageSmoothingEnabled = true;
+      mctx.drawImage(logoImage.img, bx + (boxW - drawW) / 2, by + (boxH - drawH) / 2, drawW, drawH);
     } else if (spec.type === "shape" && svgShape && svgShape.paths.length > 0) {
       const scale = Math.min(boxW / svgShape.vbW, boxH / svgShape.vbH);
       const drawW = svgShape.vbW * scale;
@@ -357,8 +412,8 @@ export function initPiField(options: PiFieldOptions): () => void {
     return mctx.getImageData(0, 0, COLS, ROWS).data;
   }
 
-  function samplePoints(spec: ParsedSpec, svgShape: CachedSvg | null): SamplePoint[] {
-    const data = renderMask(spec, svgShape);
+  function samplePoints(spec: ParsedSpec, svgShape: CachedSvg | null, logoImage: CachedLogo | null): SamplePoint[] {
+    const data = renderMask(spec, svgShape, logoImage);
     const ox = cellPx * 0.5;
     const oy = cellPx * 0.5;
     const pts: SamplePoint[] = [];
@@ -406,13 +461,17 @@ export function initPiField(options: PiFieldOptions): () => void {
     if (COLS <= 0 || ROWS <= 0) return;
     const specSnapshot = spec;
     let svgShape: CachedSvg | null = null;
+    let logoImage: CachedLogo | null = null;
     if (specSnapshot.type === "shape") {
       svgShape = await loadSvgShape(specSnapshot.value);
+      if (destroyed || specSnapshot !== currentSpec) return; // superseded
+    } else if (specSnapshot.type === "logo") {
+      logoImage = await loadLogoImage(specSnapshot.value);
       if (destroyed || specSnapshot !== currentSpec) return; // superseded
     }
     if (destroyed) return;
 
-    const targets = spatialSort(samplePoints(specSnapshot, svgShape), cellPx);
+    const targets = spatialSort(samplePoints(specSnapshot, svgShape, logoImage), cellPx);
     const now = performance.now();
     const alive = particles.filter((p) => p.role !== "retire");
 
@@ -660,38 +719,55 @@ export function initPiField(options: PiFieldOptions): () => void {
   document.addEventListener("focusout", onFocusOut, { passive: true });
   window.addEventListener("mouseleave", onWindowLeave);
 
-  // Declarative hover/focus wiring for [data-pi]
-  const boundElements = Array.from(document.querySelectorAll<HTMLElement>("[data-pi]"));
-  const listeners: Array<() => void> = [];
-
-  for (const el of boundElements) {
+  // Delegated declarative hover/focus wiring for [data-pi] and [data-pi-logo]
+  let hoverEl: HTMLElement | null = null;
+  let focusEl: HTMLElement | null = null;
+  const morphTarget = (node: EventTarget | null): HTMLElement | null =>
+    node instanceof Element ? node.closest<HTMLElement>("[data-pi-logo], [data-pi]") : null;
+  const specOf = (el: HTMLElement): ParsedSpec => {
+    if (el.dataset.piLogo) return parseSpec("logo:" + el.dataset.piLogo);
     const attr = el.dataset.pi || "auto";
-    const resolve = (): ParsedSpec => {
-      if (attr === "auto") {
-        const heading = el.querySelector("h1,h2,h3,h4")?.textContent || el.textContent || "";
-        const word = heading.trim().split(/\s+/)[0] || "π";
-        return { type: "text", value: word };
-      }
-      return parseSpec(attr);
-    };
-    const onEnter = () => {
-      hoverLocked = true;
-      setSpec(resolve());
-    };
-    const onLeave = () => {
-      hoverLocked = false;
-    };
-    el.addEventListener("mouseenter", onEnter);
-    el.addEventListener("focusin", onEnter);
-    el.addEventListener("mouseleave", onLeave);
-    el.addEventListener("focusout", onLeave);
-    listeners.push(() => {
-      el.removeEventListener("mouseenter", onEnter);
-      el.removeEventListener("focusin", onEnter);
-      el.removeEventListener("mouseleave", onLeave);
-      el.removeEventListener("focusout", onLeave);
-    });
-  }
+    if (attr === "auto") {
+      const heading = el.querySelector("h1,h2,h3,h4")?.textContent || el.textContent || "";
+      const word = heading.trim().split(/\s+/)[0] || "π";
+      return { type: "text", value: word };
+    }
+    return parseSpec(attr);
+  };
+  const onMorphOver = (e: MouseEvent) => {
+    if (reducedMotion || hoverEl) return;
+    const el = morphTarget(e.target);
+    if (!el) return;
+    hoverEl = el;
+    hoverLocked = true;
+    setSpec(specOf(el));
+  };
+  const onMorphOut = (e: MouseEvent) => {
+    if (!hoverEl) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && hoverEl.contains(next)) return;
+    hoverEl = null;
+    if (!focusEl) hoverLocked = false;
+  };
+  const onMorphFocusIn = (e: FocusEvent) => {
+    if (reducedMotion) return;
+    const el = morphTarget(e.target);
+    if (!el) return;
+    focusEl = el;
+    hoverLocked = true;
+    setSpec(specOf(el));
+  };
+  const onMorphFocusOut = (e: FocusEvent) => {
+    if (!focusEl) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && focusEl.contains(next)) return;
+    focusEl = null;
+    if (!hoverEl) hoverLocked = false;
+  };
+  document.addEventListener("mouseover", onMorphOver, { passive: true });
+  document.addEventListener("mouseout", onMorphOut, { passive: true });
+  document.addEventListener("focusin", onMorphFocusIn, { passive: true });
+  document.addEventListener("focusout", onMorphFocusOut, { passive: true });
 
   // Declarative scroll-section wiring for [data-pi-section]
   let io: IntersectionObserver | null = null;
@@ -747,9 +823,12 @@ export function initPiField(options: PiFieldOptions): () => void {
     document.removeEventListener("mouseout", onPointerOut);
     document.removeEventListener("focusin", onFocusIn);
     document.removeEventListener("focusout", onFocusOut);
+    document.removeEventListener("mouseover", onMorphOver);
+    document.removeEventListener("mouseout", onMorphOut);
+    document.removeEventListener("focusin", onMorphFocusIn);
+    document.removeEventListener("focusout", onMorphFocusOut);
     if (rafId) cancelAnimationFrame(rafId);
     if (timerId) clearInterval(timerId);
     if (io) io.disconnect();
-    listeners.forEach((fn) => fn());
   };
 }

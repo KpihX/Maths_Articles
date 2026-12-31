@@ -285,6 +285,10 @@ function plainText(html) {
 }
 
 function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }) {
+  const cleanTitle = uiText(title);
+  const pageTitle = cleanTitle === 'ScienCurious'
+    ? "ScienCurious · L'intuition d'abord, les équations ensuite"
+    : `${cleanTitle} · ScienCurious`;
   const tocList = toc.length
     ? `<ul>${toc
         .map((h) => `<li class="toc-depth-${h.depth}"><a href="#${escapeHtml(h.id)}">${escapeHtml(uiText(h.label))}</a></li>`)
@@ -305,9 +309,10 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(uiText(title))} · ScienCurious</title>
+  <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="Intuitive visual articles on mathematics, physics, computer science and AI by KpihX.">
   <meta property="og:image" content="/assets/banner-sciencurious.png">
+  <meta name="theme-color" content="#d7e7f2">
   <link rel="icon" type="image/svg+xml" href="/assets/sciencurious.svg">
   <link rel="stylesheet" href="/assets/site.css">
   <script>try{var t=localStorage.getItem('sciencurious-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -516,6 +521,12 @@ async function main() {
 
   await fs.writeFile(path.join(DIST, 'search-index.json'), JSON.stringify(searchIndex));
   await fs.writeFile(path.join(DIST, '.nojekyll'), '');
+  // Cloudflare Pages caps single assets at 25 MiB. Oversized source PDFs stay
+  // available on the Hugging Face Static Space and are redirected there.
+  await fs.writeFile(
+    path.join(DIST, '_redirects'),
+    '/notepads/4-notepad/4-notepad.pdf https://kpihx-sciencurious.static.hf.space/notepads/4-notepad/4-notepad.pdf 302\n'
+  );
 
   console.log(`  pages: ${sources.length} (sidebar links: ${urlList.length})`);
   console.log(`  assets: ${stats.copiedFiles} copied, ${stats.optimizedFiles} JPEGs optimized (${(stats.bytesSaved / 1048576).toFixed(1)} MB saved)`);
