@@ -78,7 +78,7 @@ PY
 
 # Ensure the proxied CNAME exists for Pages domain verification (idempotent).
 if command -v flarectl >/dev/null 2>&1; then
-  if ! flarectl dns list --zone kpihx-labs.com | grep -qi "$DOMAIN"; then
+  if ! flarectl dns list --zone kpihx-labs.com 2>&1 | grep -qi "$DOMAIN"; then
     flarectl dns create --zone kpihx-labs.com --name "$DOMAIN" \
       --type CNAME --content "$PROJECT.pages.dev" --proxy --ttl 1
   fi

@@ -7,7 +7,9 @@ const root = path.resolve(here, '..');
 
 export default defineConfig({
   root: here,
-  base: '/',
+  // Built assets live in dist/assets/ and are referenced as /assets/* by pageHtml.
+  // Vite must emit CSS font/chunk URLs under /assets/ too (KaTeX woff2, dynamic chunks).
+  base: '/assets/',
   build: {
     outDir: path.join(root, 'dist', 'assets'),
     emptyOutDir: false,
