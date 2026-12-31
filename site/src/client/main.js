@@ -2,7 +2,7 @@ import '../k-ui/tokens.css';
 import '../k-ui/primitives.css';
 import 'katex/dist/katex.min.css';
 import './style.css';
-import { initPiField } from '../k-ui/pi-field';
+import { initPiField } from '../k-ui/pi-field.js';
 
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
@@ -31,6 +31,7 @@ if (piCanvas) {
   initPiField({
     canvas: piCanvas,
     shapesBaseUrl: `${BASE}assets/shapes`,
+    logosBaseUrl: `${BASE}assets`,
     coverageW: 0.42,
     coverageH: 0.52,
   });

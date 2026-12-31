@@ -252,7 +252,7 @@
   </style>
 </head>
 <body>
-  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="shape:pi" aria-hidden="true"></canvas>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="logo:sciencurious" data-pi-cycle="logo:sciencurious,shape:sciencurious-child,shape:pi" aria-hidden="true"></canvas>
   <header class="k-header">
     <div class="k-header-inner">
       <div class="sc-header-left">
@@ -384,7 +384,7 @@
   <script type="module">
     import { initPiField } from './assets/pi-field.js';
     const canvas = document.getElementById('pi-canvas');
-    if (canvas) initPiField({ canvas, shapesBaseUrl: 'assets/shapes', coverageW: 0.32, coverageH: 0.42 });
+    if (canvas) initPiField({ canvas, shapesBaseUrl: 'assets/shapes', logosBaseUrl: 'assets', coverageW: 0.42, coverageH: 0.52 });
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>

@@ -8,14 +8,12 @@ Intuitive visual articles on mathematics, physics, and computer science.
 
 | Surface | URL |
 |---------|-----|
-| ☁️ **Cloudflare Pages** (primary) | **[science.kpihx-labs.com](https://science.kpihx-labs.com)** · [sciencurious.pages.dev](https://sciencurious.pages.dev/) |
+| 🌐 **ScienCurious** (primary) | **[science.kpihx-labs.com](https://science.kpihx-labs.com)** |
+| 📘 GitHub Pages | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
 | 🤗 Hugging Face Static Space | [huggingface.co/spaces/KpihX/sciencurious](https://huggingface.co/spaces/KpihX/sciencurious) |
 | ⚡ HF Static host (direct) | [kpihx-sciencurious.static.hf.space](https://kpihx-sciencurious.static.hf.space/) |
-| 🌐 GitHub Pages (preserved) | [kpihx-labs.github.io/sciencurious](https://kpihx-labs.github.io/sciencurious/) |
 | 🐙 GitHub source | [github.com/kpihx-labs/sciencurious](https://github.com/kpihx-labs/sciencurious) |
 | 🦊 GitLab mirror | [gitlab.com/kpihx-labs/sciencurious](https://gitlab.com/kpihx-labs/sciencurious) |
-
-> All static hosts are live: Cloudflare Pages serves the compiled `dist/` site on `science.kpihx-labs.com`, the Hugging Face Static Space keeps the same compiled site (including the 141 MB notebook PDF), and GitHub Pages keeps serving the Docsify root (`index.html`, `_sidebar.md`). Cloudflare Pages caps single assets at 25 MiB, so `_redirects` sends the one oversized PDF to the HF Static host.
 
 ## Articles
 
@@ -40,7 +38,7 @@ Intuitive visual articles on mathematics, physics, and computer science.
 | [Algorithme KMP](computer_science/algorithme-kmp/algorithme-kmp.md) | Knuth–Morris–Pratt string search | Manuscript |
 | [Parcours de graphes](computer_science/parcours-graphes/parcours-graphes.md) | Graph traversal | Manuscript |
 
-The complete navigation across all domains lives in the generated sidebar (`_sidebar.md`).
+The complete navigation across all domains lives in the sidebar.
 
 ### AI
 
@@ -65,22 +63,10 @@ Article (Markdown + KaTeX)
     → Social media distribution (YouTube, LinkedIn, X)
 ```
 
-## Stack
+## Rendering
 
-- **Static builder** (`site/`, Vite + remark/rehype) · compiles all `.md` articles + `assets/` into `dist/` with sidebar navigation, dark/light theme, heading anchors, full-text search, prev/next pager, image lightbox
-- [KaTeX](https://katex.org/) · build-time LaTeX rendering (HTML + MathML, self-hosted fonts)
-- [Mermaid](https://mermaid.js.org/) & [D3.js](https://d3js.org/) · lazy-loaded diagram / interactive HTML embed support
-- **Hugging Face Static Space** (`sdk: static`) · primary static hosting, deployed via `make deploy-hf`
-- **Docsify** (`index.html` + `_sidebar.md`) + GitHub Pages · preserved source view
-
-## Build & Deploy
-
-```bash
-npm --prefix site install     # once
-make build                    # compile all articles + assets → dist/
-make deploy-hf                # build + push dist/ to the HF Static Space
-make push                     # push source to github & gitlab (kpihx-labs)
-```
+- [KaTeX](https://katex.org/) · LaTeX equations (HTML + MathML, self-hosted fonts)
+- [Mermaid](https://mermaid.js.org/) & [D3.js](https://d3js.org/) · diagrams and interactive visualizations
 
 ## Author
 

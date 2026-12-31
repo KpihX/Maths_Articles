@@ -49,9 +49,11 @@ function renderIcon(name, size = 16) {
 }
 
 const SOCIAL_LINKS = [
+  { icon: 'globe', label: 'ScienCurious', href: 'https://science.kpihx-labs.com' },
+  { icon: 'arrow-up-right', label: 'GitHub Pages', href: 'https://kpihx-labs.github.io/sciencurious/' },
+  { icon: 'layers', label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/KpihX/sciencurious' },
   { icon: 'github', label: 'GitHub', href: 'https://github.com/kpihx-labs/sciencurious' },
   { icon: 'gitlab', label: 'GitLab', href: 'https://gitlab.com/kpihx-labs/sciencurious' },
-  { icon: 'globe', label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/KpihX/sciencurious' },
   { icon: 'play', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61598208715765' },
 ];
 const socialHtml = SOCIAL_LINKS.map((s) =>
@@ -319,7 +321,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 </head>
 <body>
   <a class="skip-link" href="#content">Aller au contenu</a>
-  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="shape:pi" aria-hidden="true"></canvas>
+  <canvas id="pi-canvas" class="k-pi-canvas" data-pi-default="logo:sciencurious" data-pi-cycle="logo:sciencurious,shape:sciencurious-child,shape:pi" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress"></div>
 
   <header class="k-header sc-header">
@@ -328,7 +330,7 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
         <button class="k-icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" aria-controls="sidebar">${renderIcon('menu', 17)}</button>
         <a class="k-brand" href="/"><span class="k-brand-icon">${brandSvg}</span><span>ScienCurious</span></a>
       </div>
-      <div class="sc-crumbs">${breadcrumb}</div>
+      ${breadcrumb ? `<div class="sc-crumbs">${breadcrumb}</div>` : ''}
       <div class="k-header-right">
         <nav class="k-nav" aria-label="Navigation principale">
           <a href="/"${pageUrl === '/index.html' ? ' aria-current="page"' : ''}>Accueil</a>
@@ -380,10 +382,10 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 }
 
 function breadcrumbFor(relPath, known) {
-  if (relPath === 'index.html') return '<a href="/">Home</a>';
+  if (relPath === 'index.html') return '';
   const parts = relPath.replace(/\.html$/, '').split('/');
   const labels = { maths: 'Mathematics', physics: 'Physics', computer_science: 'Computer Science', ai: 'AI', notepads: 'Notebooks' };
-  const crumbs = [`<a href="/">Home</a>`];
+  const crumbs = [];
   let acc = '';
   for (let i = 0; i < parts.length; i++) {
     acc = acc ? `${acc}/${parts[i]}` : parts[i];

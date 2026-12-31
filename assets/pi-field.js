@@ -1,1 +1,747 @@
-var Ne=".k-card, .card, .k-btn, .btn-primary, .btn-ghost, [data-pi-frame]";function j(g){let x=g.trim();return x.startsWith("crown:")?{type:"crown",value:x.slice(6).trim().toLowerCase()==="pi"?"pi":"kpihx"}:x.startsWith("logo:")?{type:"logo",value:x.slice(5).trim().toLowerCase()}:x.startsWith("shape:")?{type:"shape",value:x.slice(6).trim().toLowerCase()}:x.startsWith("text:")?{type:"text",value:x.slice(5).trim()}:{type:"text",value:x}}function Ue(g,x){let w=Math.sin(g*127.1+x*311.7)*43758.5453123;return w-Math.floor(w)}function oe(g){return g<.5?4*g*g*g:1-Math.pow(-2*g+2,3)/2}function Oe(g,x){let w=x*3;return g.slice().sort((E,f)=>{let v=Math.floor(E.y/w),p=Math.floor(f.y/w);return v!==p?v-p:E.x-f.x})}function _e(g,x,w=9){let E=g.left-w,f=g.top-w,v=g.width+w*2,p=g.height+w*2,U=[{x:Math.round(E),y:Math.round(f),fade:1},{x:Math.round(E+v),y:Math.round(f),fade:1},{x:Math.round(E+v),y:Math.round(f+p),fade:1},{x:Math.round(E),y:Math.round(f+p),fade:1}],z=Math.max(0,x-4),B=2*(v+p);for(let m=0;m<z;m++){let y=(m+.5)/z*B,A,k,b;y<v?(A=E+y,k=f,b=y/v):y<v+p?(A=E+v,k=f+(y-v),b=(y-v)/p):y<2*v+p?(A=E+v-(y-v-p),k=f+p,b=(y-v-p)/v):(A=E,k=f+p-(y-2*v-p),b=(y-2*v-p)/p);let _=1-Math.abs(2*b-1);U.push({x:Math.round(A),y:Math.round(k),fade:1-.35*_})}return U}function qe(g){let{canvas:x,shapesBaseUrl:w="/shapes",logosBaseUrl:E="logos",cellPx:f=15,fontPx:v=13.5,coverageW:p=.85,coverageH:U=.76,cycleMs:z=8e3,crownStyle:B=x.dataset.piCrownStyle==="B"?"B":"A"}=g,m=x.getContext("2d");if(!m)return()=>{};let y=document.createElement("canvas"),A=y.getContext("2d",{willReadFrequently:!0});if(!A)return()=>{};let k=document.documentElement,b=window.matchMedia("(prefers-reduced-motion: reduce)").matches,_=new Map,re=new Map,se=new Map,ae=new Map,H=0,G=0,L=0,S=0,W=[],ie=0,K=1350,V=0,O=null,T=null,q=!1,Re=x.dataset.piDefault||"logo:pi-ui",xe=x.dataset.piCycle||"",le=xe?xe.split(",").map(e=>j(e)).filter(e=>e.value):[],R=j(Re),I=!1,ce=0,Y=0,ue=0;async function Be(e){if(_.has(e))return _.get(e);if(re.has(e))return re.get(e);let o=fetch(`${w}/${e}.svg`).then(i=>i.ok?i.text():null).then(i=>{if(!i)return null;let d=new DOMParser().parseFromString(i,"image/svg+xml").querySelector("svg");if(!d)return null;let u=(d.getAttribute("viewBox")||"0 0 100 100").trim().split(/[\s,]+/).map(Number),n=[];d.querySelectorAll("path").forEach(c=>{let a=c.getAttribute("d");a&&n.push(new Path2D(a))});let l={vbX:u[0]||0,vbY:u[1]||0,vbW:u[2]||100,vbH:u[3]||100,paths:n};return _.set(e,l),l}).catch(()=>null);return re.set(e,o),o}async function Ie(e){if(se.has(e))return se.get(e);if(ae.has(e))return ae.get(e);let o=fetch(`${E}/${e}.svg`).then(i=>i.ok?i.text():null).then(async i=>{if(!i)return null;let t=i.replace(/<style[\s\S]*?<\/style>/gi,"");t=t.replace(/var\([^)]+\)/g,"#ffffff"),t=t.replace(/currentColor/gi,"#ffffff"),t=t.replace(/stroke-width=["']([0-9.]+)["']/g,(r,s)=>`stroke-width="${Math.max(3.1,parseFloat(s)*1.35).toFixed(2)}"`);let d=t.match(/viewBox=["']([^"']+)["']/i),u=d?d[1].trim().split(/[\s,]+/).map(Number):[0,0,64,64],n=new Blob([t],{type:"image/svg+xml;charset=utf-8"}),l=URL.createObjectURL(n),c=await new Promise(r=>{let s=new Image;s.onload=()=>{URL.revokeObjectURL(l),r(s)},s.onerror=()=>{URL.revokeObjectURL(l),r(null)},s.src=l}),a=c?{img:c,vbW:u[2]||64,vbH:u[3]||64}:null;return se.set(e,a),a}).catch(()=>null);return ae.set(e,o),o}function $e(e,o,i){let t=A;y.width=L,y.height=S,t.clearRect(0,0,L,S),t.fillStyle="#fff";let d=H<680?Math.min(.92,p+.06):p,u=H<680?Math.min(.6,U):U,n=Math.max(12,Math.floor(L*d)),l=Math.max(10,Math.floor(S*u)),c=Math.floor((L-n)*.5),a=Math.floor((S-l)*.48);if(e.type==="crown"){let r=e.value,s=Math.floor(L*.76),h=Math.floor(S*.8),P=Math.floor((L-s)*.5),M=Math.floor((S-h)*.47),C=r==="kpihx"?204/600:155/600,D=r==="kpihx"?52/330:46/330,J=r==="kpihx"?192/600:290/600,de=r==="kpihx"?86/330:90/330;t.save(),t.translate(P,M),t.scale(s/64,h/34),t.strokeStyle="#fff",t.lineCap="round",t.lineJoin="round",r==="kpihx"?(t.lineWidth=3.6,t.beginPath(),t.moveTo(7,3),t.lineTo(7,31),t.moveTo(19,3),t.lineTo(8,17),t.lineTo(20,31),t.stroke(),t.lineWidth=3.2,t.beginPath(),t.moveTo(22,17),t.lineTo(42,17),t.moveTo(26,17),t.lineTo(26,31),t.moveTo(38,17),t.lineTo(38,31),t.stroke(),t.lineWidth=3.6,t.beginPath(),t.moveTo(45,3),t.lineTo(59,31),t.moveTo(59,3),t.lineTo(45,31),t.stroke()):(t.lineWidth=4.2,t.beginPath(),t.moveTo(14,16),t.lineTo(50,16),t.moveTo(20,16),t.lineTo(20,31),t.moveTo(44,16),t.lineTo(44,31),t.stroke()),t.restore();let F=P+s*C,He=M+h*D,N=s*J,te=h*de;if(B==="B"){let ne=Math.max(2,Math.floor(Math.min(te*.82,N*.14)));t.font=`700 ${ne}px "Inter", sans-serif`;let We=t.measureText("K\u03C0X-Labs").width||1;We>N*.96&&(ne=Math.max(2,Math.floor(ne*(N*.96/We))),t.font=`700 ${ne}px "Inter", sans-serif`),t.textAlign="center",t.textBaseline="middle",t.fillText("K\u03C0X-Labs",F+N/2,He+te/2)}O={x:F*f,y:He*f,w:N*f,h:te*f,fontPx:Math.max(10,Math.round(Math.min(te*f*.34,N*f*.14)))}}else if(e.type==="logo"&&i){let r=Math.min(n/i.vbW,l/i.vbH),s=i.vbW*r,h=i.vbH*r;t.imageSmoothingEnabled=!0,t.drawImage(i.img,c+(n-s)/2,a+(l-h)/2,s,h)}else if(e.type==="shape"&&o&&o.paths.length>0){let r=Math.min(n/o.vbW,l/o.vbH),s=o.vbW*r,h=o.vbH*r;t.save(),t.translate(c+(n-s)/2-o.vbX*r,a+(l-h)/2-o.vbY*r),t.scale(r,r);for(let P of o.paths)t.fill(P,"evenodd");t.restore()}else if(e.type==="shape"&&e.value==="pi"){let r=Math.floor(Math.min(n,l)*1.02);t.font=`600 ${r}px "Georgia", "Times New Roman", serif`,t.textAlign="center",t.textBaseline="middle",t.fillText("\u03C0",c+n/2,a+l/2+r*.04)}else{let r=e.value,s=Math.max(7,Math.floor(l*.84));t.font=`700 ${s}px "Inter", "JetBrains Mono", sans-serif`;let h=t.measureText(r).width||1;h>n*.94&&(s=Math.max(6,Math.floor(s*(n*.94/h))),t.font=`700 ${s}px "Inter", "JetBrains Mono", sans-serif`),t.textAlign="center",t.textBaseline="middle",t.fillText(r,c+n/2,a+l/2+.5)}return t.getImageData(0,0,L,S).data}function De(e,o,i){let t=$e(e,o,i),d=f*.5,u=f*.5,n=[];for(let l=0;l<S;l++)for(let c=0;c<L;c++){let a=l*L+c;t[a*4+3]>90&&Ue(c+13,l+7)<=.93&&n.push({x:Math.round(c*f+d),y:Math.round(l*f+u)})}return n}function fe(e,o,i,t,d,u,n,l,c){return{sx:e,sy:o,tx:i,ty:t,x:e,y:o,sa:d,ta:u,alpha:d,curl:n,delay:l,role:c,detached:!1,returning:!1,fx:i,fy:t,ffade:1,fsx:e,fsy:o,ft:0}}async function ve(e){if(L<=0||S<=0)return;let o=e,i=null,t=null;if(o.type==="shape"){if(i=await Be(o.value),q||o!==R)return}else if(o.type==="logo"&&(t=await Ie(o.value),q||o!==R))return;if(q)return;let d=Oe(De(o,i,t),f),u=performance.now(),n=W.filter(s=>s.role!=="retire");if(n.length===0||b){W=d.map(s=>fe(s.x,s.y,s.x,s.y,1,1,0,0,"keep")),ie=u,K=1350,V=e.type==="crown"&&B==="A"?b?0:u+600:0,b&&pe(0);return}let l=Oe(n.map(s=>({x:s.x,y:s.y,alpha:s.alpha})),f),c=l.length,a=d.length;if(a===0)return;let r=[];for(let s=0;s<a;s++){let h=d[s],P=Math.min(c-1,Math.floor(s*c/a)),M=l[P],C=Math.hypot(h.x-M.x,h.y-M.y),D=(s%2===0?1:-1)*Math.min(72,C*.22),J=Math.min(260,C/Math.max(H,1)*240+s%7*14);r.push(fe(M.x,M.y,h.x,h.y,M.alpha,1,D,J,"keep"))}if(c>a){let s=c/(c-a);for(let h=0;h<c-a;h++){let P=Math.min(c-1,Math.floor(h*s)),M=l[P],C=d[Math.min(a-1,Math.floor(P*a/c))];r.push(fe(M.x,M.y,C.x,C.y,M.alpha,0,(h%2===0?1:-1)*32,h%9*18,"retire"))}}W=r,ie=u,K=1350,V=e.type==="crown"&&B==="A"?u+K+260:0,T&&he(T)}function Q(e){e.type===R.type&&e.value===R.value||(R=e,ve(e))}function he(e){if(b||!e.isConnected)return;let o=e.getBoundingClientRect();if(o.width<2||o.height<2)return;T=e;let i=W.filter(a=>a.role!=="retire");if(i.length===0)return;let t=o.left+o.width/2,d=o.top+o.height/2,u=Math.min(24,Math.max(22,Math.floor((o.width+o.height)/18)),Math.floor(i.length*.28));if(u<1)return;let n=(a,r)=>Math.atan2(r-d,a-t),l=i.slice().sort((a,r)=>Math.hypot(a.tx-t,a.ty-d)-Math.hypot(r.tx-t,r.ty-d)).slice(0,u).sort((a,r)=>n(a.x,a.y)-n(r.x,r.y)),c=_e(o,l.length).sort((a,r)=>n(a.y,a.x)-n(r.y,r.x));l.forEach((a,r)=>{a.detached=!0,a.returning=!1,a.fsx=a.x,a.fsy=a.y,a.fx=c[r].x,a.fy=c[r].y,a.ffade=c[r].fade,a.ft=0})}function Z(){T=null;for(let e of W)e.detached&&(e.detached=!1,e.returning=!0,e.fsx=e.x,e.fsy=e.y,e.ft=0)}function pe(e){m.clearRect(0,0,H,G);let o=getComputedStyle(k),i=o.getPropertyValue("--k-pi-rgb").trim()||"224, 224, 228",t=Math.min(.65,parseFloat(o.getPropertyValue("--k-pi-alpha"))||.25),d=k.dataset.theme!=="light";m.font=`500 ${v}px "JetBrains Mono", monospace`,m.textAlign="center",m.textBaseline="middle";for(let u=0;u<W.length;u++){let n=W[u],l,c;if(b)l=n.tx,c=n.ty,n.alpha=n.ta;else{let r=Math.max(0,Math.min(1,(e-ie-n.delay)/K)),s=oe(r);if(r<1){let h=(n.sx+n.tx)/2,P=(n.sy+n.ty)/2,M=n.tx-n.sx,C=n.ty-n.sy,D=Math.hypot(M,C)||1,J=h+-C/D*n.curl,de=P+M/D*n.curl,F=1-s;l=F*F*n.sx+2*F*s*J+s*s*n.tx,c=F*F*n.sy+2*F*s*de+s*s*n.ty,n.alpha=n.sa+(n.ta-n.sa)*s}else l=n.tx,c=n.ty,n.alpha=n.ta}if(n.detached&&T){n.ft=Math.min(1,(n.ft||0)+.055);let r=oe(n.ft);n.x=n.fsx+(n.fx-n.fsx)*r,n.y=n.fsy+(n.fy-n.fsy)*r;let s=t*(1+(n.ffade-1)*r);m.fillStyle=`rgba(${i}, ${s.toFixed(3)})`,m.fillText("\u03C0",Math.round(n.x),Math.round(n.y));continue}else if(n.returning){n.ft=Math.min(1,(n.ft||0)+.05);let r=oe(n.ft);n.x=n.fsx+(l-n.fsx)*r,n.y=n.fsy+(c-n.fsy)*r,n.ft>=1&&(n.returning=!1)}else n.x=l,n.y=c;if(n.alpha<=.01)continue;let a=t*n.alpha;m.fillStyle=`rgba(${i}, ${a.toFixed(3)})`,m.fillText("\u03C0",Math.round(n.x),Math.round(n.y))}if(B==="A"&&R.type==="crown"&&O&&V>0){let u=Math.max(0,Math.min(1,(e-V)/620));if(u>0){let n=oe(u);m.save(),m.globalAlpha=n,m.font=`600 ${O.fontPx}px "Inter", sans-serif`,m.textAlign="center",m.textBaseline="middle",m.fillStyle=o.getPropertyValue("--k-text-primary").trim()||"#ffffff",m.shadowColor=d?"rgba(0,0,0,0.65)":"rgba(244,249,252,0.85)",m.shadowBlur=8,m.fillText("K\u03C0X-Labs",O.x+O.w/2,O.y+O.h/2),m.restore()}}}function be(e){q||(pe(e),Y=requestAnimationFrame(be))}let ge=e=>e instanceof Element?e.closest(Ne):null,ye=e=>{if(b)return;let o=ge(e.target);o?o!==T&&he(o):T&&Z()},Me=e=>{if(b||!T)return;let o=e.relatedTarget;o&&T.contains(o)||Z()},we=e=>{if(b)return;let o=ge(e.target);o&&he(o)},Ee=e=>{if(b||!T)return;let o=e.relatedTarget;o&&T.contains(o)||Z()},Le=()=>Z();document.addEventListener("mouseover",ye,{passive:!0}),document.addEventListener("mouseout",Me,{passive:!0}),document.addEventListener("focusin",we,{passive:!0}),document.addEventListener("focusout",Ee,{passive:!0}),window.addEventListener("mouseleave",Le);let $=null,X=null,Te=e=>e instanceof Element?e.closest("[data-pi-logo], [data-pi]"):null,Pe=e=>{if(e.dataset.piLogo)return j("logo:"+e.dataset.piLogo);let o=e.dataset.pi||"auto";return o==="auto"?{type:"text",value:(e.querySelector("h1,h2,h3,h4")?.textContent||e.textContent||"").trim().split(/\s+/)[0]||"\u03C0"}:j(o)},Se=e=>{if(b||$)return;let o=Te(e.target);o&&($=o,I=!0,Q(Pe(o)))},Ce=e=>{if(!$)return;let o=e.relatedTarget;o&&$.contains(o)||($=null,X||(I=!1))},Fe=e=>{if(b)return;let o=Te(e.target);o&&(X=o,I=!0,Q(Pe(o)))},Ae=e=>{if(!X)return;let o=e.relatedTarget;o&&X.contains(o)||(X=null,$||(I=!1))};document.addEventListener("mouseover",Se,{passive:!0}),document.addEventListener("mouseout",Ce,{passive:!0}),document.addEventListener("focusin",Fe,{passive:!0}),document.addEventListener("focusout",Ae,{passive:!0});let ee=null,ke=Array.from(document.querySelectorAll("[data-pi-section]"));ke.length>0&&"IntersectionObserver"in window&&(ee=new IntersectionObserver(e=>{if(!I){for(let o of e)if(o.isIntersecting&&o.intersectionRatio>=.45){let i=o.target.dataset.piSection;i&&Q(j(i))}}},{threshold:[.45]}),ke.forEach(e=>ee.observe(e))),!b&&le.length>1&&(ue=window.setInterval(()=>{I||(ce=(ce+1)%le.length,Q(le[ce]))},z));function me(){let e=Math.min(window.devicePixelRatio||1,2);H=window.innerWidth,G=window.innerHeight,x.width=H*e,x.height=G*e,m.setTransform(e,0,0,e,0,0),L=Math.ceil(H/f),S=Math.ceil(G/f),ve(R)}return window.addEventListener("resize",me),me(),b||(Y=requestAnimationFrame(be)),()=>{q=!0,window.removeEventListener("resize",me),window.removeEventListener("mouseleave",Le),document.removeEventListener("mouseover",ye),document.removeEventListener("mouseout",Me),document.removeEventListener("focusin",we),document.removeEventListener("focusout",Ee),document.removeEventListener("mouseover",Se),document.removeEventListener("mouseout",Ce),document.removeEventListener("focusin",Fe),document.removeEventListener("focusout",Ae),Y&&cancelAnimationFrame(Y),ue&&clearInterval(ue),ee&&ee.disconnect()}}export{qe as initPiField};
+/**
+ * pi-ui - M1 Fluid Flow / V2 Coins Degrades: persistent π particle field engine
+ * Fixed 13.5px π glyphs on a 15px grid with constant-area SVG/Logo/text rendering.
+ * The same π glyphs travel along organic Bezier arcs between motifs (band spatial
+ * pairing, soft mitosis / fusion, no fade-out / fade-in blinking).
+ * Settled background π are 100% grid-aligned, immutable and uniformly opaque.
+ *
+ * Declarative HTML API:
+ *   <canvas class="k-pi-canvas" data-pi-default="logo:pi-ui" data-pi-cycle="logo:pi-ui,logo:kpihx"></canvas>
+ *   <section data-pi-section="shape:africa">...</section>
+ *   <div data-pi="auto">...</div>
+ *   <div data-pi-logo="sciencurious">...</div>
+ */
+
+const FRAME_SELECTOR = ".k-card, .card, .k-btn, .btn-primary, .btn-ghost, [data-pi-frame]";
+const FRAME_PAD = 9;
+const FRAME_MAX = 24;
+const FRAME_EDGE_FADE = 0.35;
+
+let activeController = null;
+
+function parseSpec(raw) {
+  const trimmed = (raw || "").trim();
+  if (trimmed.startsWith("crown:")) {
+    const val = trimmed.slice(6).trim().toLowerCase();
+    return { type: "crown", value: val === "pi" ? "pi" : "kpihx" };
+  }
+  if (trimmed.startsWith("logo:")) {
+    return { type: "logo", value: trimmed.slice(5).trim().toLowerCase() };
+  }
+  if (trimmed.startsWith("shape:")) {
+    return { type: "shape", value: trimmed.slice(6).trim().toLowerCase() };
+  }
+  if (trimmed.startsWith("text:")) {
+    return { type: "text", value: trimmed.slice(5).trim() };
+  }
+  return { type: "text", value: trimmed };
+}
+
+function hash2d(x, y) {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function spatialSort(pts, cellPx) {
+  const bandH = cellPx * 3;
+  return pts.slice().sort((a, b) => {
+    const ba = Math.floor(a.y / bandH);
+    const bb = Math.floor(b.y / bandH);
+    return ba !== bb ? ba - bb : a.x - b.x;
+  });
+}
+
+function frameSlots(rect, count, pad = FRAME_PAD) {
+  const x0 = rect.left - pad;
+  const y0 = rect.top - pad;
+  const w = rect.width + pad * 2;
+  const h = rect.height + pad * 2;
+  const slots = [
+    { x: Math.round(x0), y: Math.round(y0), fade: 1 },
+    { x: Math.round(x0 + w), y: Math.round(y0), fade: 1 },
+    { x: Math.round(x0 + w), y: Math.round(y0 + h), fade: 1 },
+    { x: Math.round(x0), y: Math.round(y0 + h), fade: 1 },
+  ];
+  const rest = Math.max(0, count - 4);
+  const perim = 2 * (w + h);
+  for (let i = 0; i < rest; i++) {
+    const d = ((i + 0.5) / rest) * perim;
+    let x;
+    let y;
+    let u;
+    if (d < w) {
+      x = x0 + d; y = y0; u = d / w;
+    } else if (d < w + h) {
+      x = x0 + w; y = y0 + (d - w); u = (d - w) / h;
+    } else if (d < 2 * w + h) {
+      x = x0 + w - (d - w - h); y = y0 + h; u = (d - w - h) / w;
+    } else {
+      x = x0; y = y0 + h - (d - 2 * w - h); u = (d - 2 * w - h) / h;
+    }
+    const edgeDist = 1 - Math.abs(2 * u - 1);
+    slots.push({
+      x: Math.round(x),
+      y: Math.round(y),
+      fade: 1 - FRAME_EDGE_FADE * edgeDist,
+    });
+  }
+  return slots;
+}
+
+/** Programmatically morph the active background π-field to any spec (e.g. "logo:pi-ui"). */
+export function setPiSpec(raw) {
+  if (!activeController) return;
+  activeController.programmaticLock = true;
+  activeController.setSpec(parseSpec(raw));
+}
+
+/** Release a programmatic lock and resume the autonomous logo cycle. */
+export function resumePiField() {
+  if (!activeController) return;
+  activeController.programmaticLock = false;
+}
+
+export function initPiField(options) {
+  const {
+    canvas,
+    shapesBaseUrl = "/shapes",
+    logosBaseUrl = "logos",
+    cellPx = 15,
+    fontPx = 13.5,
+    coverageW = 0.85,
+    coverageH = 0.76,
+    cycleMs = 8000,
+    crownStyle = canvas.dataset.piCrownStyle === "B" ? "B" : "A",
+  } = options;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return () => {};
+
+  const off = document.createElement("canvas");
+  const octx = off.getContext("2d", { willReadFrequently: true });
+  if (!octx) return () => {};
+
+  const html = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const svgCache = new Map();
+  const pendingFetches = new Map();
+  const logoCache = new Map();
+  const pendingLogos = new Map();
+
+  let W = 0;
+  let H = 0;
+  let COLS = 0;
+  let ROWS = 0;
+  let particles = [];
+  let morphStart = 0;
+  let morphDur = 1350;
+  let crownSettleAt = 0;
+  let crownOverlay = null;
+  let activeFrame = null;
+  let destroyed = false;
+  let hoverEl = null;
+  let focusEl = null;
+  let programmaticLock = false;
+
+  const defaultAttr = canvas.dataset.piDefault || "logo:pi-ui";
+  const cycleAttr = canvas.dataset.piCycle || "";
+  const cycleList = cycleAttr
+    ? cycleAttr.split(",").map((s) => parseSpec(s)).filter((s) => s.value)
+    : [];
+
+  let currentSpec = parseSpec(defaultAttr);
+  let seqIdx = 0;
+  let rafId = 0;
+  let timerId = 0;
+  const isLocked = () => Boolean(hoverEl || focusEl || programmaticLock);
+
+  async function loadSvgShape(name) {
+    if (svgCache.has(name)) return svgCache.get(name);
+    if (pendingFetches.has(name)) return pendingFetches.get(name);
+    const p = fetch(`${shapesBaseUrl}/${name}.svg`)
+      .then((r) => (r.ok ? r.text() : null))
+      .then((xml) => {
+        if (!xml) return null;
+        const svg = new DOMParser().parseFromString(xml, "image/svg+xml").querySelector("svg");
+        if (!svg) return null;
+        const vb = (svg.getAttribute("viewBox") || "0 0 100 100")
+          .trim()
+          .split(/[\s,]+/)
+          .map(Number);
+        const paths = [];
+        svg.querySelectorAll("path").forEach((el) => {
+          const d = el.getAttribute("d");
+          if (d) paths.push(new Path2D(d));
+        });
+        const cached = {
+          vbX: vb[0] || 0,
+          vbY: vb[1] || 0,
+          vbW: vb[2] || 100,
+          vbH: vb[3] || 100,
+          paths,
+        };
+        svgCache.set(name, cached);
+        return cached;
+      })
+      .catch(() => null);
+    pendingFetches.set(name, p);
+    return p;
+  }
+
+  // Rasterize an adaptive 2-token SVG logo into a white alpha mask for π-mosaic sampling.
+  async function loadLogoImage(name) {
+    if (logoCache.has(name)) return logoCache.get(name);
+    if (pendingLogos.has(name)) return pendingLogos.get(name);
+    const p = fetch(`${logosBaseUrl}/${name}.svg`)
+      .then((r) => (r.ok ? r.text() : null))
+      .then(async (xml) => {
+        if (!xml) return null;
+        let clean = xml.replace(/<style[\s\S]*?<\/style>/gi, "");
+        clean = clean.replace(/var\([^)]+\)/g, "#ffffff");
+        clean = clean.replace(/currentColor/gi, "#ffffff");
+        // Thicken fine strokes so π-mosaic contours stay bold at grid resolution.
+        clean = clean.replace(/stroke-width=["']([0-9.]+)["']/g, (_, w) =>
+          `stroke-width="${Math.max(3.1, parseFloat(w) * 1.35).toFixed(2)}"`
+        );
+        const vbMatch = clean.match(/viewBox=["']([^"']+)["']/i);
+        const vb = vbMatch ? vbMatch[1].trim().split(/[\s,]+/).map(Number) : [0, 0, 64, 64];
+        const blob = new Blob([clean], { type: "image/svg+xml;charset=utf-8" });
+        const blobUrl = URL.createObjectURL(blob);
+        const img = await new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(blobUrl); resolve(im); };
+          im.onerror = () => { URL.revokeObjectURL(blobUrl); resolve(null); };
+          im.src = blobUrl;
+        });
+        const entry = img ? { img, vbW: vb[2] || 64, vbH: vb[3] || 64 } : null;
+        logoCache.set(name, entry);
+        return entry;
+      })
+      .catch(() => null);
+    pendingLogos.set(name, p);
+    return p;
+  }
+
+  function renderMask(spec, svgShape, logoImage) {
+    const mctx = octx;
+    off.width = COLS;
+    off.height = ROWS;
+    mctx.clearRect(0, 0, COLS, ROWS);
+    mctx.fillStyle = "#fff";
+
+    const effW = W < 680 ? Math.min(0.92, coverageW + 0.06) : coverageW;
+    const effH = W < 680 ? Math.min(0.60, coverageH) : coverageH;
+    const boxW = Math.max(12, Math.floor(COLS * effW));
+    const boxH = Math.max(10, Math.floor(ROWS * effH));
+    const bx = Math.floor((COLS - boxW) * 0.5);
+    const by = Math.floor((ROWS - boxH) * 0.48);
+
+    if (spec.type === "crown") {
+      const variant = spec.value;
+      const bw = Math.floor(COLS * 0.76);
+      const bh = Math.floor(ROWS * 0.80);
+      const ox = Math.floor((COLS - bw) * 0.5);
+      const oy = Math.floor((ROWS - bh) * 0.47);
+      const axN = variant === "kpihx" ? 204 / 600 : 155 / 600;
+      const ayN = variant === "kpihx" ? 52 / 330 : 46 / 330;
+      const awN = variant === "kpihx" ? 192 / 600 : 290 / 600;
+      const ahN = variant === "kpihx" ? 86 / 330 : 90 / 330;
+
+      mctx.save();
+      mctx.translate(ox, oy);
+      mctx.scale(bw / 64, bh / 34);
+      mctx.strokeStyle = "#fff";
+      mctx.lineCap = "round";
+      mctx.lineJoin = "round";
+      if (variant === "kpihx") {
+        mctx.lineWidth = 3.6;
+        mctx.beginPath();
+        mctx.moveTo(7, 3); mctx.lineTo(7, 31);
+        mctx.moveTo(19, 3); mctx.lineTo(8, 17); mctx.lineTo(20, 31);
+        mctx.stroke();
+        mctx.lineWidth = 3.2;
+        mctx.beginPath();
+        mctx.moveTo(22, 17); mctx.lineTo(42, 17);
+        mctx.moveTo(26, 17); mctx.lineTo(26, 31);
+        mctx.moveTo(38, 17); mctx.lineTo(38, 31);
+        mctx.stroke();
+        mctx.lineWidth = 3.6;
+        mctx.beginPath();
+        mctx.moveTo(45, 3); mctx.lineTo(59, 31);
+        mctx.moveTo(59, 3); mctx.lineTo(45, 31);
+        mctx.stroke();
+      } else {
+        mctx.lineWidth = 4.2;
+        mctx.beginPath();
+        mctx.moveTo(14, 16); mctx.lineTo(50, 16);
+        mctx.moveTo(20, 16); mctx.lineTo(20, 31);
+        mctx.moveTo(44, 16); mctx.lineTo(44, 31);
+        mctx.stroke();
+      }
+      mctx.restore();
+
+      const ax = ox + bw * axN;
+      const ay = oy + bh * ayN;
+      const aw = bw * awN;
+      const ah = bh * ahN;
+      if (crownStyle === "B") {
+        let fs = Math.max(2, Math.floor(Math.min(ah * 0.82, aw * 0.14)));
+        mctx.font = `700 ${fs}px "Inter", sans-serif`;
+        const tw = mctx.measureText("KπX-Labs").width || 1;
+        if (tw > aw * 0.96) {
+          fs = Math.max(2, Math.floor(fs * ((aw * 0.96) / tw)));
+          mctx.font = `700 ${fs}px "Inter", sans-serif`;
+        }
+        mctx.textAlign = "center";
+        mctx.textBaseline = "middle";
+        mctx.fillText("KπX-Labs", ax + aw / 2, ay + ah / 2);
+      }
+      crownOverlay = {
+        x: ax * cellPx,
+        y: ay * cellPx,
+        w: aw * cellPx,
+        h: ah * cellPx,
+        fontPx: Math.max(10, Math.round(Math.min(ah * cellPx * 0.34, aw * cellPx * 0.14))),
+      };
+    } else if (spec.type === "logo" && logoImage) {
+      const scale = Math.min(boxW / logoImage.vbW, boxH / logoImage.vbH);
+      const dw = logoImage.vbW * scale;
+      const dh = logoImage.vbH * scale;
+      mctx.imageSmoothingEnabled = true;
+      mctx.drawImage(logoImage.img, bx + (boxW - dw) / 2, by + (boxH - dh) / 2, dw, dh);
+    } else if (spec.type === "shape" && svgShape && svgShape.paths.length > 0) {
+      const scale = Math.min(boxW / svgShape.vbW, boxH / svgShape.vbH);
+      const drawW = svgShape.vbW * scale;
+      const drawH = svgShape.vbH * scale;
+      mctx.save();
+      mctx.translate(bx + (boxW - drawW) / 2 - svgShape.vbX * scale, by + (boxH - drawH) / 2 - svgShape.vbY * scale);
+      mctx.scale(scale, scale);
+      for (const p of svgShape.paths) {
+        mctx.fill(p, "evenodd");
+      }
+      mctx.restore();
+    } else if (spec.type === "shape" && spec.value === "pi") {
+      const fs = Math.floor(Math.min(boxW, boxH) * 1.02);
+      mctx.font = `600 ${fs}px "Georgia", "Times New Roman", serif`;
+      mctx.textAlign = "center";
+      mctx.textBaseline = "middle";
+      mctx.fillText("π", bx + boxW / 2, by + boxH / 2 + fs * 0.04);
+    } else {
+      const label = spec.value;
+      let fs = Math.max(7, Math.floor(boxH * 0.84));
+      mctx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+      const measured = mctx.measureText(label).width || 1;
+      if (measured > boxW * 0.94) {
+        fs = Math.max(6, Math.floor(fs * ((boxW * 0.94) / measured)));
+        mctx.font = `700 ${fs}px "Inter", "JetBrains Mono", sans-serif`;
+      }
+      mctx.textAlign = "center";
+      mctx.textBaseline = "middle";
+      mctx.fillText(label, bx + boxW / 2, by + boxH / 2 + 0.5);
+    }
+
+    return mctx.getImageData(0, 0, COLS, ROWS).data;
+  }
+
+  function samplePoints(spec, svgShape, logoImage) {
+    const data = renderMask(spec, svgShape, logoImage);
+    const ox = cellPx * 0.5;
+    const oy = cellPx * 0.5;
+    const pts = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const idx = r * COLS + c;
+        if (data[idx * 4 + 3] > 90 && hash2d(c + 13, r + 7) <= 0.93) {
+          pts.push({ x: Math.round(c * cellPx + ox), y: Math.round(r * cellPx + oy) });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function makeParticle(sx, sy, tx, ty, sa, ta, curl, delay, role) {
+    return {
+      sx, sy, tx, ty,
+      x: sx, y: sy,
+      sa, ta, alpha: sa,
+      curl, delay, role,
+      detached: false,
+      returning: false,
+      fx: tx, fy: ty,
+      ffade: 1,
+      fsx: sx, fsy: sy,
+      ft: 0,
+    };
+  }
+
+  async function morphTo(spec) {
+    if (COLS <= 0 || ROWS <= 0) return;
+    const specSnapshot = spec;
+    let svgShape = null;
+    let logoImage = null;
+    if (specSnapshot.type === "shape") {
+      svgShape = await loadSvgShape(specSnapshot.value);
+      if (destroyed || specSnapshot !== currentSpec) return;
+    } else if (specSnapshot.type === "logo") {
+      logoImage = await loadLogoImage(specSnapshot.value);
+      if (destroyed || specSnapshot !== currentSpec) return;
+    }
+    if (destroyed) return;
+
+    const targets = spatialSort(samplePoints(specSnapshot, svgShape, logoImage), cellPx);
+    const now = performance.now();
+    const alive = particles.filter((p) => p.role !== "retire");
+
+    if (alive.length === 0 || reducedMotion) {
+      particles = targets.map((t) => makeParticle(t.x, t.y, t.x, t.y, 1, 1, 0, 0, "keep"));
+      morphStart = now;
+      morphDur = 1350;
+      crownSettleAt = spec.type === "crown" && crownStyle === "A" ? (reducedMotion ? 0 : now + 600) : 0;
+      if (reducedMotion) drawFrame(0);
+      return;
+    }
+
+    const sources = spatialSort(
+      alive.map((p) => ({ x: p.x, y: p.y, alpha: p.alpha })),
+      cellPx
+    );
+    const N = sources.length;
+    const M = targets.length;
+    if (M === 0) return;
+
+    const next = [];
+    for (let i = 0; i < M; i++) {
+      const t = targets[i];
+      const sIdx = Math.min(N - 1, Math.floor((i * N) / M));
+      const s = sources[sIdx];
+      const dist = Math.hypot(t.x - s.x, t.y - s.y);
+      const curl = (i % 2 === 0 ? 1 : -1) * Math.min(72, dist * 0.22);
+      const delay = Math.min(260, (dist / Math.max(W, 1)) * 240 + (i % 7) * 14);
+      next.push(makeParticle(s.x, s.y, t.x, t.y, s.alpha, 1, curl, delay, "keep"));
+    }
+
+    if (N > M) {
+      const step = N / (N - M);
+      for (let k = 0; k < N - M; k++) {
+        const sIdx = Math.min(N - 1, Math.floor(k * step));
+        const s = sources[sIdx];
+        const t = targets[Math.min(M - 1, Math.floor((sIdx * M) / N))];
+        next.push(makeParticle(
+          s.x, s.y, t.x, t.y,
+          s.alpha, 0,
+          (k % 2 === 0 ? 1 : -1) * 32,
+          (k % 9) * 18,
+          "retire"
+        ));
+      }
+    }
+
+    particles = next;
+    morphStart = now;
+    morphDur = 1350;
+    crownSettleAt = spec.type === "crown" && crownStyle === "A" ? now + morphDur + 260 : 0;
+    if (activeFrame) attachFrame(activeFrame);
+  }
+
+  function setSpec(spec) {
+    if (spec.type === currentSpec.type && spec.value === currentSpec.value) return;
+    currentSpec = spec;
+    void morphTo(spec);
+  }
+
+  function attachFrame(el) {
+    if (reducedMotion || !el.isConnected) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    activeFrame = el;
+
+    const keep = particles.filter((p) => p.role !== "retire");
+    if (keep.length === 0) return;
+    const rcx = rect.left + rect.width / 2;
+    const rcy = rect.top + rect.height / 2;
+    const count = Math.min(
+      FRAME_MAX,
+      Math.max(22, Math.floor((rect.width + rect.height) / 18)),
+      Math.floor(keep.length * 0.28)
+    );
+    if (count < 1) return;
+
+    const angleOf = (x, y) => Math.atan2(y - rcy, x - rcx);
+    const chosen = keep
+      .slice()
+      .sort((a, b) => Math.hypot(a.tx - rcx, a.ty - rcy) - Math.hypot(b.tx - rcx, b.ty - rcy))
+      .slice(0, count)
+      .sort((a, b) => angleOf(a.x, a.y) - angleOf(b.x, b.y));
+    const slots = frameSlots(rect, chosen.length)
+      .sort((a, b) => angleOf(a.y, a.x) - angleOf(b.y, b.x));
+
+    chosen.forEach((p, idx) => {
+      p.detached = true;
+      p.returning = false;
+      p.fsx = p.x;
+      p.fsy = p.y;
+      p.fx = slots[idx].x;
+      p.fy = slots[idx].y;
+      p.ffade = slots[idx].fade;
+      p.ft = 0;
+    });
+  }
+
+  function releaseFrame() {
+    activeFrame = null;
+    for (const p of particles) {
+      if (p.detached) {
+        p.detached = false;
+        p.returning = true;
+        p.fsx = p.x;
+        p.fsy = p.y;
+        p.ft = 0;
+      }
+    }
+  }
+
+  function drawFrame(now) {
+    ctx.clearRect(0, 0, W, H);
+    const style = getComputedStyle(html);
+    const rgb = style.getPropertyValue("--k-pi-rgb").trim() || "224, 224, 228";
+    const baseAlpha = Math.min(0.65, parseFloat(style.getPropertyValue("--k-pi-alpha")) || 0.25);
+    const dark = html.dataset.theme !== "light";
+
+    ctx.font = `500 ${fontPx}px "JetBrains Mono", monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      let bx;
+      let by;
+
+      if (reducedMotion) {
+        bx = p.tx;
+        by = p.ty;
+        p.alpha = p.ta;
+      } else {
+        const rawT = Math.max(0, Math.min(1, (now - morphStart - p.delay) / morphDur));
+        const t = easeInOutCubic(rawT);
+        if (rawT < 1) {
+          const mx = (p.sx + p.tx) / 2;
+          const my = (p.sy + p.ty) / 2;
+          const dx = p.tx - p.sx;
+          const dy = p.ty - p.sy;
+          const len = Math.hypot(dx, dy) || 1;
+          const cpx = mx + (-dy / len) * p.curl;
+          const cpy = my + (dx / len) * p.curl;
+          const inv = 1 - t;
+          bx = inv * inv * p.sx + 2 * inv * t * cpx + t * t * p.tx;
+          by = inv * inv * p.sy + 2 * inv * t * cpy + t * t * p.ty;
+          p.alpha = p.sa + (p.ta - p.sa) * t;
+        } else {
+          bx = p.tx;
+          by = p.ty;
+          p.alpha = p.ta;
+        }
+      }
+
+      if (p.detached && activeFrame) {
+        p.ft = Math.min(1, (p.ft || 0) + 0.055);
+        const et = easeInOutCubic(p.ft);
+        p.x = p.fsx + (p.fx - p.fsx) * et;
+        p.y = p.fsy + (p.fy - p.fsy) * et;
+        const a = baseAlpha * (1 + (p.ffade - 1) * et);
+        ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+        ctx.fillText("π", Math.round(p.x), Math.round(p.y));
+        continue;
+      } else if (p.returning) {
+        p.ft = Math.min(1, (p.ft || 0) + 0.05);
+        const et = easeInOutCubic(p.ft);
+        p.x = p.fsx + (bx - p.fsx) * et;
+        p.y = p.fsy + (by - p.fsy) * et;
+        if (p.ft >= 1) p.returning = false;
+      } else {
+        p.x = bx;
+        p.y = by;
+      }
+
+      if (p.alpha <= 0.01) continue;
+      const a = baseAlpha * p.alpha;
+      ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+      ctx.fillText("π", Math.round(p.x), Math.round(p.y));
+    }
+
+    if (crownStyle === "A" && currentSpec.type === "crown" && crownOverlay && crownSettleAt > 0) {
+      const raw = Math.max(0, Math.min(1, (now - crownSettleAt) / 620));
+      if (raw > 0) {
+        const a = easeInOutCubic(raw);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.font = `600 ${crownOverlay.fontPx}px "Inter", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = style.getPropertyValue("--k-text-primary").trim() || "#ffffff";
+        ctx.shadowColor = dark ? "rgba(0,0,0,0.65)" : "rgba(244,249,252,0.85)";
+        ctx.shadowBlur = 8;
+        ctx.fillText("KπX-Labs", crownOverlay.x + crownOverlay.w / 2, crownOverlay.y + crownOverlay.h / 2);
+        ctx.restore();
+      }
+    }
+  }
+
+  function loop(now) {
+    if (destroyed) return;
+    drawFrame(now);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  const frameTarget = (node) =>
+    node instanceof Element ? node.closest(FRAME_SELECTOR) : null;
+
+  const onPointerOver = (e) => {
+    if (reducedMotion) return;
+    const el = frameTarget(e.target);
+    if (el) {
+      if (el !== activeFrame) attachFrame(el);
+    } else if (activeFrame) {
+      releaseFrame();
+    }
+  };
+  const onPointerOut = (e) => {
+    if (reducedMotion || !activeFrame) return;
+    const next = e.relatedTarget;
+    if (next && activeFrame.contains(next)) return;
+    releaseFrame();
+  };
+  const onFocusIn = (e) => {
+    if (reducedMotion) return;
+    const el = frameTarget(e.target);
+    if (el) attachFrame(el);
+  };
+  const onFocusOut = (e) => {
+    if (reducedMotion || !activeFrame) return;
+    const next = e.relatedTarget;
+    if (next && activeFrame.contains(next)) return;
+    releaseFrame();
+  };
+  const onWindowLeave = () => releaseFrame();
+
+  // Delegated declarative morph targets (works for dynamically mounted studio tabs)
+  const morphTarget = (node) =>
+    node instanceof Element ? node.closest("[data-pi-logo], [data-pi]") : null;
+  const specOf = (el) => {
+    if (el.dataset.piLogo) return parseSpec("logo:" + el.dataset.piLogo);
+    const attr = el.dataset.pi || "auto";
+    if (attr === "auto") {
+      const heading = el.querySelector("h1,h2,h3,h4")?.textContent || el.textContent || "";
+      const word = heading.trim().split(/\s+/)[0] || "π";
+      return { type: "text", value: word };
+    }
+    return parseSpec(attr);
+  };
+  const onMorphOver = (e) => {
+    if (reducedMotion || hoverEl) return;
+    const el = morphTarget(e.target);
+    if (!el) return;
+    hoverEl = el;
+    setSpec(specOf(el));
+  };
+  const onMorphOut = (e) => {
+    if (!hoverEl) return;
+    const next = e.relatedTarget;
+    if (next instanceof Node && hoverEl.contains(next)) return;
+    hoverEl = null;
+  };
+  const onMorphFocusIn = (e) => {
+    if (reducedMotion) return;
+    const el = morphTarget(e.target);
+    if (!el) return;
+    focusEl = el;
+    setSpec(specOf(el));
+  };
+  const onMorphFocusOut = (e) => {
+    if (!focusEl) return;
+    const next = e.relatedTarget;
+    if (next instanceof Node && focusEl.contains(next)) return;
+    focusEl = null;
+  };
+
+  document.addEventListener("mouseover", onPointerOver, { passive: true });
+  document.addEventListener("mouseout", onPointerOut, { passive: true });
+  document.addEventListener("focusin", onFocusIn, { passive: true });
+  document.addEventListener("focusout", onFocusOut, { passive: true });
+  document.addEventListener("mouseover", onMorphOver, { passive: true });
+  document.addEventListener("mouseout", onMorphOut, { passive: true });
+  document.addEventListener("focusin", onMorphFocusIn, { passive: true });
+  document.addEventListener("focusout", onMorphFocusOut, { passive: true });
+  window.addEventListener("mouseleave", onWindowLeave);
+
+  let io = null;
+  const sections = Array.from(document.querySelectorAll("[data-pi-section]"));
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    io = new IntersectionObserver(
+      (entries) => {
+        if (isLocked()) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            const raw = entry.target.dataset.piSection;
+            if (raw) setSpec(parseSpec(raw));
+          }
+        }
+      },
+      { threshold: [0.45] }
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+
+  if (!reducedMotion && cycleList.length > 1) {
+    timerId = window.setInterval(() => {
+      if (isLocked()) return;
+      seqIdx = (seqIdx + 1) % cycleList.length;
+      setSpec(cycleList[seqIdx]);
+    }, cycleMs);
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    COLS = Math.ceil(W / cellPx);
+    ROWS = Math.ceil(H / cellPx);
+    void morphTo(currentSpec);
+  }
+
+  activeController = {
+    setSpec,
+    get programmaticLock() { return programmaticLock; },
+    set programmaticLock(v) { programmaticLock = v; },
+  };
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (!reducedMotion) {
+    rafId = requestAnimationFrame(loop);
+  }
+
+  return () => {
+    destroyed = true;
+    activeController = null;
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("mouseleave", onWindowLeave);
+    document.removeEventListener("mouseover", onPointerOver);
+    document.removeEventListener("mouseout", onPointerOut);
+    document.removeEventListener("focusin", onFocusIn);
+    document.removeEventListener("focusout", onFocusOut);
+    document.removeEventListener("mouseover", onMorphOver);
+    document.removeEventListener("mouseout", onMorphOut);
+    document.removeEventListener("focusin", onMorphFocusIn);
+    document.removeEventListener("focusout", onMorphFocusOut);
+    if (rafId) cancelAnimationFrame(rafId);
+    if (timerId) clearInterval(timerId);
+    if (io) io.disconnect();
+  };
+}
