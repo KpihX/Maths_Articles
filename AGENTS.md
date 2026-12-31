@@ -53,7 +53,7 @@ sciencurious/
 
 ## Architecture Rules
 
-- **Sovereign UI foundation (`k-ui`)** — `~/Labs/KpihX-Labs/k-ui/` is the single source of truth for tokens, primitives, curated icons, logo and π engine. Run `scripts/sync_kui.sh` after any k-ui update (vendored copies in `site/src/k-ui/` and `assets/`). Default theme is **L1 Brume**, moon/sun icon toggle switches to **D1 Obsidienne**. No wallpaper, no em-dash, no meta leakage.
+- **Sovereign UI foundation (`k-ui`)** — `~/.agents/skills/k-ui/pi-ui/` is the single source of truth for tokens, primitives, curated icons, logo and π engine. Run `scripts/sync_kui.sh` after any k-ui update (vendored copies in `site/src/k-ui/` and `assets/`). OS-first theme policy (Law 8): `prefers-color-scheme` with live listener, manual `localStorage('pi-ui-theme')` override on toggle. Canonical π-alpha (0.42 L1 Brume / 0.25 D1 Obsidienne) keeps the animated sculptural π-mosaic visible behind glassmorphic surfaces. No wallpaper, no em-dash, no meta leakage.
 - **Brand placement** — sidebar header shows a single large inline adaptive `sciencurious.svg` 2-token logo (`--logo-ink` / `--logo-accent`, no banner rectangle, no redundant emoji, no double logo). Image banners never appear in visible site content; `banner-sciencurious.png` is reserved for `og:image` and external media (YouTube / Facebook). Background π is one discreet centralized motif, never a full-screen tapestry.
 - **Non-monolithic** — one folder per domain (math/, cs/, physics/); articles are standalone `.md` files within
 - **Flexibility** — articles can embed math ($...$, $$...$$), images, Mermaid diagrams, interactive HTML

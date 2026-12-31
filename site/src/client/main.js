@@ -6,24 +6,42 @@ import { initPiField } from '../k-ui/pi-field.js';
 
 const root = document.documentElement;
 const BASE = root.dataset.base || '';
-const THEME_KEY = 'sciencurious-theme';
+const THEME_KEY = 'pi-ui-theme';
 const NAV_STATE_KEY = 'sciencurious-nav-state';
 const themeToggle = document.getElementById('theme-toggle');
 const sidebar = document.getElementById('sidebar');
 const backdrop = document.getElementById('sidebar-backdrop');
 const menuToggle = document.getElementById('menu-toggle');
+const drawerClose = document.getElementById('drawer-close');
 const searchModal = document.getElementById('search-modal');
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
 
 /* --------------------------------- theme --------------------------------- */
-function applyTheme(theme) {
+// Law 8 (OS-first): default to prefers-color-scheme with a live listener while
+// no manual 'pi-ui-theme' override exists. Only a toggle click writes storage.
+const colorSchemeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const readSavedTheme = () => {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch (_) { return null; }
+};
+const osTheme = () => (colorSchemeMq && !colorSchemeMq.matches ? 'light' : 'dark');
+function applyTheme(theme, persist = false) {
   root.dataset.theme = theme;
-  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  }
   window.dispatchEvent(new CustomEvent('sciencurious:theme', { detail: { theme } }));
 }
-applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+applyTheme(readSavedTheme() || osTheme(), false);
+if (colorSchemeMq) {
+  const onOsChange = () => { if (!readSavedTheme()) applyTheme(osTheme(), false); };
+  if (colorSchemeMq.addEventListener) colorSchemeMq.addEventListener('change', onOsChange);
+  else if (colorSchemeMq.addListener) colorSchemeMq.addListener(onOsChange);
+}
+themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
 
 /* ------------------------------ π background ----------------------------- */
 const piCanvas = document.getElementById('pi-canvas');
@@ -32,8 +50,9 @@ if (piCanvas) {
     canvas: piCanvas,
     shapesBaseUrl: `${BASE}assets/shapes`,
     logosBaseUrl: `${BASE}assets`,
-    coverageW: 0.42,
-    coverageH: 0.52,
+    // Sculptural footprint sized to peek into the open atmospheric margins of the reading grid
+    coverageW: 1.45,
+    coverageH: 1.2,
   });
 }
 
@@ -43,6 +62,7 @@ function setSidebar(open) {
   menuToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 menuToggle?.addEventListener('click', () => setSidebar(!document.body.classList.contains('sidebar-open')));
+drawerClose?.addEventListener('click', () => setSidebar(false));
 backdrop?.addEventListener('click', () => setSidebar(false));
 if (window.matchMedia('(max-width: 900px)').matches) {
   sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSidebar(false)));

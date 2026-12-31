@@ -317,7 +317,14 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
   <meta name="theme-color" content="#d7e7f2">
   <link rel="icon" type="image/svg+xml" href="/assets/sciencurious.svg">
   <link rel="stylesheet" href="/assets/site.css">
-  <script>try{var t=localStorage.getItem('sciencurious-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { var t = localStorage.getItem('pi-ui-theme'); if (t === 'dark' || t === 'light') saved = t; } catch (e) {}
+      root.dataset.theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#content">Aller au contenu</a>
@@ -344,12 +351,20 @@ function pageHtml({ title, body, toc, navHtml, breadcrumb, prev, next, pageUrl }
 
   <aside class="sidebar" id="sidebar" aria-label="Navigation du site">
     <div class="sidebar-head">
-      <a class="brand" href="/" aria-label="ScienCurious">
-        <span class="brand-logo">${brandSvg}</span>
-        <span class="brand-name">ScienCurious</span>
-      </a>
+      <div class="drawer-head-row">
+        <a class="brand" href="/" aria-label="ScienCurious">
+          <span class="brand-logo">${brandSvg}</span>
+          <span class="brand-name">ScienCurious</span>
+        </a>
+        <button class="k-icon-btn drawer-close" id="drawer-close" type="button" aria-label="Fermer la navigation">${renderIcon('close', 16)}</button>
+      </div>
       <button class="search-trigger js-search-trigger" type="button"><span>Rechercher un article</span><kbd>Ctrl K</kbd></button>
     </div>
+    <nav class="drawer-topnav" aria-label="Navigation principale mobile">
+      <a href="/"${pageUrl === '/index.html' ? ' aria-current="page"' : ''}>Accueil<span class="k-drawer-idx">01</span></a>
+      <a href="/CHANGELOG.html"${pageUrl === '/CHANGELOG.html' ? ' aria-current="page"' : ''}>Journal<span class="k-drawer-idx">02</span></a>
+      <a href="/IDEAS.html"${pageUrl === '/IDEAS.html' ? ' aria-current="page"' : ''}>Idées<span class="k-drawer-idx">03</span></a>
+    </nav>
     <nav class="sidebar-nav">${navHtml}</nav>
     <div class="sidebar-foot">${socialHtml}</div>
   </aside>

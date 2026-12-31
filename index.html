@@ -10,11 +10,18 @@
   <link rel="stylesheet" href="assets/k-ui-tokens.css" />
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/themes/vue.css" />
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
-  <script>try{var t=localStorage.getItem('sciencurious-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { var t = localStorage.getItem('pi-ui-theme'); if (t === 'dark' || t === 'light') saved = t; } catch (e) {}
+      root.dataset.theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
   <style>
     :root { --sc-sidebar-w: 300px; --sc-header-h: 56px; }
-    :root[data-theme="light"] { --k-pi-alpha: 0.10; color-scheme: light; }
-    :root[data-theme="dark"] { --k-pi-alpha: 0.07; color-scheme: dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
     [data-theme="dark"] .k-icon-moon { display: none; }
     [data-theme="dark"] .k-icon-sun  { display: inline-flex; }
     [data-theme="light"] .k-icon-sun { display: none; }
@@ -52,18 +59,17 @@
     }
     .k-header-inner {
       height: 100%; padding: 0 clamp(12px, 2vw, 24px);
-      display: grid; grid-template-columns: var(--sc-sidebar-w) minmax(0, 1fr) auto;
-      align-items: center; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .sc-header-left { display: flex; align-items: center; gap: 8px; }
+    .sc-header-left { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
     .k-brand {
       display: inline-flex; align-items: center; gap: 9px;
       font-family: var(--k-font-mono); font-size: 13.5px; font-weight: 500;
       color: var(--k-text-primary); text-decoration: none; white-space: nowrap;
     }
     .brand-mark { width: 22px; height: 22px; display: block; }
-    .sc-crumbs { font-family: var(--k-font-mono); font-size: 12px; color: var(--k-text-muted); }
-    .k-header-right { display: flex; align-items: center; gap: 8px; justify-self: end; }
+    .sc-crumbs { flex: 1 1 auto; min-width: 0; font-family: var(--k-font-mono); font-size: 12px; color: var(--k-text-muted); }
+    .k-header-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; margin-left: auto; }
     .k-nav { display: flex; align-items: center; gap: 4px; }
     .k-nav a {
       font-family: var(--k-font-mono); font-size: 12px;
@@ -84,8 +90,8 @@
     /* Docsify sidebar harmonized with the static builder */
     .sidebar {
       top: var(--sc-header-h); width: var(--sc-sidebar-w); z-index: 40;
-      background: color-mix(in srgb, var(--k-bg-surface) 92%, transparent);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--k-bg-surface) 76%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       border-right: 1px solid var(--k-border-subtle);
     }
     .app-name-link {
@@ -142,7 +148,8 @@
       border-radius: 8px;
       padding: clamp(20px, 3vw, 44px);
       color: var(--k-text-secondary);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--k-bg-surface) 74%, transparent);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       box-shadow: none;
     }
     .markdown-section h1, .markdown-section h2, .markdown-section h3, .markdown-section h4 { color: var(--k-text-primary); line-height: 1.3; }
@@ -241,12 +248,33 @@
     }
 
     @media (max-width: 900px) {
-      .k-header-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
       .sc-crumbs, .k-nav { display: none; }
       .menu-btn { display: inline-flex; }
-      .sidebar { height: calc(100vh - var(--sc-header-h)); z-index: 44; transform: translateX(-100%); transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
+      .sidebar {
+        inset: 0 0 0 auto; height: 100vh; height: 100dvh; width: min(300px, 84vw);
+        z-index: 50; overflow: hidden;
+        background: color-mix(in srgb, var(--k-bg-root) 88%, transparent);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-left: 1px solid var(--k-border-subtle);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, .36);
+        transform: translateX(100%); transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+      }
       body.sidebar-open .sidebar { transform: translateX(0); }
-      body.sidebar-open .sidebar-backdrop { display: block; position: fixed; inset: var(--sc-header-h) 0 0 0; z-index: 35; background: rgba(0, 0, 0, .5); backdrop-filter: blur(3px); }
+      .sidebar-backdrop { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+      body.sidebar-open .sidebar-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 40;
+        background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px);
+        opacity: 1; pointer-events: auto;
+      }
+      .sidebar > .search input, .sidebar-nav a, .sidebar-nav summary {
+        appearance: none; -webkit-appearance: none; box-sizing: border-box;
+        width: 100%; min-height: 44px; border-radius: 4px; font-family: var(--k-font-mono);
+      }
+      .sidebar-nav ul ul { margin-left: 8px; padding-left: 8px; }
+      .sidebar-nav a.active {
+        background: var(--k-bg-surface); color: var(--k-text-primary);
+        box-shadow: inset 2px 0 0 var(--k-accent);
+      }
       .markdown-section { margin: calc(var(--sc-header-h) + 14px) 12px 32px; max-width: none; padding: 18px 16px; }
     }
   </style>
@@ -367,10 +395,19 @@
         document.body.classList.toggle('sidebar-open', open);
         if (menu) menu.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      var saved = function () {
+        try { var t = localStorage.getItem('pi-ui-theme'); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; }
+      };
+      if (mq) {
+        var onOs = function () { if (!saved()) root.dataset.theme = mq.matches ? 'dark' : 'light'; };
+        if (mq.addEventListener) mq.addEventListener('change', onOs);
+        else if (mq.addListener) mq.addListener(onOs);
+      }
       toggle?.addEventListener('click', function () {
         var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = next;
-        try { localStorage.setItem('sciencurious-theme', next); } catch (e) {}
+        try { localStorage.setItem('pi-ui-theme', next); } catch (e) {}
         window.dispatchEvent(new CustomEvent('sciencurious:theme', { detail: { theme: next } }));
       });
       menu?.addEventListener('click', function () { setSidebar(!document.body.classList.contains('sidebar-open')); });
@@ -384,7 +421,7 @@
   <script type="module">
     import { initPiField } from './assets/pi-field.js';
     const canvas = document.getElementById('pi-canvas');
-    if (canvas) initPiField({ canvas, shapesBaseUrl: 'assets/shapes', logosBaseUrl: 'assets', coverageW: 0.42, coverageH: 0.52 });
+    if (canvas) initPiField({ canvas, shapesBaseUrl: 'assets/shapes', logosBaseUrl: 'assets', coverageW: 1.45, coverageH: 1.2 });
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
